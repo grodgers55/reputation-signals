@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reputation Signals</title>
+<meta name="description" content="An independent reputation intelligence research series: five applied studies of reputation risk, competitive positioning and media narratives across five US consumer brands and three theme-park companies, built from publicly available news and search data.">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#13294b">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reputation Signals">
+<meta property="og:title" content="Reputation Signals · Reputation Signals">
+<meta property="og:description" content="An independent reputation intelligence research series: five applied studies of reputation risk, competitive positioning and media narratives across five US consumer brands and three theme-park companies, built from publicly available news and search data.">
+<meta property="og:image" content="https://reputation.garronrodgers.com/assets/og.png">
+<link rel="canonical" href="https://reputation.garronrodgers.com/">
+<meta property="og:url" content="https://reputation.garronrodgers.com/">
+<meta name="twitter:card" content="summary_large_image">
+<!--/HEAD-->
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  /* ---- homepage: research library ---- */
+  .intro { padding: var(--sp-6) 0 var(--sp-5); }
+  .intro h1 { max-width: 20ch; }
+
+  .featured { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4) var(--sp-6); border-top: 2px solid var(--rule); padding-top: var(--sp-4); }
+  @media (min-width: 960px) { .featured { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+  .featured h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: var(--sp-1) 0 var(--sp-3); max-width: 22ch; }
+  .featured .finding { font-family: var(--serif); font-size: 1.3rem; line-height: 1.4; max-width: 36ch; margin-bottom: var(--sp-3); }
+  .featured .qualify { font-size: 0.92rem; color: var(--text-2); max-width: 60ch; }
+  .featured .chart { height: 260px; }
+  .read { display: inline-block; margin-top: var(--sp-2); font-weight: 600; }
+
+  .second { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3) var(--sp-6); border-top: 1px solid var(--grid); margin-top: var(--sp-5); padding-top: var(--sp-4); }
+  @media (min-width: 960px) { .second { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+  .second h2 { font-size: 1.45rem; margin: var(--sp-1) 0 var(--sp-2); }
+  .second p { color: var(--text-2); max-width: 60ch; }
+  .prio-mini { list-style: none; padding: 0; margin: 0; }
+  .prio-mini li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) 3rem minmax(70px, 30%); gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--grid); font-size: 0.92rem; }
+  .prio-mini .r { font-family: var(--mono); font-size: 0.78rem; color: var(--text-3); }
+  .prio-mini .s { text-align: right; font-variant-numeric: tabular-nums; }
+  .prio-mini .bar { height: 6px; background: var(--surface-2); }
+  .prio-mini .bar span { display: block; height: 100%; background: var(--text-1); }
+
+  .library { list-style: none; padding: 0; margin: 0; }
+  .library li { border-bottom: 1px solid var(--grid); }
+  .library a.row { display: grid; grid-template-columns: 3rem minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-2) var(--sp-5); padding: var(--sp-4) 0; color: var(--text-1); text-decoration: none; }
+  .library a.row:hover h3, .library a.row:focus-visible h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .library .no { font-family: var(--mono); font-size: 0.9rem; color: var(--text-3); padding-top: 4px; }
+  .library .cap { font-size: 0.84rem; font-weight: 600; color: var(--text-3); }
+  .library h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; line-height: 1.25; margin: 2px 0 var(--sp-2); }
+  .library .q { color: var(--text-2); margin: 0; }
+  .library .f { font-size: 0.94rem; color: var(--text-1); margin: 0; padding-top: 4px; }
+  @media (max-width: 760px) { .library a.row { grid-template-columns: 2.2rem minmax(0, 1fr); } .library .f { grid-column: 2; } }
+
+  .base { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--grid); }
+  .base > div { padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; }
+  .base > div + div { padding-left: var(--sp-3); border-left: 1px solid var(--grid); }
+  .base .v { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+  .base .d { font-size: 0.86rem; color: var(--text-2); margin-top: var(--sp-1); line-height: 1.45; }
+  @media (max-width: 1020px) { .base { grid-template-columns: repeat(2, minmax(0, 1fr)); } .base > div:nth-child(odd) { padding-left: 0; border-left: 0; } .base > div:nth-child(n+3) { border-top: 1px solid var(--grid); } .base > div:last-child { grid-column: 1 / -1; } }
+
+  .develop { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2) var(--sp-6); border-top: 2px solid var(--rule); padding-top: var(--sp-4); margin-top: var(--sp-6); }
+  @media (min-width: 900px) { .develop { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } }
+  .develop h2 { font-size: 1.6rem; }
+  .develop p { color: var(--text-2); max-width: 64ch; }
+
+  .glance td { vertical-align: middle; }
+  .glance td.brand-cell { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 760px) { .glance .hide-sm { display: none; } }
+
+  .method h3 { margin: var(--sp-4) 0 var(--sp-2); }
+  .method p, .method li { color: var(--text-2); font-size: 0.94rem; }
+  .method ul { padding-left: 20px; margin: 0 0 10px; }
+  .method li { margin-bottom: 6px; }
+  .method strong { color: var(--text-1); }
+  .method-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--sp-6); }
+  @media (max-width: 900px) { .method-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="wrap">
+  <section class="intro">
+    <div class="kicker"><span>Independent research series</span><span id="k-window"></span></div>
+    <h1>Reputation intelligence &amp; strategic communications</h1>
+    <p class="lede">Five applied research studies examining reputation risk, competitive positioning and media narratives across five US consumer brands and three theme-park companies. Each study is written as a client briefing: what is happening, what it means, what to do and who should own it, with the evidence underneath.</p>
+    <p class="byline">Garron Rodgers, PMP · Last refreshed <span class="date" id="built"></span></p>
+  </section>
+
+  <section aria-labelledby="ft-h">
+    <div class="featured">
+      <div>
+        <span class="lbl">Featured study · Crisis response strategy</span>
+        <h2 id="ft-h">Spirit Airlines: early warning and crisis response</h2>
+        <p class="finding" id="ft-finding"></p>
+        <p class="qualify" id="ft-qualify"></p>
+        <p class="qualify" id="ft-after"></p>
+        <a class="read" href="crisis.html">Read the Spirit study</a>
+      </div>
+      <figure class="mt-0" style="margin:0">
+        <span class="exhibit-no">Weekly Reputation Risk Index, Spirit Airlines</span>
+        <div class="legend" id="ft-legend"></div>
+        <div class="chart"><canvas id="ft-chart" role="img" aria-label="Spirit Airlines weekly risk index from January to the May 2 shutdown"></canvas></div>
+        <figcaption class="source" id="ft-src"></figcaption>
+      </figure>
+    </div>
+
+    <div class="second">
+      <div>
+        <span class="lbl">Also featured · Issue prioritization and engagement</span>
+        <h2>Southwest Airlines: issue intelligence and media landscape</h2>
+        <p id="sw-text"></p>
+        <a class="read" href="issues.html">Read the Southwest study</a>
+      </div>
+      <div>
+        <span class="exhibit-no">Southwest issue priority score (top issue = 100)</span>
+        <ol class="prio-mini" id="sw-prio"></ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="part" id="library"><h2>The research library</h2></div>
+  <ol class="library" id="studies"></ol>
+
+  <div class="part"><h2>Research base</h2></div>
+  <div class="base" id="base"></div>
+
+  <section class="develop" aria-labelledby="dev-h">
+    <div><span class="lbl">Portfolio case study</span><h2 id="dev-h">How this research was developed</h2></div>
+    <div>
+      <p>How the series was scoped and delivered: the analytical decisions behind each finding, the data engineering that turned 37,000 raw news records into a clean dataset, how automated tone and issue tagging were validated, and the quality checks behind every number on these pages.</p>
+      <a class="read" href="case-study.html">Read the case study</a>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="g-h" style="border-top:2px solid var(--rule); margin-top: var(--sp-6)">
+    <div class="card-head">
+      <div><span class="exhibit-no">Method demonstration</span>
+        <h2 id="g-h">One scoring method, applied across two sectors</h2>
+        <p class="sub">The weekly Reputation Risk Index for all five brands. A client would not normally monitor airlines and restaurant chains together; the table shows how one method classifies very different brands, including weeks with too little coverage to assess and a brand that stopped operating.</p></div>
+    </div>
+    <div id="glance"></div>
+    <p class="source" id="glance-src"></p>
+  </section>
+
+  <section class="method" id="methodology" aria-labelledby="m-h">
+    <div class="part" style="margin-top: var(--sp-6)"><h2 id="m-h">Methodology in brief</h2></div>
+    <div class="method-grid" style="margin-top: var(--sp-3)">
+      <ul>
+        <li><strong>Sources:</strong> monitored online news from the GDELT Global Knowledge Graph (via Google BigQuery) and Google Trends relative search interest. No social media, survey, internal or audience data.</li>
+        <li><strong>Tone:</strong> GDELT's automated article tone measures the language of coverage, not public sentiment.</li>
+        <li id="mb-review"></li>
+      </ul>
+      <ul>
+        <li id="mb-risk"></li>
+        <li><strong>Recommendations</strong> are illustrative and not based on any access to the companies featured.</li>
+        <li><a href="methodology.html">Full methodology, robustness tests and limitations</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/risk.js"></script>
+<script src="data/tracker.js"></script>
+<script src="data/sov.js"></script>
+<script src="data/crisis.js"></script>
+<script src="data/issues.js"></script>
+<script src="data/qa.js"></script>
+<script src="data/validation.js"></script>
+<script src="data/parks_meta.js"></script>
+<script src="data/parks_qa.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  const M = window.META, R = window.RISK, TH = R.meta.thresholds, BT = R.backtest, $ = id => document.getElementById(id);
+  const PM = window.PARKS_META, PQ = window.PARKS_QA || { checks: 0 };   // Study 05 totals (site/data/parks_meta.js)
+  const T = window.TRACKER, S = window.SOV, C = window.CRISIS, I = window.ISSUES, Q = window.QA;
+  const ISSUE_MIX = Object.assign({}, T.issue_mix, S.issue_mix);
+  const pct = x => Dash.fmtPct(x);
+  const phase = n => C.phases.find(p => p.phase === n);
+  const prio = R.southwest_priority.issues, P = n => prio.find(p => p.issue === n);
+
+  // ---- featured: Spirit ----
+  const WORD = ["zero", "one", "two", "three", "four", "five"];
+  function featured() {
+    // weeks too thin to assess between the early (March) Alert and the final Alert run
+    const gap = BT.insufficient_weeks_before_shutdown.filter(w => w > BT.first_alert_week && w < BT.final_alert_run_start);
+    $("ft-finding").textContent = `Under the retrospective scoring model, Spirit crossed the Alert threshold in the week ending ${Dash.fmtDate(BT.final_alert_run_start)}, ${BT.lead_days_final_run} days before its ${Dash.fmtDate(BT.shutdown)} shutdown.`;
+    $("ft-qualify").textContent = `This is a backtest on one event, not a prediction: the index was designed after the collapse and has no established predictive accuracy. An earlier Alert (week ending ${Dash.fmtDay(BT.first_alert_week)}) came from coverage of Spirit's plan to exit bankruptcy, and in the ${WORD[gap.length]} weeks just before the final Alert, coverage was too thin to assess.`;
+    $("ft-after").textContent = `The study connects that chronology to a phased response plan. The most negative-toned coverage came after the shutdown: ${pct(phase("Aftermath").tone_mix.negative_pct)} of aftermath articles, against ${pct(phase("Shutdown").tone_mix.negative_pct)} during the shutdown itself.`;
+
+    const rows = R.brands.spirit.weekly.filter(r => r.week >= "2026-01-01" && r.week <= "2026-05-03");
+    const LV = Dash.statusColors(), HATCH = Dash.hatch(Dash.tok("st-insufficient"));
+    Dash.legend($("ft-legend"), [{ label: "Normal", color: LV.normal }, { label: "Watch", color: LV.watch }, { label: "Alert", color: LV.alert }], "sq");
+    $("ft-legend").insertAdjacentHTML("beforeend", `<span><i class="sq hatch"></i>Too little coverage to assess</span>`);
+    const shutIdx = rows.findIndex(r => r.week >= BT.shutdown);
+    Dash.chart("ft-chart", {
+      type: "bar",
+      data: { labels: rows.map(r => Dash.fmtDay(r.week)), datasets: [{
+        data: rows.map(r => r.level === "insufficient" ? 12 : r.rri),
+        backgroundColor: rows.map(r => r.level === "insufficient" ? HATCH : LV[r.level]),
+        borderColor: rows.map(r => r.level === "insufficient" ? LV.insufficient : "transparent"), borderWidth: rows.map(r => r.level === "insufficient" ? 1 : 0),
+        barPercentage: 0.85, categoryPercentage: 0.9, borderRadius: 1 }] },
+      options: {
+        scales: { x: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, autoSkip: true, maxTicksLimit: 7 } }),
+                  y: Dash.axis({ min: 0, max: 100, ticks: { stepSize: 25, color: Dash.tok("text-3") } }) },
+        plugins: {
+          tooltip: { callbacks: {
+            title: c => "Week ending " + Dash.fmtDate(rows[c[0].dataIndex].week),
+            label: c => { const r = rows[c.dataIndex]; return r.level === "insufficient" ? ` Too little coverage to assess (${r.articles} articles)` : ` Index ${Math.round(r.rri)} (${r.level}) · ${r.articles} articles`; } } },
+          annotation: { annotations: {
+            watch: { type: "line", yMin: TH.watch, yMax: TH.watch, borderColor: Dash.tok("axis"), borderWidth: 1, borderDash: [3, 3],
+                     label: { display: true, content: "Watch", position: "start", backgroundColor: "transparent", color: Dash.tok("text-3"), font: { size: 11 }, yAdjust: -9, padding: 0 } },
+            alert: { type: "line", yMin: TH.alert, yMax: TH.alert, borderColor: Dash.tok("axis"), borderWidth: 1,
+                     label: { display: true, content: "Alert", position: "start", backgroundColor: "transparent", color: Dash.tok("text-3"), font: { size: 11 }, yAdjust: -9, padding: 0 } },
+            shut: { type: "line", xMin: shutIdx - 0.5, xMax: shutIdx - 0.5, borderColor: Dash.tok("text-1"), borderWidth: 1,
+                    label: { display: !Dash.narrow(), content: "Shutdown May 2", position: "end", backgroundColor: Dash.tok("page"), color: Dash.tok("text-1"), font: { size: 11 }, xAdjust: -46, yAdjust: -2, padding: 2 } },
+          } } } },
+    });
+    $("ft-src").textContent = `GDELT GKG via BigQuery. Thresholds set on the four other brands (Watch ≥ ${TH.watch}, Alert ≥ ${TH.alert}). Hatched weeks had fewer than ${R.meta.min_articles} articles and are not scored as Normal. The last bar is the week that includes the May 2 shutdown.`;
+  }
+
+  // ---- second feature: Southwest ----
+  function southwest() {
+    const s = P("Safety & incidents"), o = P("Onboard experience & policies"), rv = I.review_onboard;
+    $("sw-text").textContent = `Safety ranks first on priority: ${pct(s.reach)} of Southwest coverage, ${pct(s.negative_share)} of it negative-toned. Policy changes have the widest reach (${pct(o.reach)}), and read headline by headline they look more negative than automated tone suggests: ${pct(rv.review_negative)} negative in an AI-assisted review of ${rv.n} policy headlines, against ${pct(rv.gdelt_negative)} by automated tone (a small, directional sample).`;
+    $("sw-prio").innerHTML = prio.slice(0, 4).map((p, i) => `<li><span class="r">${i + 1}</span><span>${Dash.esc(p.issue)}</span><span class="s">${p.priority}</span><span class="bar"><span style="width:${p.priority}%"></span></span></li>`).join("");
+  }
+
+  // ---- library ----
+  function library() {
+    const fr = R.brands.frontier, nw = n => ISSUE_MIX[n].find(i => i.issue === "Network, routes & growth").share;
+    const items = [
+      { no: "01", href: "tracker.html", cap: "Early warning and monitoring", title: "Airline reputation tracker",
+        q: "Which airline needs attention, and why? Weekly risk for Frontier, Spirit and Southwest.",
+        f: `All ${fr.weeks_alert} of Frontier's Alert weeks followed safety or onboard incidents; Southwest's coverage is driven by its own policy changes.` },
+      { no: "02", href: "crisis.html", cap: "Crisis response strategy", title: "Spirit Airlines crisis analysis",
+        q: "What warning signals were visible before the shutdown, and how should an organization in that position respond?",
+        f: `A retrospective Alert ${BT.lead_days_final_run} days before the shutdown, and a response plan for each phase of the coverage.` },
+      { no: "03", href: "share-of-voice.html", cap: "Competitive brand positioning", title: "Cava vs. Dutch Bros",
+        q: "Where is there an evidence-supported communications opportunity for Cava?",
+        f: `Store openings are ${pct(nw("dutch_bros"))} of Dutch Bros coverage and ${pct(nw("cava"))} of Cava's; for both brands, investor and stock stories are the largest share of news coverage.` },
+      { no: "04", href: "issues.html", cap: "Issue prioritization and engagement", title: "Southwest issues and media landscape",
+        q: "Which issues should Southwest prioritize, who is in the coverage, and how should it respond?",
+        f: "An interactive issue catalog with a priority score, momentum and the outlets carrying each issue." },
+      { no: "05", href: "theme-parks.html", cap: "Positioning, issues and safety response", title: "Theme parks: Disney, Universal and Six Flags",
+        q: "How did two ride deaths and a slow-burning ride closure play out in the coverage, and where does each company stand in Orlando and California?",
+        f: "After the Goliath death, Six Flags' risk stayed at Alert after attention had faded; X2 closed 46 days before the first story about it." },
+    ];
+    $("studies").innerHTML = items.map(i => `<li><a class="row" href="${i.href}">
+      <span class="no">${i.no}</span>
+      <div><span class="cap">${Dash.esc(i.cap)}</span><h3>${Dash.esc(i.title)}</h3><p class="q">${Dash.esc(i.q)}</p></div>
+      <p class="f">${Dash.esc(i.f)}</p></a></li>`).join("");
+  }
+
+  // ---- research base ----
+  function base() {
+    $("base").innerHTML = [
+      [Dash.fmtInt(M.records_clean + PM.articles), `news records analyzed after cleaning: ${Dash.fmtInt(M.records_clean)} for the airline and restaurant studies (from ${Dash.fmtInt(M.records_raw)} raw GDELT records) and ${Dash.fmtInt(PM.articles)} for theme parks`],
+      ["8 organizations", `two airlines still operating, one that ceased operations, two restaurant chains (${Dash.fmtDate(M.window[0])} – ${Dash.fmtDate(M.window[1])}) and ${PM.companies} theme-park operators (${Dash.fmtDate(PM.window[0])} – ${Dash.fmtDate(PM.window[1])})`],
+      [Dash.fmtInt(M.review_n + PM.hand_checked_headlines), `headlines reviewed one by one in AI-assisted validation samples: ${Dash.fmtInt(M.review_n)} for studies 01–04, classified blind to the automated scores, and ${Dash.fmtInt(PM.hand_checked_headlines)} for theme parks`],
+      [String(Q.copy_checks + Q.invariants + PQ.checks), `automated checks of on-page numbers and model rules: ${Q.copy_checks + Q.invariants} for studies 01–04, rerun at every refresh, and ${PQ.checks} for theme parks, rerun before every publish`],
+      ["$0", "in data and API costs (excludes time and existing software subscriptions)"],
+    ].map(([v, d]) => `<div><div class="v">${v}</div><div class="d">${Dash.esc(d)}</div></div>`).join("");
+  }
+
+  // ---- method demonstration table ----
+  const BRANDS = [
+    { id: "frontier", name: "Frontier Airlines", sector: "Airline", href: "tracker.html" },
+    { id: "southwest", name: "Southwest Airlines", sector: "Airline", href: "issues.html" },
+    { id: "spirit", name: "Spirit Airlines", sector: "Airline", href: "crisis.html" },
+    { id: "cava", name: "Cava", sector: "Restaurant", href: "share-of-voice.html" },
+    { id: "dutch_bros", name: "Dutch Bros", sector: "Restaurant", href: "share-of-voice.html" },
+  ];
+  function glance() {
+    const week = R.meta.latest_complete_week;
+    Dash.table($("glance"), ["Brand", "Sector", "Status, week ending " + Dash.fmtDay(week), "Weekly index, 12 months", "Alert weeks", "Weeks too thin to assess", "Largest issue"],
+      BRANDS.map(b => {
+        const rb = R.brands[b.id], latest = rb.latest, lvl = Dash.riskLevel(latest, TH);
+        const now = lvl === "ceased" ? Dash.chip("ceased", "Ceased operations May 2")
+                  : ["alert", "watch", "normal"].includes(lvl) ? Dash.chip(lvl, `${Dash.esc({ alert: "Alert", watch: "Watch", normal: "Normal" }[lvl])} · ${Math.round(latest.rri)}`)
+                  : Dash.chip(lvl);
+        const top = ISSUE_MIX[b.id][0];
+        const series = rb.weekly.map(r => ["alert", "watch", "normal"].includes(r.level) ? r.rri : null);
+        return [`<a href="${b.href}">${Dash.esc(b.name)}</a>`, b.sector, now, Dash.sparkline(series, TH, Dash.tok("text-1")),
+          rb.weeks_alert, rb.weeks_insufficient, `${Dash.esc(top.issue)} <span class="muted small">${pct(top.share)}</span>`];
+      }), [4, 5]);
+    $("glance").querySelector("table").classList.add("glance");
+    $("glance").querySelectorAll("tbody tr").forEach(tr => { tr.children[0].classList.add("brand-cell"); tr.children[1].classList.add("hide-sm"); tr.children[3].classList.add("hide-sm"); tr.children[5].classList.add("hide-sm"); });
+    $("glance").querySelectorAll("thead th").forEach((th, i) => { if ([1, 3, 5].includes(i)) th.classList.add("hide-sm"); });
+    $("glance-src").textContent = `Status = the latest complete week (ending ${Dash.fmtDate(week)}). Watch ≥ ${TH.watch}, Alert ≥ ${TH.alert}. Sparkline: weekly index with the Watch (dashed) and Alert (solid) lines; gaps are weeks with too little coverage, no baseline yet, or after a shutdown. Largest issue = biggest share of the brand's coverage.`;
+  }
+
+  // ---- methodology summary (numbers from the data files) ----
+  function method() {
+    const V = window.VALIDATION, W = Object.values(V.weights);
+    $("mb-review").innerHTML = `<strong>Validation:</strong> an AI model classified ${Dash.fmtInt(M.review_n)} sampled headlines blind to the automated scores. Automated tone and that review agree on negative, neutral or positive only ${pct(M.agreement)} of the time, so findings are checked headline by headline.`;
+    $("mb-risk").innerHTML = `<strong>Risk index:</strong> an exploratory triage tool, not a prediction. Spirit's Apr 19 Alert holds under ${W.filter(r => r.spirit_april_alerts.includes("2026-04-19")).length} of ${W.length} weightings and when thresholds use only data available at the time; whether it held through to the shutdown depends on the weights.`;
+  }
+
+  function render() {
+    $("k-window").textContent = `${Dash.fmtDate(M.window[0])} – ${Dash.fmtDate(M.window[1])}`;
+    $("built").textContent = Dash.fmtDate(M.built);
+    featured(); southwest(); library(); base(); glance(); method();
+  }
+  Dash.start(render);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Weekly Briefing</title>
+<meta name="description" content="A sample analyst-written weekly reputation briefing for Frontier Airlines, week ending November 15, 2026, written from public data to show what a weekly client deliverable could look like.">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#13294b">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reputation Signals">
+<meta property="og:title" content="Sample Weekly Briefing · Reputation Signals">
+<meta property="og:description" content="A sample analyst-written weekly reputation briefing for Frontier Airlines, week ending November 15, 2026, written from public data to show what a weekly client deliverable could look like.">
+<meta property="og:image" content="https://reputation.garronrodgers.com/assets/og.png">
+<link rel="canonical" href="https://reputation.garronrodgers.com/weekly-brief.html">
+<meta property="og:url" content="https://reputation.garronrodgers.com/weekly-brief.html">
+<meta name="twitter:card" content="summary_large_image">
+<!--/HEAD-->
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .memo { max-width: 760px; margin: var(--sp-5) 0 var(--sp-6); background: var(--surface); border: 1px solid var(--border); padding: var(--sp-5) var(--sp-5) var(--sp-4); }
+  @media (max-width: 640px) { .memo { padding: var(--sp-4) var(--sp-3); } }
+  .memo .note { font-size: 0.84rem; color: var(--text-3); border-bottom: 1px solid var(--grid); padding-bottom: var(--sp-3); margin-bottom: var(--sp-3); }
+  .memo dl.hdr { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); margin: 0 0 var(--sp-4); font-size: 0.92rem; }
+  .memo dl.hdr dt { color: var(--text-3); font-weight: 600; }
+  .memo dl.hdr dd { margin: 0; }
+  .memo h1 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); max-width: none; margin-bottom: var(--sp-3); }
+  .memo h2 { font-family: var(--font); font-size: 1rem; font-weight: 600; margin: var(--sp-4) 0 var(--sp-2); padding-top: var(--sp-3); border-top: 1px solid var(--grid); }
+  .memo p, .memo li { max-width: 64ch; }
+  .memo ul { padding-left: 20px; }
+  .memo li { margin-bottom: var(--sp-2); }
+  .memo .assess { font-family: var(--serif); font-size: 1.2rem; line-height: 1.45; }
+  .memo table { font-size: 0.9rem; }
+  .memo .sig { margin-top: var(--sp-4); font-size: 0.9rem; color: var(--text-2); }
+  @media print { .memo { border: 0; padding: 0; margin: 0; background: #fff; } }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="wrap">
+  <article class="memo" aria-labelledby="wb-h">
+    <p class="note">Sample deliverable. An illustrative weekly briefing written from public data for a real reporting week, to show the format an analyst could send a communications team. It was not sent to, or commissioned by, Frontier Airlines or anyone else.</p>
+    <dl class="hdr">
+      <dt>Subject</dt><dd>Weekly reputation briefing: Frontier Airlines</dd>
+      <dt>Reporting period</dt><dd id="wb-period"></dd>
+      <dt>Prepared</dt><dd>From public online news (GDELT) and the Reputation Risk Index; see <a href="methodology.html">methodology</a></dd>
+    </dl>
+    <h1 id="wb-h"></h1>
+    <p class="assess" id="wb-assess"></p>
+
+    <h2>What changed</h2>
+    <ul id="wb-changed"></ul>
+
+    <h2>Why it matters</h2>
+    <p id="wb-why"></p>
+
+    <h2>Recommended action</h2>
+    <ul id="wb-action"></ul>
+
+    <h2>Monitoring priorities for next week</h2>
+    <ul id="wb-monitor"></ul>
+
+    <h2>Supporting evidence</h2>
+    <div id="wb-evidence"></div>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>Public online news only: no social media, customer-service or internal data, so customer reaction to the launch is not measured here.</li>
+      <li>The incident and business split uses keyword rules on headlines; it guides the analyst's reading and does not replace it.</li>
+      <li>Tone is GDELT's automated article tone. Thresholds were set over the full analysis window on four peer brands.</li>
+    </ul>
+    <p class="sig">Analyst view, for discussion with the client team. <a href="tracker.html#breakdown">Open this week in the airline risk study</a>.</p>
+  </article>
+</main>
+<footer id="site-footer"></footer>
+<script src="data/meta.js"></script>
+<script src="data/risk.js"></script>
+<script src="data/weeks.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  const R = window.RISK, W = window.WEEKS, TH = R.meta.thresholds, $ = id => document.getElementById(id);
+  const WEEK = "2026-11-15";                      // the reporting week this sample covers
+  const wk = R.brands.frontier.weekly, i = wk.findIndex(r => r.week === WEEK), r = wk[i], p = wk[i - 1], e = W.frontier[WEEK];
+  const pct = x => Dash.fmtPct(x), total = e.mix.incident + e.mix.business + e.mix.untagged;
+  const start = (() => { const d = new Date(WEEK + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() - 6); return d.toISOString().slice(0, 10); })();
+  const pts = { attention: 50 * r.attention, negativity: 25 * r.negativity, severity: 25 * r.severity };
+  const launch = e.headlines[0], inc = e.incident_headlines[0];
+
+  function render() {
+    $("wb-period").textContent = `${Dash.fmtDate(start)} – ${Dash.fmtDate(WEEK)} (complete week)`;
+    $("wb-h").textContent = `Frontier moves to Watch on launch coverage; no response needed this week`;
+    $("wb-assess").textContent = `Frontier's risk score rose to ${Math.round(r.rri)} (Watch; Alert starts at ${TH.alert}) from ${Math.round(p.rri)} the week before. The rise comes from the volume of coverage of its first-class launch, which is favorable business news, not from a reputational problem. Two minor onboard incidents ran alongside it; they are worth watching but do not call for a public response.`;
+    $("wb-changed").innerHTML = [
+      `<strong>Volume:</strong> ${r.articles} articles from ${e.outlets} outlets (${e.stories} unique stories), ${r.ratio}× Frontier's usual weekly level. Attention contributed ${pts.attention.toFixed(0)} of the ${Math.round(r.rri)} points.`,
+      `<strong>Favorable attention:</strong> ${e.mix.business} of ${total} articles were business news, led by the first-class launch: "${Dash.esc(launch.title)}" ran on ${launch.outlets} outlets.`,
+      // counts below come from reading the week's ${e.mix.incident} incident-tagged headlines (checked in 15_qa_checks.py)
+      `<strong>Operational concern:</strong> ${e.mix.incident} articles (${pct(e.mix.incident / total)}) were tagged incident-related. Read one by one: 9 covered a lavatory leak that forced an emergency landing in Chicago; 3 a plane evacuated after a video-game chat was mistaken for a bomb threat; 1 a staff vote on benefits and wage cuts; 2 were tagged by the keyword rules but are not about Frontier incidents.`,
+      `<strong>Tone:</strong> ${pct(r.negativity)} of articles were negative-toned, contributing ${pts.negativity.toFixed(0)} points; severity contributed ${pts.severity.toFixed(0)}.`,
+    ].map(x => `<li>${x}</li>`).join("");
+    $("wb-why").textContent = `Frontier's Alert weeks this year all followed incidents, and safety accounts for most of its coverage. A Watch week driven by a product launch is the opposite pattern: attention the brand created. It shows the launch earned wide pickup, and that the incidents stayed small next to it. The score alone cannot tell these apart, which is why this week was read headline by headline before any recommendation.`;
+    $("wb-action").innerHTML = [
+      "<strong>No external response.</strong> Nothing in the week's coverage calls for a statement beyond normal media handling.",
+      "<strong>Keep a holding statement ready</strong> on the Chicago emergency landing in case of follow-up (regulatory inquiry, passenger accounts). Owner: Communications with Operations.",
+      "<strong>Build on the launch.</strong> Plan the next product story (cabin, connectivity or routes) while pickup is high, as set out in the airline study. Owner: Brand and Communications.",
+    ].map(x => `<li>${x}</li>`).join("");
+    $("wb-monitor").innerHTML = [
+      `Whether the Chicago incident draws follow-up coverage: any regulatory or legal angle would move it from routine to a concern.`,
+      `The staff vote on benefits and wage cuts: one article this week, but labor stories can grow quickly around a vote.`,
+      `Launch pickup in the second week, and whether coverage turns to pricing or fees.`,
+      `The score stays close to Alert (${Math.round(r.rri)} against ${TH.alert}); a second incident in a high-attention week could cross it.`,
+    ].map(x => `<li>${x}</li>`).join("");
+    Dash.table($("wb-evidence"), ["Headline", "Type", "Outlets"],
+      [...e.headlines.map(h => [Dash.link(h.url, h.title), h.kind === "incident" ? "Incident" : "Business", h.outlets]),
+       ...e.incident_headlines.map(h => [Dash.link(h.url, h.title), "Incident", h.outlets])], [2]);
+  }
+  Dash.start(render);
+})();
+</script>
+</body>
+</html>

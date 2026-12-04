@@ -1,0 +1,1 @@
+window.META = {"built":"2026-11-30","window":["2025-12-01","2026-11-16"],"records_raw":37073,"records_clean":28536,"outlets":2825,"review_n":500,"about_precision":0.838,"agreement":0.506,"cava_noise_removed":95,"multi_outlet_headlines":1806,"multi_outlet_share":0.557};

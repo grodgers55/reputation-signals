@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme Parks: Disney, Universal and Six Flags</title>
+<meta name="description" content="Study 05: weekly reputation risk and attention for Disney's, Universal's and Six Flags' parks, two ride-safety responses compared, the X2 slow burn, and positioning in Orlando and Southern California.">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#13294b">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reputation Signals">
+<meta property="og:title" content="Theme Parks: Disney, Universal and Six Flags · Reputation Signals">
+<meta property="og:description" content="Study 05: weekly reputation risk and attention for Disney's, Universal's and Six Flags' parks, two ride-safety responses compared, the X2 slow burn, and positioning in Orlando and Southern California.">
+<meta property="og:image" content="https://reputation.garronrodgers.com/assets/og.png">
+<link rel="canonical" href="https://reputation.garronrodgers.com/theme-parks.html">
+<meta property="og:url" content="https://reputation.garronrodgers.com/theme-parks.html">
+<meta name="twitter:card" content="summary_large_image">
+<!--/HEAD-->
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .milestones { list-style: none; padding: 0; margin: var(--sp-3) 0 0; border-left: 2px solid var(--text-1); }
+  .milestones li { position: relative; padding: 0 0 var(--sp-3) var(--sp-4); }
+  .milestones li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--page); border: 2px solid var(--text-1); }
+  .milestones li.first::before { background: var(--st-alert); border-color: var(--st-alert); }
+  .milestones .when { font-family: var(--mono); font-size: 0.78rem; color: var(--text-3); display: block; }
+  .milestones .what { font-weight: 600; }
+  .milestones .src { color: var(--text-3); font-size: 0.82rem; margin-top: 2px; }
+  .milestones .px { font-family: var(--mono); font-size: 0.78rem; color: var(--text-2); }
+  .cmp td:first-child { color: var(--text-2); }
+  .cmp td.num { font-variant-numeric: tabular-nums; }
+  .vlist { list-style: none; padding: 0; margin: 0; }
+  .vlist li { padding: var(--sp-2) 0; border-bottom: 1px solid var(--grid); font-size: 0.9rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); }
+  .vlist li:last-child { border-bottom: 0; }
+  .vlist .nm { font-weight: 600; }
+  .vlist .rl { grid-column: 1; color: var(--text-2); font-size: 0.86rem; }
+  .vlist .ct { grid-row: 1; grid-column: 2; font-family: var(--mono); font-size: 0.8rem; color: var(--text-3); }
+  .key-line { display: inline-block; width: 18px; height: 0; border-top: 2px solid currentColor; vertical-align: middle; margin-right: 6px; }
+  .key-line.dash { border-top-style: dashed; }
+  @media (max-width: 640px) {
+    #flag-table th:nth-child(4), #flag-table td:nth-child(4) { display: none; }   /* attention: in the chart above */
+    #flag-table td:last-child { min-width: 14rem; }
+    #flag-table td:first-child { min-width: 5.5rem; }
+    #px-table td:nth-child(3) { min-width: 13rem; }
+  }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="wrap">
+  <section class="page-head">
+    <div class="kicker"><span>Study 05 · Positioning, issues and safety response</span><span class="date" id="k-window"></span></div>
+    <h1>Theme parks: Disney, Universal and Six Flags</h1>
+    <p class="lede">How news coverage of the three largest US park operators moved over 23 months: weekly risk and attention for each company, two ride-safety deaths and how each company's response played out in the coverage, a ride closure that stayed out of the news for weeks, and where each company stands in Orlando and Southern California. <strong>A proof of concept from public data:</strong> the recommendations are illustrative, and this study has no access to the companies' internal information.</p>
+    <div class="page-tools" id="page-tools"></div>
+  </section>
+
+  <section class="decision" aria-label="Executive summary">
+    <dl>
+      <dt>What happened</dt><dd class="lead" id="d-what"></dd>
+      <dt>Why it matters</dt><dd id="d-why"></dd>
+      <dt>Action required?</dt><dd><span class="verdict act">For a park operator: watch operations signals as well as the news, and plan safety communications for weeks, not days</span></dd>
+      <dt>Decision</dt><dd>How to spot a ride-safety issue before it becomes news, and how long to keep responding after an incident.</dd>
+      <dt>Owner</dt><dd>Park operations and safety, with communications, legal and investor relations.</dd>
+    </dl>
+    <div class="figures" id="d-figures"></div>
+  </section>
+
+  <div class="report">
+    <nav class="contents" id="toc" aria-label="On this page"></nav>
+    <div class="report-body">
+
+      <section class="card" id="weekly" aria-labelledby="c1-h" style="border-top:2px solid var(--rule)">
+        <div class="card-head">
+          <div><span class="exhibit-no">Exhibit 5.1</span><h2 id="c1-h">Weekly risk and attention</h2>
+            <p class="sub" id="c1-sub"></p></div>
+          <div><button class="link-btn" id="t1-btn" aria-expanded="false" aria-controls="t1">Show data table</button><br><span id="dl-weekly"></span></div>
+        </div>
+        <div class="controls" role="group" aria-label="Company for Exhibit 5.1"><span class="label">Company</span><div class="seg" id="f-co1"></div></div>
+        <div class="legend" id="c1-legend"></div>
+        <div class="chart tall"><canvas id="c1" role="img" aria-label="Weekly risk score and attention score for the selected company"></canvas></div>
+        <div id="t1" class="data-table" hidden></div>
+        <h3 class="section-title" style="margin-top:var(--sp-4)">Weeks at Watch or Alert, and what drove them</h3>
+        <div id="flag-table"></div>
+        <p class="source" id="c1-src"></p>
+      </section>
+
+      <section class="card" id="safety" aria-labelledby="c2-h">
+        <div class="card-head">
+          <div><span class="exhibit-no">Exhibit 5.2</span><h2 id="c2-h">Two ride deaths, two responses</h2>
+            <p class="sub">Headlines naming the ride, per day, for the 60 days after each death was reported. Day 0 is the first day of coverage.</p></div>
+          <button class="link-btn" id="t2-btn" aria-expanded="false" aria-controls="t2">Show data table</button>
+        </div>
+        <div class="with-note">
+          <div>
+            <div class="legend" id="c2-legend"></div>
+            <div class="chart"><canvas id="c2" role="img" aria-label="Daily headlines naming Stardust Racers and Goliath for 60 days after each death"></canvas></div>
+            <div id="t2" class="data-table" hidden></div>
+          </div>
+          <aside class="margin-note" aria-label="How to read the comparison">
+            <span class="lbl">Analyst note</span>
+            <p id="sf-note1"></p>
+            <p id="sf-note2"></p>
+            <p><strong>What it does not show:</strong> that either response caused the pattern. The two events differ in many ways (park, year, what was known and when), and the people who died are not named in this study.</p>
+          </aside>
+        </div>
+        <div id="cmp"></div>
+        <div class="grid-2" style="margin-top:var(--sp-4)">
+          <div><span class="lbl" id="ms-a-h"></span><ol class="milestones" id="ms-a"></ol></div>
+          <div><span class="lbl" id="ms-b-h"></span><ol class="milestones" id="ms-b"></ol></div>
+        </div>
+        <p class="source">GDELT GKG via BigQuery: headlines naming the ride, same-outlet duplicates removed. Risk and attention weeks from Exhibit 5.1. Each milestone links to an article in the collected data; links were checked on Dec 3, 2026. Tone is GDELT's automated article tone (median over 30 days).</p>
+      </section>
+
+      <section class="card" id="x2" aria-labelledby="c3-h">
+        <div class="card-head">
+          <div><span class="exhibit-no">Exhibit 5.3</span><h2 id="c3-h"></h2>
+            <p class="sub">X2 at Six Flags Magic Mountain (California): headlines naming the ride, per day, June to November 2026.</p></div>
+          <button class="link-btn" id="t3-btn" aria-expanded="false" aria-controls="t3">Show data table</button>
+        </div>
+        <div class="with-note">
+          <div>
+            <div class="chart short"><canvas id="c3" role="img" aria-label="Daily headlines naming X2, June to November 2026, with the closure date marked"></canvas></div>
+            <div id="t3" class="data-table" hidden></div>
+          </div>
+          <aside class="margin-note" aria-label="What the X2 timeline means">
+            <span class="lbl">What it means</span>
+            <p id="x2-note"></p>
+            <p>News monitoring alone would not have flagged it. The earlier signals were operational and legal (a ride closed, injury claims, lawsuits being prepared), which a company sees before the press does.</p>
+          </aside>
+        </div>
+        <ol class="milestones" id="ms-x2"></ol>
+        <p class="source">GDELT GKG via BigQuery: headlines naming X2. The closure date is from the coverage that followed. Reports link X2 to three deaths (2010, 2022, and a 17-year-old in June 2026); for the 2026 death, causation by any ride has not been established.</p>
+      </section>
+
+      <section class="card" id="shares" aria-labelledby="c4-h">
+        <div class="card-head">
+          <div><span class="exhibit-no">Exhibit 5.4</span><h2 id="c4-h"></h2>
+            <p class="sub">Six Flags Entertainment (NYSE: FUN) and the S&amp;P 500 (SPY), weekly closes, indexed to 100 at the first close of 2025. Numbered markers are the milestones in the table below.</p></div>
+          <button class="link-btn" id="t4-btn" aria-expanded="false" aria-controls="t4">Show data table</button>
+        </div>
+        <div class="legend" id="c4-legend"></div>
+        <div class="chart"><canvas id="c4" role="img" aria-label="Six Flags share price against the S&P 500, indexed, January 2025 to November 2026"></canvas></div>
+        <div id="t4" class="data-table" hidden></div>
+        <div id="px-table" style="margin-top:var(--sp-3)"></div>
+        <p class="source" id="c4-src"></p>
+      </section>
+
+      <section class="actions" id="actions-sec" aria-labelledby="act-h">
+        <div class="part print-keep"><h2 id="act-h">What a park operator should do: priority actions</h2></div>
+        <p class="small muted" style="margin-top:var(--sp-2)">Illustrative recommendations drawn from the coverage patterns above. Open a row to see how it would be implemented and measured.</p>
+        <div id="actions"></div>
+      </section>
+
+      <div class="part" id="supporting"><h2>Supporting analysis: positioning, issues and voices</h2></div>
+
+      <section class="card" id="orlando" aria-labelledby="c5-h">
+        <div class="card-head">
+          <div><span class="exhibit-no">Exhibit 5.5</span><h2 id="c5-h"></h2>
+            <p class="sub">Universal Orlando's share of Orlando park coverage against Walt Disney World, by month: share of news articles and share of search interest.</p></div>
+          <button class="link-btn" id="t5-btn" aria-expanded="false" aria-controls="t5">Show data table</button>
+        </div>
+        <div class="with-note">
+          <div>
+            <div class="legend" id="c5-legend"></div>
+            <div class="chart"><canvas id="c5" role="img" aria-label="Universal Orlando's monthly share of Orlando news and of Orlando search"></canvas></div>
+            <div id="t5" class="data-table" hidden></div>
+          </div>
+          <aside class="margin-note" aria-label="What the Orlando finding means">
+            <span class="lbl">What it means</span>
+            <p id="orl-note1"></p>
+            <p id="orl-note2"></p>
+          </aside>
+        </div>
+        <p class="source" id="c5-src"></p>
+      </section>
+
+      <div class="grid-2">
+        <section class="card" id="socal" aria-labelledby="c6-h">
+          <div class="card-head">
+            <div><span class="exhibit-no">Exhibit 5.6</span><h2 id="c6-h"></h2>
+              <p class="sub">Share of Southern California park coverage, whole window: news articles against search interest.</p></div>
+            <button class="link-btn" id="t6-btn" aria-expanded="false" aria-controls="t6">Show data table</button>
+          </div>
+          <div class="legend" id="c6-legend"></div>
+          <div class="chart short"><canvas id="c6" role="img" aria-label="Share of news and share of search for Disneyland, Universal Studios Hollywood, and Knott's plus Magic Mountain"></canvas></div>
+          <div id="t6" class="data-table" hidden></div>
+          <p class="source">News: GDELT GKG, articles about each park. Search: Google Trends topic entities (Disneyland Resort, Universal Studios Hollywood, Knott's Berry Farm, Six Flags Magic Mountain), US, one request; Knott's and Magic Mountain (both Six Flags parks) are added together.</p>
+        </section>
+        <section class="margin-note" style="border-top:1px solid var(--grid); padding-top: var(--sp-3)" aria-label="What the California finding means">
+          <span class="lbl">What it means</span>
+          <p id="sc-note"></p>
+          <p>For Universal and Six Flags in California, the gap is an earned-media opportunity: people look these parks up far more often than the press writes about them. Disney's position is the reverse, and its California coverage is largely theme-park trade and local syndication.</p>
+        </section>
+      </div>
+
+      <section class="card" id="issues" aria-labelledby="c7-h">
+        <div class="card-head">
+          <div><span class="exhibit-no">Exhibit 5.7</span><h2 id="c7-h">What each company's coverage is about</h2>
+            <p class="sub" id="c7-sub"></p></div>
+          <button class="link-btn" id="t7-btn" aria-expanded="false" aria-controls="t7">Show data table</button>
+        </div>
+        <div class="controls" role="group" aria-label="Company for Exhibits 5.7 and 5.8"><span class="label">Company</span><div class="seg" id="f-co2"></div></div>
+        <div class="chart tall"><canvas id="c7" role="img" aria-label="Share of the selected company's coverage by issue"></canvas></div>
+        <div id="t7" class="data-table" hidden></div>
+        <p class="source" id="c7-src"></p>
+      </section>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="c8-h">
+          <span class="exhibit-no">Exhibit 5.8</span>
+          <h2 id="c8-h">Most-named people with a verified role</h2>
+          <p class="sub">Number of articles naming each person. Being named often does not establish influence.</p>
+          <ul class="vlist" id="voices"></ul>
+          <p class="source" id="voices-src"></p>
+        </section>
+        <section class="card" aria-labelledby="c9-h">
+          <span class="exhibit-no">Exhibit 5.9</span>
+          <h2 id="c9-h">Outlets carrying the most articles</h2>
+          <p class="sub" id="outlets-sub"></p>
+          <ul class="plain kv" id="outlets"></ul>
+          <p class="source">Same-outlet duplicates removed. Theme-park trade sites and Southern California News Group papers (which share copy across titles) rank high.</p>
+        </section>
+      </div>
+
+      <section class="card prose" id="method" aria-labelledby="m-h">
+        <span class="exhibit-no">Method and limitations</span>
+        <h2 id="m-h">How this study was built</h2>
+        <div id="method-body"></div>
+      </section>
+
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<script src="data/parks.js"></script>
+<script>window.META = { built: window.PARKS.meta.built, window: window.PARKS.meta.window,
+  refresh_note: "One-off study: data to Nov 30, 2026", extra_sources: "This study also uses Yahoo Finance share prices." };</script>
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  const P = window.PARKS, M = P.meta, $ = id => document.getElementById(id);
+  const CO = ["disney_parks", "universal_parks", "six_flags"], COLOR = { disney_parks: "s1", universal_parks: "s2", six_flags: "s3" };
+  const NAME = b => M.companies[b], POSS = b => NAME(b) + (NAME(b).endsWith("s") ? "'" : "'s"), pct = (x, dp) => Dash.fmtPct(x, dp), esc = Dash.esc;
+  const THIN = 30;   // weeks with fewer articles lean more on the company's recent weeks (shown, not hidden)
+  const TH = M.thresholds, RW = TH.risk.watch, RA = TH.risk.alert, AH = TH.attention.high;
+  const sgn = x => (x > 0 ? "+" : "−") + Math.abs(Math.round(x * 100)) + "%";
+  const days = (a, b) => Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 864e5);
+  let co1 = "six_flags", co2 = "six_flags";
+
+  // ---------- shared facts (computed from the data, used in several places) ----------
+  const levelWeeks = (b, lvl) => P.index[b].filter(w => w.risk_level === lvl);
+  const evIdx = e => P.events[e].index.filter(w => w.week_end >= P.events[e].day0);
+  // consecutive weeks from the first one that meets the condition (a later, separate story is not counted)
+  const run = (e, f) => { let n = 0; for (const w of evIdx(e)) { if (f(w)) n++; else if (n) break; } return n; };
+  const evAlertWeeks = e => run(e, w => w.risk_level === "alert");
+  const evAttnWeeks = e => run(e, w => w.attention != null && w.attention >= AH);
+  const MS = ev => P.milestones.filter(m => m.event === ev);
+  const ms = (ev, frag) => P.milestones.find(m => m.event === ev && m.what.toLowerCase().includes(frag));
+  const golDeath = ms("goliath", "death reported"), belts = ms("goliath", "seat belts"), x2Suits = ms("x2", "ap:");
+  const X = P.x2, SS = P.search_spikes;
+  const orlS = P.orlando.search_periods, orlN = P.orlando.news_periods;
+  const PER = ["before (Jan-Apr 2025)", "opening (May 2025)", "after (Jun 2025-Nov 2026)"];
+
+  function decision() {
+    $("k-window").textContent = `${Dash.fmtDate(M.window[0])} – ${Dash.fmtDate(M.window[1])}`;
+    const al = b => levelWeeks(b, "alert").length;
+    $("d-what").textContent = `Six Flags' autumn 2026 was a safety story: lawsuits and the retirement of its X2 coaster in September, then a rider's death on Goliath in October. Six Flags reached risk Alert in ${al("six_flags")} weeks, all in that period; Universal in ${al("universal_parks")} (the Stardust Racers death in September 2025 and the ruling on it in December); Disney's parks in none.`;
+    $("d-why").textContent = `Two patterns matter for any operator. Risk outlasts attention: after Goliath, coverage volume was back to normal within a week while the risk score stayed at Alert, because what remained was about seat belts, inspections and lawsuits. And a slow-burning issue can stay out of the news: X2 closed ${X.days_closure_to_first_story} days before the first story about it.`;
+    $("d-figures").innerHTML = `
+      <div><span class="figure-num">${X.days_closure_to_first_story} days</span><span class="figure-note">from X2's closure to the first day with five or more stories about it. <a href="#x2">Exhibit 5.3</a></span></div>
+      <div><span class="figure-num">${sgn(golDeath.fun_5d)}</span><span class="figure-note">Six Flags shares in the five trading days after the Goliath death (S&amp;P 500 ${sgn(golDeath.spy_5d)}). <a href="#shares">Exhibit 5.4</a></span></div>
+      <div><span class="figure-num">${pct(orlS[PER[0]])} → ${pct(orlS[PER[2]])}</span><span class="figure-note">Universal Orlando's share of Orlando search before and after Epic Universe opened; its share of news moved far more. <a href="#orlando">Exhibit 5.5</a></span></div>`;
+  }
+
+  // ---------- Exhibit 5.1: weekly risk and attention ----------
+  function weekly() {
+    const W = P.index[co1], labels = W.map(w => w.week_end), c = Dash.tok(COLOR[co1]);
+    const nA = levelWeeks(co1, "alert").length, nW = levelWeeks(co1, "watch").length;
+    const peak = W.filter(w => w.risk != null).reduce((a, b) => (b.risk > a.risk ? b : a));
+    $("c1-h").textContent = `${NAME(co1)}: ${nA ? `${nA} Alert week${nA > 1 ? "s" : ""} and ` : "no Alert weeks; "}${nW} Watch week${nW === 1 ? "" : "s"}; peak risk ${Math.round(peak.risk)} in the week ending ${Dash.fmtDate(peak.week_end)}`;
+    $("c1-sub").textContent = `Line: risk (how negative and how serious the coverage is). Bars: attention (how unusual the volume is against the previous eight weeks). Both 0–100. Watch ≥ ${RW}, Alert ≥ ${RA}.`;
+    Dash.legend($("c1-legend"), [{ label: "Risk", color: c }, { label: "Attention", color: Dash.tok("muted-series") }]);
+    const SC = Dash.statusColors();
+    Dash.chart("c1", { type: "bar",
+      data: { labels, datasets: [
+        { type: "line", label: "Risk", data: W.map(w => w.risk), borderColor: c, backgroundColor: c, spanGaps: false, order: 0,
+          pointRadius: W.map(w => (w.risk_level === "alert" || w.risk_level === "watch") ? 3.5 : 0),
+          pointBackgroundColor: W.map(w => w.risk_level === "alert" ? SC.alert : Dash.tok("page")),
+          pointBorderColor: W.map(w => w.risk_level === "alert" ? SC.alert : c), pointBorderWidth: 1.5 },
+        { label: "Attention", data: W.map(w => w.attention), backgroundColor: Dash.tok("muted-series"), maxBarThickness: 8, order: 1 } ] },
+      options: { layout: { padding: { top: 8 } },
+        scales: { x: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, autoSkip: true, maxTicksLimit: Dash.narrow() ? 5 : 9, callback: (v, i) => Dash.fmtMonth(labels[i]) } }),
+                  y: Dash.axis({ min: 0, max: 100, ticks: { color: Dash.tok("text-3"), stepSize: 25 } }) },
+        plugins: { tooltip: { callbacks: { title: i => "Week ending " + Dash.fmtDate(labels[i[0].dataIndex]),
+            afterBody: i => { const w = W[i[0].dataIndex]; return w.status === "scored" ? [`${Dash.fmtInt(w.articles)} articles · ${w.reading}`] : [`${Dash.fmtInt(w.articles)} articles · not scored (${w.status.replace("_", " ")})`]; } } },
+          annotation: { annotations: {
+            watch: { type: "line", yMin: RW, yMax: RW, borderColor: SC.watch, borderWidth: 1, borderDash: [4, 3], label: { display: true, content: "Watch", position: "start", backgroundColor: "transparent", color: Dash.tok("text-3"), font: { size: 10.5 }, yAdjust: -8 } },
+            alert: { type: "line", yMin: RA, yMax: RA, borderColor: SC.alert, borderWidth: 1, label: { display: true, content: "Alert", position: "start", backgroundColor: "transparent", color: SC.alert, font: { size: 10.5 }, yAdjust: -8 } } } } } } });
+    Dash.table($("t1"), ["Week ending", "Articles", "Attention", "Risk", "Reading"],
+      W.map(w => [Dash.fmtDate(w.week_end), Dash.fmtInt(w.articles), w.attention ?? "–", w.risk ?? "–", w.status === "scored" ? esc(w.reading) : `<span class="muted">${esc(w.status.replace("_", " "))}</span>`]), [1, 2, 3]);
+    Dash.download($("dl-weekly"), `${co1}-weekly-risk-attention.csv`, ["week_end", "articles", "attention", "risk", "risk_level", "reading"],
+      W.map(w => [w.week_end, w.articles, w.attention, w.risk, w.risk_level, w.reading]));
+    const F = P.flagged[co1].filter(f => f.risk_level === "watch" || f.risk_level === "alert");
+    Dash.table($("flag-table"), ["Week ending", "Risk", "Articles", "Attention", "Most widely carried serious or negative headlines that week"],
+      F.map(f => [Dash.fmtDate(f.week_end), Dash.chip(f.risk_level, `${f.risk_level === "alert" ? "Alert" : "Watch"} · ${Math.round(f.risk)}`),
+        `${Dash.fmtInt(f.articles)}${f.articles < THIN ? ` <span class="muted small">(few)</span>` : ""}`,
+        f.attention == null ? "–" : `${Math.round(f.attention)}${f.attention >= TH.attention.very_high ? " (very high)" : f.attention >= AH ? " (high)" : ""}`,
+        f.headlines.map(h => `${Dash.link(h.url, h.title)} <span class="muted small">· ${h.outlets} outlet${h.outlets === 1 ? "" : "s"}</span>`).join("<br>")]));
+    $("c1-src").textContent = `GDELT GKG via BigQuery: English-language articles about ${POSS(co1)} parks (${Dash.fmtInt(M.articles[co1])} over the window), same-outlet duplicates removed, licensed parks excluded. Risk = half negative-tone share, half issue severity, steadied in thin weeks; weeks with fewer than 5 articles and the first 8 weeks (no baseline yet) are not scored. Thresholds are the 90th and 97.5th percentiles of all three companies' scored weeks. In weeks marked "few" (under ${THIN} articles) the score leans on the company's recent weeks, so a quiet week straight after a crisis can stay at Watch. Halloween events are never counted as negative; apparent suicides and death round-ups are left out of both scores. Headlines that name a person who died are not shown.`;
+  }
+
+  // ---------- Exhibit 5.2: safety comparison ----------
+  const EV = ["stardust_racers", "goliath"], EVC = { stardust_racers: "s2", goliath: "s3" };
+  const EVN = { stardust_racers: "Stardust Racers (Universal, Sept 2025)", goliath: "Goliath (Six Flags, Oct 2026)" };
+  function msList(el, ev) {
+    const d0 = P.events[ev] ? P.events[ev].day0 : null;
+    el.innerHTML = MS(ev).map((m, i) => `<li class="${i === 0 ? "first" : ""}"><span class="when">${d0 ? `Day ${days(d0, m.date)} · ` : ""}${Dash.fmtDate(m.date)}</span>
+      <span class="what">${esc(m.what)}</span>
+      <div class="src">${Dash.link(m.url, m.title)} · ${esc(m.domain)}</div></li>`).join("");
+  }
+  function safety() {
+    const S = P.events.stardust_racers, G = P.events.goliath, n = 60;
+    Dash.legend($("c2-legend"), EV.map(e => ({ label: EVN[e], color: Dash.tok(EVC[e]) })));
+    Dash.chart("c2", { type: "line", data: { labels: [...Array(n).keys()], datasets: EV.map(e => ({ label: EVN[e], data: P.events[e].daily.slice(0, n), borderColor: Dash.tok(EVC[e]), backgroundColor: Dash.tok(EVC[e]), cubicInterpolationMode: "default", tension: 0 })) },
+      options: { scales: { x: Dash.axis({ grid: { display: false }, title: { display: true, text: "Days since the death was first reported", color: Dash.tok("text-3") }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, autoSkip: false, callback: v => v % 10 === 0 ? v : "" } }),
+                           y: Dash.axis({ min: 0, ticks: { color: Dash.tok("text-3") } }) },
+        plugins: { tooltip: { callbacks: { title: i => "Day " + i[0].dataIndex } } } } });
+    Dash.table($("t2"), ["Day", ...EV.map(e => EVN[e])], [...Array(n).keys()].map(d => [d, ...EV.map(e => P.events[e].daily[d])]), [0, 1, 2]);
+    const rows = [
+      ["Headlines naming the ride, days 0–2", e => pct(P.events[e].share_days_0_2) + " of the first 90 days"],
+      ["Days until 90% of the ride coverage had run", e => String(P.events[e].days_to_90pct)],
+      ["Outlets in the first 30 days", e => Dash.fmtInt(P.events[e].outlets_30d)],
+      ["Median article tone, first 30 days", e => Dash.fmtTone(P.events[e].median_tone_30d)],
+      ["Consecutive weeks of high attention (company)", e => String(evAttnWeeks(e))],
+      ["Consecutive weeks at risk Alert (company)", e => String(evAlertWeeks(e))],
+    ];
+    $("cmp").innerHTML = `<div class="table-wrap" style="margin-top:var(--sp-3)"><table class="cmp"><thead><tr><th>Measure</th>${EV.map(e => `<th class="num">${esc(EVN[e].split(" (")[0])}</th>`).join("")}</tr></thead><tbody>${
+      rows.map(r => `<tr><td>${esc(r[0])}</td>${EV.map(e => `<td class="num">${r[1](e)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const sWorking = ms("stardust_racers", "working properly"), sReopen = ms("stardust_racers", "reopen");
+    const gClose = ms("goliath", "nine coasters");
+    $("sf-note1").innerHTML = `<strong>Universal</strong> said on day ${days(S.day0, sWorking.date)} that the ride had been working properly and on day ${days(S.day0, sReopen.date)} that it would reopen. <strong>Six Flags</strong> closed nine coasters nationwide on day ${days(G.day0, gClose.date)} and said on day ${days(G.day0, belts.date)} that Goliath would reopen with seat belts.`;
+    $("sf-note2").textContent = `Stardust Racers' coverage stayed high for longer (${evAttnWeeks("stardust_racers")} weeks of high attention against ${evAttnWeeks("goliath")}) and was more negative in tone (median ${Dash.fmtTone(S.median_tone_30d)} against ${Dash.fmtTone(G.median_tone_30d)}). Both companies sat at risk Alert for the first weeks (${evAlertWeeks("stardust_racers")} and ${evAlertWeeks("goliath")}).`;
+    $("ms-a-h").textContent = "Stardust Racers, Epic Universe";
+    $("ms-b-h").textContent = "Goliath, Six Flags Over Georgia";
+    msList($("ms-a"), "stardust_racers");
+    msList($("ms-b"), "goliath");
+  }
+
+  // ---------- Exhibit 5.3: X2 ----------
+  function x2() {
+    const start = X.daily_from, labels = X.daily.map((_, i) => { const d = new Date(start + "T00:00:00"); d.setDate(d.getDate() + i); return d.toISOString().slice(0, 10); });
+    const iClose = labels.indexOf(X.closed), iFirst = labels.indexOf(X.first_day_with_5_plus);
+    $("c3-h").textContent = `X2 closed ${X.days_closure_to_first_story} days before the story broke`;
+    Dash.chart("c3", { type: "bar", data: { labels, datasets: [{ label: "Headlines naming X2", data: X.daily, backgroundColor: Dash.tok("s3"), maxBarThickness: 4, barPercentage: 1, categoryPercentage: 1 }] },
+      options: { scales: { x: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, autoSkip: false, callback: (v, i) => labels[i].endsWith("-01") ? Dash.fmtMonth(labels[i]) : "" } }),
+                           y: Dash.axis({ min: 0, ticks: { color: Dash.tok("text-3") } }) },
+        plugins: { tooltip: { callbacks: { title: i => Dash.fmtDate(labels[i[0].dataIndex]) } },
+          annotation: { annotations: {
+            gap: { type: "box", xMin: iClose, xMax: iFirst, backgroundColor: Dash.tok("band"), borderWidth: 0,
+                   label: { display: true, content: `${X.days_closure_to_first_story} days, ${X.records_jul_12_to_aug_26} headlines`, position: { x: "center", y: "start" }, color: Dash.tok("text-2"), font: { size: 11 } } },
+            closed: { type: "line", xMin: iClose, xMax: iClose, borderColor: Dash.tok("text-1"), borderWidth: 1, borderDash: [3, 3],
+                      label: { display: true, content: "X2 closes", position: "end", backgroundColor: Dash.tok("page"), color: Dash.tok("text-1"), font: { size: 10.5 } } } } } } } });
+    Dash.table($("t3"), ["Month", "Headlines naming X2"], Object.entries(X.records_by_month).map(([m, v]) => [Dash.fmtMonth(m), v]), [1]);
+    $("x2-note").textContent = `X2 closed on ${Dash.fmtDate(X.closed)}. In the following ${X.days_closure_to_first_story} days, ${X.records_jul_12_to_aug_26} headlines named the ride. The story began on ${Dash.fmtDate(X.first_day_with_5_plus)} with reports of brain injuries; lawsuits and the ride's retirement followed in September, and a third death linked to it was reported in November.`;
+    msList($("ms-x2"), "x2");
+  }
+
+  // ---------- Exhibit 5.4: share price ----------
+  function shares() {
+    const W = P.prices.weekly, labels = W.map(w => w.week);
+    const marks = P.milestones.filter(m => m.fun_5d != null && (m.event === "six_flags_business" || m === golDeath || m === belts || m === x2Suits || m.what.startsWith("X2 retired")))
+      .sort((a, b) => a.date.localeCompare(b.date)).map((m, i) => Object.assign({ n: i + 1 }, m));
+    const fun = Dash.tok("s3"), spy = Dash.tok("muted-series");
+    $("c4-h").textContent = `Six Flags shares fell ${Math.round(-P.prices.fun_change * 100)}% over the window while the S&P 500 rose ${Math.round(P.prices.spy_change * 100)}%`;
+    Dash.legend($("c4-legend"), [{ label: "Six Flags (FUN)", color: fun }, { label: "S&P 500 (SPY)", color: spy }]);
+    Dash.chart("c4", { type: "line", data: { labels, datasets: [
+        { label: "Six Flags (FUN)", data: W.map(w => w.fun), borderColor: fun, backgroundColor: fun },
+        { label: "S&P 500 (SPY)", data: W.map(w => w.spy), borderColor: spy, backgroundColor: spy } ] },
+      options: { layout: { padding: { top: 24 } },
+        scales: { x: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, autoSkip: true, maxTicksLimit: Dash.narrow() ? 5 : 9, callback: (v, i) => Dash.fmtMonth(labels[i]) } }),
+                  y: Dash.axis({ min: 0, ticks: { color: Dash.tok("text-3") } }) },
+        plugins: { tooltip: { callbacks: { title: i => "Week to " + Dash.fmtDate(labels[i[0].dataIndex]) } },
+          annotation: { annotations: Dash.eventMarkers(marks, labels, Dash.weekMatch) } } } });
+    Dash.table($("t4"), ["Week to", "Six Flags (index)", "S&P 500 (index)"], W.map(w => [Dash.fmtDate(w.week), w.fun, w.spy]), [1, 2]);
+    Dash.table($("px-table"), ["#", "Date", "Milestone", "Six Flags, 5 trading days", "S&P 500, 5 trading days"],
+      marks.map(m => [m.n, Dash.fmtDate(m.date), `${esc(m.what)}<br><span class="muted small">${Dash.link(m.url, m.title)}</span>${m.results_day_in_window ? `<br><span class="small"><strong>Includes a quarterly results day (${Dash.fmtDay(m.results_day_in_window)})</strong></span>` : ""}`,
+        sgn(m.fun_5d), sgn(m.spy_5d)]), [0, 3, 4]);
+    const big = P.prices.largest_moves.slice().sort((a, b) => Math.abs(b.fun) - Math.abs(a.fun)).slice(0, 5);
+    $("c4-src").innerHTML = `Yahoo Finance daily adjusted closes ($${P.prices.fun_first_close} to $${P.prices.fun_last_close}). Returns run from the close before each milestone. The largest single-day moves came on other days: ${big.map(b => `${Dash.fmtDate(b.date)} (${sgn(b.fun)})`).join(", ")}; most fell on quarterly results days. Share prices describe what happened; they do not show that a story caused a move. Disney's and Comcast's share prices are not shown because parks are a minority of each company.`;
+  }
+
+  // ---------- actions ----------
+  function actionPlan() {
+    const gIdx = evIdx("goliath");
+    Dash.actions($("actions"), [
+      { pri: "high", action: "Add an operations signal to reputation monitoring",
+        detail: "Ride closures over a set length, inspection findings, injury claims and lawsuits filed, reviewed weekly alongside the news.",
+        evidence: `X2 closed ${X.days_closure_to_first_story} days before the story broke; ${X.records_jul_12_to_aug_26} headlines named it in between. <a href="#x2">Exhibit 5.3</a>`,
+        owner: "Park operations + Legal + Communications", when: "Next 90 days",
+        plan: { signal: "An operational or legal event that the press has not yet reported.",
+                interpretation: "The company sees slow-burning safety issues first; news monitoring sees them only once they are already public.",
+                decision: "Which operational events trigger a communications review, and who signs off on proactive disclosure.",
+                activation: "A shared weekly log of extended ride closures, inspection results and claims, with a prepared holding statement for each open item.",
+                measurement: "Days from operational event to communications review, against this study's 46-day baseline for X2.",
+                depends: "Internal closure, inspection and claims data." } },
+      { pri: "high", action: "Plan safety communications for weeks two to four, not only day one",
+        detail: "Inspections, design changes and lawsuits keep the story serious after the volume falls.",
+        evidence: `After Goliath, attention was high for ${evAttnWeeks("goliath")} week and risk stayed at Alert for ${evAlertWeeks("goliath")} weeks. <a href="#weekly">Exhibit 5.1</a>`,
+        owner: "Communications + Park operations", when: "Before the next incident",
+        plan: { signal: "Risk still at Watch or Alert after attention has returned to normal.",
+                interpretation: "The audience still paying attention is the one that matters most: regulators, plaintiffs' lawyers, investors and local press.",
+                decision: "What the company will say at each later milestone (inspection result, design change, reopening, cause of death).",
+                activation: "A milestone calendar for the four weeks after an incident, with an owner and a statement for each.",
+                measurement: "Weeks from incident to risk back below Watch, against Goliath (Exhibit 5.1) and Stardust Racers." } },
+      { pri: "high", action: "Pair the first statement with a visible safety action",
+        detail: "Closing similar rides and announcing a specific change gave reporters something new to report.",
+        evidence: `Six Flags closed nine coasters on day 1 and announced seat belts on day 12; its shares moved ${sgn(belts.fun_5d)} in the five days after the seat-belt news (S&amp;P 500 ${sgn(belts.spy_5d)}). A pattern, not proof. <a href="#safety">Exhibit 5.2</a>`,
+        owner: "Executive team + Park operations", when: "Incident playbook" },
+      { pri: "medium", action: "Universal: rebuild Epic Universe's story after the opening",
+        detail: "The opening lifted news share for one month; the negative share of Universal Orlando coverage then rose sharply.",
+        evidence: `Negative share of Universal Orlando news: ${pct(P.orlando.news_neg_share.uor[PER[0]])} before the opening, ${pct(P.orlando.news_neg_share.uor[PER[2]])} after. <a href="#orlando">Exhibit 5.5</a>`,
+        owner: "Universal Orlando communications", when: "Next 6 months" },
+      { pri: "medium", action: "Universal and Six Flags in California: earn the coverage the search interest suggests",
+        detail: "Local and trade media for Universal Studios Hollywood, Knott's and Magic Mountain.",
+        evidence: `Universal Studios Hollywood has ${pct(P.socal.search_share.universal_hollywood)} of the region's search interest but ${pct(P.socal.news_share.universal_hollywood)} of its news. <a href="#socal">Exhibit 5.6</a>`,
+        owner: "Regional communications", when: "Next season" },
+      { pri: "low", action: "Disney: watch pricing as the rising issue",
+        detail: "No Alert week in 23 months; Watch weeks came from individual park incidents.",
+        evidence: `Disney reached Watch ${levelWeeks("disney_parks", "watch").length} times and Alert never. <a href="#issues">Exhibit 5.7</a>`,
+        owner: "Insights", when: "Monthly" },
+    ]);
+  }
+
+  // ---------- Exhibit 5.5: Orlando ----------
+  function orlando() {
+    const N = P.orlando.news_monthly, S = P.orlando.search_monthly, months = N.map(m => m.month), c = Dash.tok("s2");
+    $("c5-h").textContent = `Epic Universe moved Universal's share of Orlando news, not its share of search`;
+    $("c5-legend").innerHTML = `<span style="color:${c}"><i class="key-line"></i></span><span>Share of news</span>&nbsp;&nbsp;<span style="color:${c}"><i class="key-line dash"></i></span><span>Share of search</span>`;
+    const sMap = Object.fromEntries(S.map(m => [m.month, m.universal_orlando_share]));
+    Dash.chart("c5", { type: "line", data: { labels: months, datasets: [
+        { label: "Share of news", data: N.map(m => m.uor_share * 100), borderColor: c, backgroundColor: c },
+        { label: "Share of search", data: months.map(m => sMap[m] == null ? null : sMap[m] * 100), borderColor: c, backgroundColor: c, borderDash: [5, 4] } ] },
+      options: { layout: { padding: { top: 20 } },
+        scales: { x: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, autoSkip: true, maxTicksLimit: Dash.narrow() ? 5 : 9, callback: (v, i) => Dash.fmtMonth(months[i]) } }),
+                  y: Dash.axis({ min: 0, max: 100, ticks: { color: Dash.tok("text-3"), stepSize: 25, callback: v => v + "%" } }) },
+        plugins: { tooltip: { callbacks: { title: i => Dash.fmtMonth(months[i[0].dataIndex]), label: x => ` ${x.dataset.label}: ${x.parsed.y.toFixed(0)}%` } },
+          annotation: { annotations: Dash.eventMarkers([{ n: 1, date: "2025-05-22" }], months, Dash.monthMatch) } } } });
+    Dash.table($("t5"), ["Month", "Walt Disney World articles", "Universal Orlando articles", "Universal share of news", "Universal share of search"],
+      N.map(m => [Dash.fmtMonth(m.month), m.wdw, m.uor, pct(m.uor_share), sMap[m.month] == null ? "–" : pct(sMap[m.month])]), [1, 2, 3, 4]);
+    const pv = P.orlando.preview_headline;
+    $("orl-note1").textContent = `Universal Orlando's share of Orlando park news was ${pct(orlN[PER[0]].universal_share_of_voice)} before the opening (marker 1, May 22, 2025), ${pct(orlN[PER[1]].universal_share_of_voice)} in the opening month and ${pct(orlN[PER[2]].universal_share_of_voice)} afterwards. Its share of search was ${pct(orlS[PER[0]])}, ${pct(orlS[PER[1]])} and ${pct(orlS[PER[2]])}: Walt Disney World's lead in what people look up did not move.`;
+    $("orl-note2").innerHTML = `Search for Epic Universe itself peaked in the week of ${Dash.fmtDate(P.orlando.peak_epic_week)}, six weeks before opening, when the press previews ran (${Dash.link(pv.url, pv.title)}, ${pv.outlets} outlets). Interest is highest when people first see a new park, which argues for front-loading opening communications.`;
+    $("c5-src").textContent = `News: GDELT GKG, articles about Walt Disney World and Universal Orlando (Epic Universe counts as Universal Orlando). Search: Google Trends topic entities, US, in one request; share = Universal Orlando ÷ (Walt Disney World + Universal Orlando). Trends values are relative within the request, not search counts.`;
+  }
+
+  // ---------- Exhibit 5.6: Southern California ----------
+  function socal() {
+    const parks = [["disneyland", "Disneyland Resort"], ["universal_hollywood", "Universal Studios Hollywood"], ["knotts_magic_mountain", "Knott's + Magic Mountain"]];
+    const NS = P.socal.news_share, SS2 = P.socal.search_share;
+    $("c6-h").textContent = `Universal Studios Hollywood gets ${Math.round(SS2.universal_hollywood / NS.universal_hollywood)} times more search share than news share`;
+    Dash.legend($("c6-legend"), [{ label: "News", color: Dash.tok("text-2") }, { label: "Search", color: Dash.tok("muted-series") }], "sq");
+    Dash.chart("c6", { type: "bar", data: { labels: parks.map(p => Dash.narrow() ? p[1].replace("Universal Studios Hollywood", "Universal Hollywood") : p[1]),
+        datasets: [{ label: "News", data: parks.map(p => NS[p[0]] * 100), backgroundColor: Dash.tok("text-2"), maxBarThickness: 14 },
+                   { label: "Search", data: parks.map(p => SS2[p[0]] * 100), backgroundColor: Dash.tok("muted-series"), maxBarThickness: 14 }] },
+      options: { indexAxis: "y", interaction: { mode: "index", intersect: false, axis: "y" },
+        scales: { x: Dash.axis({ min: 0, max: 100, ticks: { color: Dash.tok("text-3"), callback: v => v + "%" } }), y: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-2") } }) },
+        plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.x.toFixed(0)}%` } } } } });
+    Dash.table($("t6"), ["Park", "Share of news", "Share of search"], parks.map(p => [p[1], pct(NS[p[0]]), pct(SS2[p[0]])]), [1, 2]);
+    $("sc-note").textContent = `Disneyland has ${pct(NS.disneyland)} of Southern California park news but ${pct(SS2.disneyland)} of search. Universal Studios Hollywood has ${pct(NS.universal_hollywood)} of news and ${pct(SS2.universal_hollywood)} of search; Knott's and Magic Mountain together ${pct(NS.knotts_magic_mountain)} and ${pct(SS2.knotts_magic_mountain)}.`;
+  }
+
+  // ---------- Exhibits 5.7-5.9: issues, voices, outlets ----------
+  function issues() {
+    const I = P.issues[co2].filter(i => i.reach >= 0.01).slice().sort((a, b) => b.reach - a.reach), c = Dash.tok(COLOR[co2]);
+    $("c7-sub").textContent = `Share of ${POSS(co2)} coverage by issue (a headline can carry several). Dark bars are issues that threaten trust or safety (severity 3).`;
+    Dash.chart("c7", { type: "bar", data: { labels: I.map(i => i.issue), datasets: [{ label: "Share of coverage", data: I.map(i => i.reach * 100),
+        backgroundColor: I.map(i => i.severity === 3 ? Dash.tok("text-1") : c), maxBarThickness: 14 }] },
+      options: { indexAxis: "y", interaction: { mode: "nearest", intersect: false, axis: "y" },
+        scales: { x: Dash.axis({ min: 0, ticks: { color: Dash.tok("text-3"), callback: v => v + "%" } }), y: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-2"), font: { size: 11 } } }) },
+        plugins: { tooltip: { callbacks: { label: x => { const i = I[x.dataIndex]; return [` ${x.parsed.x.toFixed(1)}% of coverage (${Dash.fmtInt(i.articles)} articles)`, ` ${pct(i.negativity)} negative-toned`]; } } } } } });
+    Dash.table($("t7"), ["Issue", "Severity", "Articles", "Share of coverage", "Negative-toned", "Most widely carried headline"],
+      I.map(i => [esc(i.issue), i.severity, Dash.fmtInt(i.articles), pct(i.reach, 1), pct(i.negativity), i.top ? Dash.link(i.top.url, i.top.title) : "–"]), [1, 2, 3, 4]);
+    $("c7-src").textContent = `Keyword rules on headlines. On a held-out sample classified headline by headline (AI-assisted, blind to the rules), the safety rule had precision ${pct(M.safety_rule.precision)} and recall ${pct(M.safety_rule.recall)}; severity matched the review ${pct(M.severity_agreement)} of the time. Severity: 3 threatens trust or safety, 2 serious, 1 irritant, 0 business as usual (an analyst judgement, open to change).`;
+    const V = P.voices[co2];
+    $("voices").innerHTML = V.map(v => `<li><span class="nm">${esc(v.name)}</span><span class="ct">${Dash.fmtInt(v.articles)}</span>
+      <span class="rl">${esc(v.role)} · ${Dash.link(v.source, v.source_title ? "source headline" : "source")}${v.source_date ? ` (${Dash.fmtDate(v.source_date)})` : ""}</span></li>`).join("");
+    $("voices-src").textContent = co2 === "universal_parks"
+      ? "Names from GDELT. Universal's headlines rarely state roles, so each role was checked against the company's or another named source. People named mainly just after a death are not listed; reporters, photographers, places and characters are left out."
+      : "Names from GDELT; a role is shown only where a headline in the data states it (linked). People named mainly just after a death are not listed; places and characters are left out.";
+    $("outlets-sub").textContent = `${NAME(co2)}: ${Dash.fmtInt(M.outlets[co2])} outlets over the window. Top 8 by articles about the parks.`;
+    $("outlets").innerHTML = P.outlets[co2].map(([d, n]) => `<li><span>${esc(d)}</span><span class="count">${Dash.fmtInt(n)}</span></li>`).join("");
+  }
+
+  function method() {
+    const pf = M.precision_fresh;
+    $("method-body").innerHTML = `
+      <p><strong>Data.</strong> English-language news from the GDELT Global Knowledge Graph (via Google BigQuery), ${Dash.fmtDate(M.window[0])} – ${Dash.fmtDate(M.window[1])}: ${CO.map(b => `${Dash.fmtInt(M.articles[b])} articles about ${POSS(b)} parks`).join(", ")}. Google Trends topic entities (US, weekly). Yahoo Finance daily adjusted closes. No social media, survey or internal data. Data cost: $0.</p>
+      <p><strong>Which articles count.</strong> A headline must name a park, a resort or the parks business; a bare "Disney" or "Universal" never counts. Headlines that only borrow a park's name (figures of speech, celebrity outings, crimes that mention a trip, prize draws) are excluded. On a final sample of headlines the rules had not seen, reviewed one by one (AI-assisted), ${CO.map(b => `${pct(pf[b].precision, 1)} of ${POSS(b)} (n = ${pf[b].n})`).join(", ")} were about the parks; the misses were celebrity, prize-draw and landmark stories, not negative park news.</p>
+      <p><strong>Licensed parks</strong> (Tokyo Disney Resort, Disneyland Abu Dhabi, Universal Studios Singapore, Universal Beijing, Six Flags Qiddiya) are owned or run by other companies and are left out of each company's index (${CO.map(b => `${pct(M.licensed[b].share, 1)} of ${POSS(b)} coverage`).join(", ")}).</p>
+      <p><strong>Risk and attention.</strong> Two weekly scores per company. Attention compares the week's volume with the median of the previous eight weeks. Risk combines the share of negative-toned articles with the severity of the issues in the week's headlines, and is steadied toward the company's recent level when a week has few articles. Thresholds come from this study's own data (90th and 97.5th percentiles) and are not comparable with the airline and restaurant studies.</p>
+      <p><strong>Special cases.</strong> Halloween events (Halloween Horror Nights, Fright Fest, Knott's Scary Farm) are never counted as negative, although automated tone reads "horror" as negative; they are ${pct(M.horror_event_share.universal_parks)} of Universal's coverage. Apparent suicides at resort hotels and round-ups that add up unrelated deaths are never treated as safety incidents and are left out of both scores. The people who died are not named anywhere in this study, and headlines that name them are not shown.</p>
+      <p><strong>Limitations.</strong> Headline-led matching misses stories that mention a company only in the text. Automated tone measures the language of coverage, not public opinion. Google Trends values are relative within one request. Share-price moves describe what happened and do not establish cause. The response comparison is two events, not a test.</p>`;
+  }
+
+  function render() {
+    decision();
+    Dash.segmented($("f-co1"), CO.map(b => ({ value: b, label: NAME(b) })), co1, v => { co1 = v; weekly(); });
+    Dash.segmented($("f-co2"), CO.map(b => ({ value: b, label: NAME(b) })), co2, v => { co2 = v; issues(); });
+    weekly(); safety(); x2(); shares(); actionPlan(); orlando(); socal(); issues(); method();
+    ["1", "2", "3", "4", "5", "6", "7"].forEach(n => Dash.tableToggle(`t${n}-btn`, `t${n}`));
+    Dash.contents($("toc"), [
+      { id: "weekly", label: "Weekly risk and attention" }, { id: "safety", label: "Two safety responses" },
+      { id: "x2", label: "X2: the slow burn" }, { id: "shares", label: "Six Flags share price" },
+      { id: "actions-sec", label: "Priority actions" }, { id: "orlando", label: "Orlando" }, { id: "socal", label: "Southern California" },
+      { id: "issues", label: "Issues" }, { id: "method", label: "Method and limitations" }]);
+  }
+  Dash.start(render);
+})();
+</script>
+</body>
+</html>

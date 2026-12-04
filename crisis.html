@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spirit Airlines Crisis</title>
+<meta name="description" content="Study 02: Spirit Airlines' collapse as a retrospective early-warning analysis, with a phased response plan and stakeholder communications for an organization in a similar position.">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#13294b">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reputation Signals">
+<meta property="og:title" content="Spirit Airlines Crisis · Reputation Signals">
+<meta property="og:description" content="Study 02: Spirit Airlines' collapse as a retrospective early-warning analysis, with a phased response plan and stakeholder communications for an organization in a similar position.">
+<meta property="og:image" content="https://reputation.garronrodgers.com/assets/og.png">
+<link rel="canonical" href="https://reputation.garronrodgers.com/crisis.html">
+<meta property="og:url" content="https://reputation.garronrodgers.com/crisis.html">
+<meta name="twitter:card" content="summary_large_image">
+<!--/HEAD-->
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .spine-panel .lbl { margin-top: var(--sp-3); }
+  .milestones { list-style: none; padding: 0; margin: var(--sp-4) 0 0; border-left: 2px solid var(--text-1); }
+  .milestones li { position: relative; padding: 0 0 var(--sp-4) var(--sp-4); max-width: 80ch; }
+  .milestones li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--page); border: 2px solid var(--text-1); }
+  .milestones li.alert::before { background: var(--st-alert); border-color: var(--st-alert); }
+  .milestones li.thin::before { border-radius: 1px; background: repeating-linear-gradient(135deg, var(--st-insufficient) 0 1.5px, transparent 1.5px 4px); border-color: var(--st-insufficient); }
+  .milestones li.phase { padding-top: var(--sp-2); }
+  .milestones li.phase::before { width: 16px; height: 4px; border-radius: 0; left: -9px; top: 18px; background: var(--text-1); border: 0; }
+  .milestones .when { font-family: var(--mono); font-size: 0.78rem; color: var(--text-3); display: block; }
+  .milestones .what { font-weight: 600; }
+  .milestones .tag { font-size: 0.8rem; font-weight: 600; color: var(--text-3); margin-left: var(--sp-2); }
+  .milestones p { margin: 2px 0 0; color: var(--text-2); font-size: 0.94rem; }
+  .milestones .phase-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; }
+
+  .windows { list-style: none; padding: 0; margin: var(--sp-3) 0 0; }
+  .windows > li { border-top: 2px solid var(--text-1); padding: var(--sp-3) 0 var(--sp-4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2) var(--sp-5); }
+  .windows > li:last-child { border-top-color: var(--st-alert); }
+  @media (min-width: 960px) { .windows > li { grid-template-columns: 15rem minmax(0, 1fr); } }
+  .windows .wn { font-family: var(--mono); font-size: 0.78rem; color: var(--text-3); }
+  .windows h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; margin: 2px 0 var(--sp-1); }
+  .windows .job { font-weight: 600; }
+  .windows .data { font-size: 0.9rem; color: var(--text-2); margin-top: var(--sp-2); }
+  .windows dl { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--sp-2) var(--sp-3); margin: 0; font-size: 0.92rem; }
+  .windows dt { color: var(--text-3); font-weight: 600; }
+  .windows dd { margin: 0; max-width: var(--measure); }
+  @media (max-width: 640px) { .windows dl { grid-template-columns: 1fr; gap: 2px; } .windows dd { margin-bottom: var(--sp-2); } }
+  .appr { font-size: 0.84rem; color: var(--text-3); }
+  .stake td:first-child { font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="wrap">
+  <section class="page-head">
+    <div class="kicker"><span>Study 02 · Crisis response strategy</span><span class="date">Retrospective analysis, Feb 1 – Sep 30, 2026</span></div>
+    <h1>Spirit Airlines: early warning and crisis response</h1>
+    <p class="lede">What warning signals were visible in public coverage before Spirit stopped flying, what happened during and after the shutdown, and how an organization in a similar position could prepare and respond. The recommendations are illustrative: this study has no access to Spirit's internal information.</p>
+    <div class="page-tools" id="page-tools"></div>
+  </section>
+
+  <section class="decision" aria-label="Executive summary">
+    <dl>
+      <dt>What happened</dt><dd class="lead" id="d-what"></dd>
+      <dt>Why it matters</dt><dd id="d-why"></dd>
+      <dt>Action required?</dt><dd><span class="verdict act">For a company in financial distress: prepare before any announcement, and plan for weeks of aftermath</span></dd>
+      <dt>Decision</dt><dd>When to activate crisis preparation, and how long to sustain stakeholder communication after an announcement.</dd>
+      <dt>Owner</dt><dd>Executive team, with communications, customer operations, human resources and legal.</dd>
+    </dl>
+    <div class="figures" id="d-figures"></div>
+  </section>
+
+  <div class="report">
+    <nav class="contents" id="toc" aria-label="On this page"></nav>
+    <div class="report-body">
+
+      <section class="card" id="chronology" aria-labelledby="ch-h" style="border-top:2px solid var(--rule)">
+        <div class="card-head">
+          <div><span class="exhibit-no">Exhibit 2.1</span><h2 id="ch-h">Chronology: warning signals, shutdown, fade and aftermath</h2>
+            <p class="sub">Top: the weekly Reputation Risk Index. Bottom: articles about Spirit per day, with the four coverage phases shaded. The milestones below are taken from the data, each with its source.</p></div>
+          <div><button class="link-btn" id="t1-btn" aria-expanded="false" aria-controls="t1">Show data table</button><br><span id="dl-daily"></span></div>
+        </div>
+        <div class="spine-panel">
+          <span class="lbl">Weekly risk index</span>
+          <div class="legend" id="w-legend"></div>
+          <div class="chart" style="height:150px"><canvas id="cw" role="img" aria-label="Spirit's weekly risk index, February to September"></canvas></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--sp-2)">
+            <span class="lbl">Articles per day</span><div class="seg" id="f-scale"></div>
+          </div>
+          <div class="chart tall"><canvas id="c1" role="img" aria-label="Daily articles about Spirit with phases shaded"></canvas></div>
+        </div>
+        <div id="t1" class="data-table" hidden></div>
+        <ol class="milestones" id="milestones"></ol>
+        <p class="source">GDELT GKG via BigQuery: English-language articles about Spirit (in the headline or named 3+ times); same-outlet duplicates removed. Phases are fixed date ranges set at the start of the analysis. "Earliest appearance" means earliest in the collected data, not proof of who broke a story.</p>
+      </section>
+
+      <section class="card" id="response" aria-labelledby="rp-h">
+        <span class="exhibit-no">Exhibit 2.2</span>
+        <h2 id="rp-h">Response plan for each phase of the coverage</h2>
+        <p class="sub">The timing of each window comes from Spirit's coverage; the decisions and actions are recommendations for an organization facing a similar event. Items marked "approval needed" sit outside a communications team's authority.</p>
+        <ol class="windows" id="windows"></ol>
+      </section>
+
+      <section class="card" id="stakeholders" aria-labelledby="st-h">
+        <span class="exhibit-no">Exhibit 2.3</span>
+        <h2 id="st-h">Stakeholder communications</h2>
+        <p class="sub">Who needs what, through which channels. Illustrative: priorities and channels would be set with the client's own customer, workforce and regulatory information.</p>
+        <div id="stake"></div>
+      </section>
+
+      <div class="grid-2" id="aftermath">
+        <section class="card" aria-labelledby="c2-h">
+          <div class="card-head">
+            <div><span class="exhibit-no">Exhibit 2.4</span><h2 id="c2-h">The most negative-toned coverage came after the shutdown</h2><p class="sub">Share of each phase's articles by automated article tone.</p></div>
+            <button class="link-btn" id="t2-btn" aria-expanded="false" aria-controls="t2">Show data table</button>
+          </div>
+          <div class="legend" id="c2-legend"></div>
+          <div class="chart short"><canvas id="c2" role="img" aria-label="Share of negative, neutral and positive-toned articles by phase"></canvas></div>
+          <div id="t2" class="data-table" hidden></div>
+          <p class="source" id="c2-src"></p>
+        </section>
+        <section class="margin-note" style="border-top:1px solid var(--grid); padding-top: var(--sp-3)" aria-label="What the aftermath finding means">
+          <span class="lbl">What it means</span>
+          <p id="aft-text"></p>
+          <p>The practical implication: crisis monitoring and stakeholder communication should continue for weeks after the announcement, and the questions that drive the aftermath (refunds, bags, staff pay, travel alternatives) need owners and answers before day one.</p>
+          <p class="small muted">Tone here is GDELT's automated article tone (negative = below −2): it measures the language of the coverage, not public sentiment.</p>
+        </section>
+      </div>
+
+      <section class="card" id="backtest" aria-labelledby="c0-h">
+        <div class="card-head">
+          <div><span class="exhibit-no">Exhibit 2.5</span><h2 id="c0-h">What the retrospective test can and cannot show</h2>
+            <p class="sub">Spirit's weekly Reputation Risk Index, January to the shutdown, against thresholds set on the four other brands.</p></div>
+          <button class="link-btn" id="t0-btn" aria-expanded="false" aria-controls="t0">Show data table</button>
+        </div>
+        <div class="with-note">
+          <div>
+            <div class="legend" id="c0-legend"></div>
+            <div class="chart"><canvas id="c0" role="img" aria-label="Spirit's weekly risk index from January to the shutdown"></canvas></div>
+            <div id="t0" class="data-table" hidden></div>
+          </div>
+          <aside class="margin-note" aria-label="Limits of the backtest">
+            <span class="lbl">Analyst note · limits</span>
+            <p id="bt-shows"></p>
+            <p id="bt-early"></p>
+            <p id="bt-thin"></p>
+            <p id="bt-robust"></p>
+            <p><strong>What it does not show:</strong> that the model predicted the shutdown, that it was in use at the time, that it has established accuracy, or that an alert would have changed the outcome. It is one event, scored after the fact, with weights chosen after the collapse was known.</p>
+          </aside>
+        </div>
+        <p class="source" id="c0-src"></p>
+      </section>
+
+      <section class="actions" id="actions-sec" aria-labelledby="act-h">
+        <div class="part print-keep"><h2 id="act-h">If your organization is next: priority actions</h2></div>
+        <p class="small muted" style="margin-top:var(--sp-2)">Illustrative recommendations for a company in a comparable position. Open a row to see how it would be implemented and measured.</p>
+        <div id="actions"></div>
+      </section>
+
+      <div class="part" id="supporting"><h2>Supporting analysis: who carried the story</h2></div>
+      <div class="controls" role="group" aria-label="Phase for Exhibits 2.6 to 2.8">
+        <span class="label">Phase</span><div class="seg" id="f-phase"></div>
+        <span class="small muted" id="phase-note"></span>
+      </div>
+      <div class="grid-2">
+        <section class="card" aria-labelledby="c4-h">
+          <div class="card-head">
+            <div><span class="exhibit-no">Exhibit 2.6</span><h2 id="c4-h">Local TV and radio carried the largest share of coverage</h2><p class="sub">Share of the phase's articles, by type of outlet.</p></div>
+            <button class="link-btn" id="t4-btn" aria-expanded="false" aria-controls="t4">Top outlets</button>
+          </div>
+          <div class="chart"><canvas id="c4" role="img" aria-label="Share of articles by outlet type for the selected phase"></canvas></div>
+          <div id="t4" class="data-table" hidden></div>
+          <p class="source">Outlet types from domain lists and broadcast call signs; about 10% of outlets are unclassified.</p>
+        </section>
+        <section class="card" aria-labelledby="c5-h">
+          <span class="exhibit-no">Exhibit 2.7</span>
+          <h2 id="c5-h">Government figures were named more often than Spirit's CEO</h2>
+          <p class="sub">Named people most often in the phase's coverage (number of articles). Frequency of mention does not establish influence.</p>
+          <ul class="plain" id="voices"></ul>
+          <p class="source">Names extracted by GDELT, with photo credits and places removed. Roles shown only where verified.</p>
+        </section>
+      </div>
+      <section class="card" aria-labelledby="c6-h">
+        <span class="exhibit-no">Exhibit 2.8</span>
+        <h2 id="c6-h">Most widely carried headlines</h2>
+        <p class="sub">Ranked by the number of outlets that ran the identical headline in this phase.</p>
+        <div id="heads"></div>
+      </section>
+      <div class="grid-2">
+        <section class="card" aria-labelledby="c7-h">
+          <span class="exhibit-no">Exhibit 2.9</span>
+          <h2 id="c7-h">Earliest "collapse" headlines in the collected data</h2>
+          <p class="sub">Times in UTC. The same headline on several outlets within hours usually points to shared wire copy; the data cannot show who first reported the story.</p>
+          <ul class="plain" id="first"></ul>
+        </section>
+        <section class="card" aria-labelledby="c8-h">
+          <div class="card-head">
+            <div><span class="exhibit-no">Exhibit 2.10</span><h2 id="c8-h">Rivals appeared in the coverage</h2><p class="sub">Relative search interest, US, weekly (Google Trends; 100 = busiest week).</p></div>
+            <button class="link-btn" id="t8-btn" aria-expanded="false" aria-controls="t8">Show data table</button>
+          </div>
+          <div class="legend" id="c8-legend"></div>
+          <div class="chart short"><canvas id="c8" role="img" aria-label="Weekly search interest for Spirit, Frontier and Southwest"></canvas></div>
+          <div id="t8" class="data-table" hidden></div>
+          <p class="small" id="ripple" style="margin-top:10px"></p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/crisis.js"></script>
+<script src="data/risk.js"></script>
+<script src="data/validation.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  const D = window.CRISIS, R = window.RISK, TH = R.meta.thresholds, BT = R.backtest, $ = id => document.getElementById(id);
+  const PH = name => D.phases.find(p => p.phase === name);
+  const typeShare = (ph, t) => (PH(ph).outlet_types.find(o => o.type === t) || { share: 0 }).share;
+  const days = D.daily.map(r => r.date), pct = x => Dash.fmtPct(x);
+  const addDays = (d, n) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  const EV = n => D.events.find(e => e.label.startsWith(n));
+  let scale = "linear", phase = "Shutdown";
+  D.events.forEach((e, i) => { e.n = i + 1; });
+  const WORD = ["no", "one", "two", "three", "four", "five"];
+
+  // How many outlets ran the first "collapse" headline within 24 hours of the first sighting
+  function wireSpread() {
+    const f = D.first_movers, t0 = f[0], ts = x => Date.UTC(+x.slice(0, 4), +x.slice(4, 6) - 1, +x.slice(6, 8), +x.slice(8, 10), +x.slice(10, 12));
+    const same = f.filter(x => x.title === t0.title && ts(x.seen) - ts(t0.seen) <= 864e5);
+    return { first: t0, others: same.length - 1, local: same.filter(x => x.type === "Local TV / radio").length };
+  }
+
+  function decision() {
+    const dec = D.decay, shut = PH("Shutdown"), aft = PH("Aftermath");
+    $("d-what").textContent = `Spirit Airlines ceased operations on ${Dash.fmtDate(BT.shutdown)} after rescue talks failed. Coverage peaked at ${Dash.fmtInt(dec.peak_day_articles)} articles on shutdown day, about ${Dash.fmtInt(Math.round(dec.peak_vs_baseline / 50) * 50)}× a normal day.`;
+    $("d-why").textContent = `Under the retrospective scoring model, Spirit crossed the Alert threshold in the week ending ${Dash.fmtDate(BT.final_alert_run_start)}, ${BT.lead_days_final_run} days before its ${Dash.fmtDate(BT.shutdown)} shutdown. The most negative-toned coverage came after the announcement: ${pct(aft.tone_mix.negative_pct)} of aftermath articles, against ${pct(shut.tone_mix.negative_pct)} during the shutdown days.`;
+    $("d-figures").innerHTML = `
+      <div><span class="figure-num">${BT.lead_days_final_run} days</span><span class="figure-note">from the retrospective Alert to the shutdown; one event, not a prediction. <a href="#backtest">Limits</a></span></div>
+      <div><span class="figure-num">${pct(aft.tone_mix.negative_pct)}</span><span class="figure-note">of aftermath articles negative-toned, against ${pct(shut.tone_mix.negative_pct)} at shutdown. <a href="#aftermath">Exhibit 2.4</a></span></div>`;
+  }
+
+  // ---------- Exhibit 2.1: the chronology ----------
+  function weeklyStrip() {
+    const rows = R.brands.spirit.weekly.filter(r => r.week >= "2026-02-01" && r.week <= "2026-10-04");
+    const LV = Dash.statusColors(), HATCH = Dash.hatch(LV.insufficient);
+    Dash.legend($("w-legend"), [{ label: "Normal", color: LV.normal }, { label: "Watch", color: LV.watch }, { label: "Alert", color: LV.alert }, { label: "Ceased operations", color: LV.ceased }], "sq");
+    $("w-legend").insertAdjacentHTML("beforeend", `<span><i class="sq hatch"></i>Too little coverage to assess</span>`);
+    Dash.chart("cw", { type: "bar",
+      data: { labels: rows.map(r => r.week), datasets: [{ data: rows.map(r => r.level === "insufficient" ? 12 : r.level === "ceased" ? 4 : r.rri),
+        backgroundColor: rows.map(r => r.level === "insufficient" ? HATCH : LV[r.level]), borderColor: rows.map(r => r.level === "insufficient" ? LV.insufficient : "transparent"),
+        borderWidth: rows.map(r => r.level === "insufficient" ? 1 : 0), barPercentage: 0.85, borderRadius: 1 }] },
+      options: { scales: { x: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, autoSkip: true, maxTicksLimit: 9, callback: (v, i) => Dash.fmtDay(rows[i].week) } }),
+                           y: Dash.axis({ min: 0, max: 100, ticks: { color: Dash.tok("text-3"), stepSize: 50 } }) },
+        plugins: { tooltip: { callbacks: { title: i => "Week ending " + Dash.fmtDate(rows[i[0].dataIndex].week),
+          label: c => { const r = rows[c.dataIndex]; return r.level === "insufficient" ? ` Too little coverage (${r.articles} articles)` : r.level === "ceased" ? " Ceased operations" : ` ${Math.round(r.rri)} · ${r.level}`; } } },
+          annotation: { annotations: { w: { type: "line", yMin: TH.watch, yMax: TH.watch, borderColor: Dash.tok("axis"), borderWidth: 1, borderDash: [3, 3] },
+                                       a: { type: "line", yMin: TH.alert, yMax: TH.alert, borderColor: Dash.tok("axis"), borderWidth: 1 } } } } } });
+  }
+  function phaseBands() {
+    const ann = {};
+    D.phases.forEach((p, i) => {
+      const a = days.indexOf(p.start), b = days.indexOf(p.end);
+      ann["ph" + i] = { type: "box", xMin: a - 0.5, xMax: b + 0.5, backgroundColor: i % 2 ? "transparent" : Dash.tok("band"), borderWidth: 0,
+        label: { display: !Dash.narrow(), content: p.phase, position: { x: "center", y: "start" }, color: Dash.tok("text-2"), font: { size: 11, weight: "600" }, yAdjust: -2 } };
+    });
+    return ann;
+  }
+  function daily() {
+    const ann = Object.assign(phaseBands(), Dash.eventMarkers(D.events, days, (l, d) => l === d));
+    Object.values(ann).forEach(a => { if (a.type === "line" && !Dash.narrow()) a.label.yAdjust += 22; });
+    Dash.chart("c1", { type: "line",
+      data: { labels: days, datasets: [{ label: "Articles", data: D.daily.map(r => (scale === "log" ? Math.max(r.articles, 0.5) : r.articles)),
+        borderColor: Dash.tok("s3"), backgroundColor: Dash.tok("s3") + "1a", fill: true, borderWidth: 1.5 }] },
+      options: { layout: { padding: { top: 24 } },
+        scales: { x: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, autoSkip: true, maxTicksLimit: 9, callback: (v, i) => Dash.fmtDay(days[i]) } }),
+          y: scale === "log"
+            ? Dash.axis({ type: "logarithmic", min: 0.5, max: 2000, grid: { color: c => ([1, 10, 100, 1000].includes(c.tick.value) ? Dash.tok("grid") : "transparent"), drawTicks: false },
+                ticks: { color: Dash.tok("text-3"), callback: v => ([1, 10, 100, 1000].includes(v) ? Dash.fmtInt(v) : "") } })
+            : Dash.axis({ beginAtZero: true, ticks: { color: Dash.tok("text-3"), maxTicksLimit: 6 } }) },
+        plugins: { tooltip: { callbacks: { title: i => Dash.fmtDate(days[i[0].dataIndex]),
+            label: c => { const r = D.daily[c.dataIndex]; return ` ${Dash.fmtInt(r.articles)} articles · ${r.outlets} outlets` + (r.tone != null ? ` · tone ${Dash.fmtTone(r.tone)}` : ""); } } },
+          annotation: { annotations: ann } } } });
+    Dash.download($("dl-daily"), "spirit-daily-coverage.csv", ["date", "phase", "articles", "outlets", "per_100k", "avg_tone"],
+      D.daily.map(r => [r.date, (D.phases.find(p => r.date >= p.start && r.date <= p.end) || {}).phase || "", r.articles, r.outlets, r.per_100k, r.tone]));
+    Dash.table($("t1"), ["Date", "Articles", "Outlets", "Per 100k", "Tone"],
+      D.daily.filter(r => r.articles > 0).map(r => [Dash.fmtDate(r.date), Dash.fmtInt(r.articles), r.outlets, r.per_100k.toFixed(1), Dash.fmtTone(r.tone)]), [1, 2, 3, 4]);
+  }
+  function milestones() {
+    const dec = D.decay, pre = BT.pre_shutdown_weeks, w = wireSpread();
+    const early = pre.find(p => p.week === BT.first_alert_week), fin = pre.find(p => p.week === BT.final_alert_run_start);
+    const thin = pre.filter(p => p.level === "insufficient" && p.week > BT.first_alert_week);
+    const ph = n => PH(n), e1 = EV("Spirit plans"), e2 = EV("Spirit seeks"), e3 = EV("Spirit ceases"), e4 = EV("Google");
+    const src = (url, title, outlet) => `<p>${Dash.link(url, title)} · ${Dash.esc(outlet)}</p>`;
+    const items = [
+      { cls: "phase", html: `<span class="phase-name">Build-up</span> <span class="when">${Dash.fmtDay(ph("Build-up").start)} – ${Dash.fmtDay(ph("Build-up").end)} · ${Dash.fmtInt(ph("Build-up").articles)} articles</span>` },
+      { when: e1.date, what: e1.label, body: src(e1.url, e1.headline, e1.outlet) },
+      { cls: "alert", when: early.week, what: `Week ending ${Dash.fmtDay(early.week)}: Alert (${Math.round(early.rri)})`, tag: "false positive",
+        body: `<p>Coverage of a plan to <em>exit</em> bankruptcy pushed attention to ${early.articles} articles in the week. A real signal of financial news, but not of a collapse.</p>` },
+      { cls: "thin", when: thin[0].week, what: `Weeks ending ${thin.map(t => Dash.fmtDay(t.week)).join(" and ")}: too little coverage to assess`, tag: "insufficient data",
+        body: `<p>${thin.map(t => t.articles).join(" and ")} articles. Quiet is not the same as safe; these weeks are not scored as Normal.</p>` },
+      { when: e2.date, what: e2.label, body: src(e2.url, e2.headline, e2.outlet) },
+      { cls: "alert", when: fin.week, what: `Week ending ${Dash.fmtDay(fin.week)}: Alert (${Math.round(fin.rri)})`, tag: "retrospective warning",
+        body: `<p>Under the retrospective scoring model, ${BT.lead_days_final_run} days before the shutdown; the index stayed at Alert through the shutdown week.${fin.story ? " Most carried: " : ""}</p>${fin.story ? src(fin.story.url, fin.story.title, fin.story.domain) : ""}` },
+      { when: w.first.seen.slice(0, 4) + "-" + w.first.seen.slice(4, 6) + "-" + w.first.seen.slice(6, 8), what: "Earliest \"collapse\" headline in the collected data",
+        body: `<p>${Dash.esc(w.first.domain)}; the identical headline appeared on ${w.others} more outlets within 24 hours (${w.local} of them local TV), which suggests shared wire copy.</p>${src(w.first.url, w.first.title, w.first.domain)}` },
+      { cls: "phase", html: `<span class="phase-name">Shutdown</span> <span class="when">${Dash.fmtDay(ph("Shutdown").start)} – ${Dash.fmtDay(ph("Shutdown").end)} · ${Dash.fmtInt(ph("Shutdown").articles)} articles from ${Dash.fmtInt(ph("Shutdown").outlets)} outlets</span>` },
+      { when: e3.date, what: `${e3.label}: ${Dash.fmtInt(dec.peak_day_articles)} articles that day`, body: src(e3.url, e3.headline, e3.outlet) },
+      { when: addDays(dec.peak_7day_end, dec.days_to_half_of_peak), what: `Attention halves`, body: `<p>The 7-day average peaked in the week to ${Dash.fmtDay(dec.peak_7day_end)} and halved ${WORD[dec.days_to_half_of_peak] || dec.days_to_half_of_peak} days later.</p>` },
+      { cls: "phase", html: `<span class="phase-name">Aftermath</span> <span class="when">${Dash.fmtDay(ph("Aftermath").start)} – ${Dash.fmtDay(ph("Aftermath").end)} · ${Dash.fmtInt(ph("Aftermath").articles)} articles, ${pct(ph("Aftermath").tone_mix.negative_pct)} negative-toned</span>` },
+      { when: addDays(dec.peak_7day_end, dec.days_to_2x_baseline), what: "Volume back near normal", body: `<p>The 7-day average fell within twice the pre-crisis daily level ${dec.days_to_2x_baseline} days after its peak; the most negative-toned coverage was still to come.</p>` },
+      { cls: "phase", html: `<span class="phase-name">Afterlife</span> <span class="when">${Dash.fmtDay(ph("Afterlife").start)} – ${Dash.fmtDay(ph("Afterlife").end)} · ${Dash.fmtInt(ph("Afterlife").articles)} articles</span>` },
+      { when: e4.date, what: e4.label, body: src(e4.url, e4.headline, e4.outlet) },
+    ];
+    $("milestones").innerHTML = items.map(i => i.html ? `<li class="phase">${i.html}</li>` :
+      `<li class="${i.cls || ""}"><span class="when">${Dash.fmtDate(i.when)}</span><span class="what">${Dash.esc(i.what)}</span>${i.tag ? `<span class="tag">${Dash.esc(i.tag)}</span>` : ""}${i.body || ""}</li>`).join("");
+  }
+
+  // ---------- Exhibit 2.2: response plan ----------
+  function windows() {
+    const dec = D.decay, shut = PH("Shutdown"), aft = PH("Aftermath"), w = wireSpread();
+    const W = [
+      { span: `${BT.lead_days_final_run} days out`, title: "Alert to announcement", job: "Prepare",
+        data: `Risk index at Alert from the week ending ${Dash.fmtDay(BT.final_alert_run_start)}: a bailout plea, then talk of a government takeover.`,
+        decision: "Whether to activate crisis preparation now, before any decision is public.",
+        action: "Draft the customer FAQ, refund and rebooking terms, employee messages and statements for each scenario; prepare local media lists for every affected market.",
+        teams: "Communications; Customer operations; HR", approval: "Approval needed: Legal, Finance and the executive team for any scenario language",
+        stakeholders: "Employees, customers with future bookings, airport partners",
+        deliverables: "Scenario statements, FAQ, employee briefing pack, media lists",
+        timing: "On the first Alert week", measure: "Readiness checklist complete; time to approve each scenario document" },
+      { span: "Hours 0–48", title: "Shutdown", job: "Be first and factual",
+        data: `${Dash.fmtInt(dec.peak_day_articles)} articles on day one; the 7-day average halved within ${dec.days_to_half_of_peak} days. The earliest collapse headline in the data reached ${w.others} more outlets within 24 hours.`,
+        decision: "What to say, who says it and where, in the first hours.",
+        action: "One factual statement to the wires; a live FAQ page; a spokesperson available to local TV and radio in each market.",
+        teams: "Communications; Customer operations", approval: "Approval needed: Legal for statements on refunds and obligations",
+        stakeholders: "Stranded and booked customers, employees, local media",
+        deliverables: "Wire statement, live FAQ, local media kit, employee message",
+        timing: "Hours 0–48", measure: "Time to first statement; share of coverage quoting the company" },
+      { span: `Days 3–${dec.days_to_2x_baseline}`, title: "The fade", job: "Answer practical questions",
+        data: `${Dash.fmtInt(shut.outlets)} outlets in the first 10 days; ${pct(typeShare("Shutdown", "Local TV / radio"))} of articles on local TV and radio. Volume back near normal ${dec.days_to_2x_baseline} days after the peak.`,
+        decision: "How often to update, and through which channels.",
+        action: "Daily updates on refunds, rebooking and bags through the same local outlets and the FAQ.",
+        teams: "Communications; Customer operations", approval: "Communications team can act within approved terms",
+        stakeholders: "Customers awaiting refunds, local media, airports",
+        deliverables: "Daily update, updated FAQ, local follow-up briefings",
+        timing: "Days 3 to about 20", measure: "Volume of repeat customer questions (client data); accuracy of coverage on refunds" },
+      { span: "Weeks 2–8", title: "Aftermath", job: "Own the aftermath",
+        data: `${pct(aft.tone_mix.negative_pct)} of articles negative-toned (against ${pct(shut.tone_mix.negative_pct)} at shutdown): lost budget fares, repossessed aircraft, staff owed pay.`,
+        decision: "How to meet remaining obligations publicly and who stays accountable.",
+        action: "Customer recovery and employee obligations, reported with follow-up stories in the markets that covered the shutdown.",
+        teams: "Communications; HR; Legal", approval: "Approval needed: Legal and Finance for obligations; Regulatory for filings",
+        stakeholders: "Former customers, former employees, regulators, local communities",
+        deliverables: "Recovery updates, employee support information, regulator correspondence",
+        timing: "Weeks 2 to 8, then as obligations close", measure: "Negative-toned share of aftermath coverage against this baseline; outstanding refunds (client data)" },
+    ];
+    $("windows").innerHTML = W.map((x, i) => `<li>
+      <div><span class="wn">${i + 1} · ${Dash.esc(x.span)}</span><h3>${Dash.esc(x.title)}</h3><span class="job">${Dash.esc(x.job)}</span>
+        <p class="data"><span class="lbl">What the data showed</span>${x.data}</p></div>
+      <dl>
+        <dt>Decision required</dt><dd>${Dash.esc(x.decision)}</dd>
+        <dt>Recommended action</dt><dd>${Dash.esc(x.action)}</dd>
+        <dt>Responsible teams</dt><dd>${Dash.esc(x.teams)} <span class="appr">· ${Dash.esc(x.approval)}</span></dd>
+        <dt>Priority stakeholders</dt><dd>${Dash.esc(x.stakeholders)}</dd>
+        <dt>Deliverables</dt><dd>${Dash.esc(x.deliverables)}</dd>
+        <dt>Timing</dt><dd>${Dash.esc(x.timing)}</dd>
+        <dt>Measurement</dt><dd>${Dash.esc(x.measure)}</dd>
+      </dl></li>`).join("");
+  }
+
+  // ---------- Exhibit 2.3: stakeholders ----------
+  function stakeholders() {
+    Dash.table($("stake"), ["Stakeholder", "What they need to know", "Channels", "Owner", "Approval"], [
+      ["Affected customers", "Whether to travel, how refunds and rebooking work, what happens to bags and loyalty balances", "Email and SMS to booked customers, live FAQ page, airport staff, local TV and radio", "Customer operations + Communications", "Legal on refund terms"],
+      ["Employees", "Employment status, pay and benefits, what to tell customers, who to contact", "Direct message before public announcement, manager briefings, internal FAQ", "HR + Internal communications", "Legal; labor obligations"],
+      ["Local communities and airports", "Service changes, local job impact, alternatives for travelers", "Airport authorities, local officials, local newspapers and stations", "Communications + Government affairs", "None for factual updates"],
+      ["Regulators and government", "Operational status, customer protection steps, obligations being met", "Direct briefings and formal filings", "Legal + Government affairs", "Legal and executive sign-off"],
+      ["Industry and national media", "The facts, the timeline and a single accountable spokesperson", "Wire statement, press briefings, on-record spokesperson", "Communications", "Executive sign-off on the statement"],
+    ]);
+    $("stake").querySelector("table").classList.add("stake");
+  }
+
+  // ---------- Exhibit 2.4: aftermath ----------
+  function toneMix() {
+    const P = D.phases, C = { neg: Dash.tok("neg"), mid: Dash.tok("mid"), pos: Dash.tok("pos") };
+    Dash.legend($("c2-legend"), [{ label: "Negative-toned (below −2)", color: C.neg }, { label: "Neutral", color: C.mid }, { label: "Positive-toned (above +2)", color: C.pos }], "sq");
+    const ds = (label, key, color) => ({ label, data: P.map(p => p.tone_mix[key] * 100), backgroundColor: color, borderColor: Dash.tok("surface"), borderWidth: { left: 0, right: 2, top: 0, bottom: 0 }, borderRadius: 0, maxBarThickness: 22 });
+    Dash.chart("c2", { type: "bar",
+      data: { labels: P.map(p => p.phase), datasets: [ds("Negative-toned", "negative_pct", C.neg), ds("Neutral", "neutral_pct", C.mid), ds("Positive-toned", "positive_pct", C.pos)] },
+      options: { indexAxis: "y", interaction: { mode: "index", intersect: false, axis: "y" },
+        scales: { x: Dash.axis({ stacked: true, min: 0, max: 100, ticks: { color: Dash.tok("text-3"), callback: v => v + "%", stepSize: 25 } }), y: Dash.axis({ stacked: true, grid: { display: false }, ticks: { color: Dash.tok("text-2") } }) },
+        plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.x.toFixed(0)}%` } } } } });
+    Dash.table($("t2"), ["Phase", "Dates", "Articles", "Avg tone", "Negative-toned", "Neutral", "Positive-toned"],
+      P.map(p => [p.phase, Dash.fmtDay(p.start) + " – " + Dash.fmtDay(p.end), Dash.fmtInt(p.articles), Dash.fmtTone(p.avg_tone), pct(p.tone_mix.negative_pct), pct(p.tone_mix.neutral_pct), pct(p.tone_mix.positive_pct)]), [2, 3, 4, 5, 6]);
+    $("c2-src").textContent = `GDELT automated article tone over every article in each phase. A separate AI-assisted review of ${D.review.n} sampled Spirit headlines rated ${pct(D.review.review.negative)} negative for the brand, against ${pct(D.review.gdelt.negative)} by automated tone: tone counts words, so factual reports of bad news often score neutral.`;
+    const shut = PH("Shutdown"), aft = PH("Aftermath");
+    $("aft-text").textContent = `During the shutdown days, ${pct(shut.tone_mix.negative_pct)} of articles were negative-toned; most reported the facts. In the aftermath (${Dash.fmtDay(aft.start)} – ${Dash.fmtDay(aft.end)}) that rose to ${pct(aft.tone_mix.negative_pct)}, as stories turned to stranded travelers, lost bags, unpaid staff and the loss of low fares, on far fewer articles (${Dash.fmtInt(aft.articles)} against ${Dash.fmtInt(shut.articles)}).`;
+  }
+
+  // ---------- Exhibit 2.5: backtest ----------
+  function backtest() {
+    const rows = R.brands.spirit.weekly.filter(r => r.week >= "2026-01-04" && r.week <= "2026-05-17");
+    const labels = rows.map(r => r.week), LV = Dash.statusColors(), HATCH = Dash.hatch(LV.insufficient);
+    Dash.legend($("c0-legend"), [{ label: "Normal", color: LV.normal }, { label: `Watch (${TH.watch}+)`, color: LV.watch }, { label: `Alert (${TH.alert}+)`, color: LV.alert }, { label: "Ceased operations", color: LV.ceased }], "sq");
+    $("c0-legend").insertAdjacentHTML("beforeend", `<span><i class="sq hatch"></i>Too little coverage to assess</span>`);
+    const shutIdx = labels.findIndex(l => l >= BT.shutdown);
+    const hl = (v, dash, text) => ({ type: "line", yMin: v, yMax: v, borderColor: Dash.tok("axis"), borderWidth: 1, borderDash: dash,
+      label: { display: true, content: text, position: "start", yAdjust: -9, backgroundColor: "transparent", color: Dash.tok("text-3"), font: { size: 11 }, padding: 0 } });
+    Dash.chart("c0", { type: "bar",
+      data: { labels, datasets: [{ data: rows.map(r => r.level === "insufficient" ? 12 : r.level === "ceased" ? 4 : r.rri),
+        backgroundColor: rows.map(r => r.level === "insufficient" ? HATCH : LV[r.level]), borderColor: rows.map(r => r.level === "insufficient" ? LV.insufficient : "transparent"),
+        borderWidth: rows.map(r => r.level === "insufficient" ? 1 : 0), barPercentage: 0.85, borderRadius: 1 }] },
+      options: { layout: { padding: { top: 22 } },
+        scales: { x: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, autoSkip: true, maxTicksLimit: 10, callback: (v, i) => Dash.fmtDay(labels[i]) } }),
+                  y: Dash.axis({ min: 0, max: 100, ticks: { color: Dash.tok("text-3"), stepSize: 25 } }) },
+        plugins: { tooltip: { callbacks: { title: i => "Week ending " + Dash.fmtDate(labels[i[0].dataIndex]),
+            label: c => { const r = rows[c.dataIndex]; return r.level === "insufficient" ? ` Too little coverage (${r.articles} articles)` : r.level === "ceased" ? " Ceased operations" : [` Index ${Math.round(r.rri)} · ${r.level}`, ` ${r.articles} articles, ${r.ratio}× normal volume`]; } } },
+          annotation: { annotations: { watch: hl(TH.watch, [3, 3], "Watch"), alert: hl(TH.alert, [], "Alert"),
+            shut: { type: "line", xMin: shutIdx - 0.5, xMax: shutIdx - 0.5, borderColor: Dash.tok("text-1"), borderWidth: 1.5,
+              label: { display: true, content: `Shutdown ${Dash.fmtDay(BT.shutdown)}`, position: "end", yAdjust: 14, backgroundColor: Dash.tok("text-1"), color: Dash.tok("page"), font: { size: 11 }, padding: { x: 6, y: 3 }, borderRadius: 2 } } } } } } });
+    Dash.table($("t0"), ["Week ending", "Index", "Status", "Articles", "vs normal", "Most-carried headline"],
+      BT.pre_shutdown_weeks.map(p => { const r = rows.find(x => x.week === p.week) || {};
+        return [Dash.fmtDate(p.week), p.level === "insufficient" ? "–" : p.rri.toFixed(0), Dash.chip(p.level), p.articles, r.ratio != null ? r.ratio + "×" : "–", p.story ? Dash.link(p.story.url, p.story.title) : "–"]; }), [1, 3, 4]);
+    const thin = BT.pre_shutdown_weeks.filter(p => p.level === "insufficient" && p.week > BT.first_alert_week);
+    $("bt-shows").innerHTML = `<strong>What it shows:</strong> a simple, rules-based index, with thresholds set on other brands, would have put Spirit at the top of a weekly watch-list from the week ending ${Dash.fmtDate(BT.final_alert_run_start)}, ahead of the ${Dash.fmtDate(BT.shutdown)} shutdown.`;
+    $("bt-early").innerHTML = `<strong>The ${Dash.fmtDay(BT.first_alert_week)} Alert was a false positive</strong> for collapse: coverage jumped on news of a plan to <em>exit</em> bankruptcy.`;
+    $("bt-thin").innerHTML = `<strong>The weeks ending ${thin.map(t => Dash.fmtDay(t.week)).join(" and ")}</strong> had ${thin.map(t => t.articles).join(" and ")} articles, too few to assess, just before the final Alert. Thin coverage is shown as such, never as Normal.`;
+    const V = window.VALIDATION, TS = V.time_separated, Wt = Object.values(V.weights);
+    $("bt-robust").innerHTML = `<strong>Robustness:</strong> the ${Dash.fmtDay(BT.final_alert_run_start)} Alert holds when thresholds use only data available at the time (Alert line ${TS.spirit_apr19.alert} at that date) and under ${Wt.filter(r => r.spirit_april_alerts.includes("2026-04-19")).length} of ${Wt.length} weightings tested. Under ${Wt.filter(r => !r.spirit_final_alert_start).length} of them the following week falls back to Watch. <a href="methodology.html#robustness">Tests in the methodology</a>`;
+    $("c0-src").textContent = `GDELT GKG via BigQuery. Thresholds: 90th (Watch) and 97.5th (Alert) percentiles of ${TH.brand_weeks} assessable weekly scores for Frontier, Southwest, Cava and Dutch Bros over the full window; Spirit was not used to set them. Each week's score uses only data available that week.`;
+  }
+
+  // ---------- actions ----------
+  function actionPlan() {
+    const w = wireSpread(), bail = R.alerts.find(a => a.brand === "spirit" && a.week === BT.final_alert_run_start);
+    const shut = PH("Shutdown"), aft = PH("Aftermath"), people = shut.top_people;
+    Dash.actions($("actions"), [
+      { pri: "high", action: "Treat the first Alert week as the trigger to prepare",
+        detail: "Scenario statements, FAQ, refund terms and employee messages drafted before anything is announced. <a href=\"#response\">Response plan, window 1</a>",
+        evidence: `Under the retrospective model the index reached Alert in the week ending ${Dash.fmtDay(BT.final_alert_run_start)}, ${BT.lead_days_final_run} days before the shutdown; the bailout-plea story ran on ${bail.story.outlets} outlets.`,
+        owner: "Executive team + Communications", when: "On the first Alert week",
+        plan: { signal: "A weekly risk score at Alert while the company is in financial distress.",
+                interpretation: "Coverage is building toward a decision point the company may not control.",
+                decision: "Activate crisis preparation now, under confidentiality.",
+                activation: "A preparation team; scenario documents for each outcome; employee and customer messages ready for approval; local media lists for every market served.",
+                measurement: "Share of scenario documents approved before announcement; hours from announcement to first statement.",
+                depends: "Restructuring scenarios, legal constraints and timing are internal and would come from the client." } },
+      { pri: "high", action: "Have refund, rebooking and staff-pay answers ready on day one",
+        detail: "The stories that turned coverage negative need owners and facts, not only statements. <a href=\"#aftermath\">Exhibit 2.4</a>",
+        evidence: `Aftermath coverage was ${pct(aft.tone_mix.negative_pct)} negative-toned against ${pct(shut.tone_mix.negative_pct)} in the shutdown days. Most carried aftermath headline: "${Dash.esc(aft.top_headlines[0].title)}" (${aft.top_headlines[0].outlets} outlets).`,
+        owner: "Customer operations + HR + Legal", when: "Before any announcement",
+        plan: { signal: "Negative-toned coverage rose after the announcement, driven by practical consequences.",
+                interpretation: "The aftermath is where reputational damage accumulates, not the announcement day.",
+                decision: "Which obligations can be met, how and when, and who explains them.",
+                activation: "Published refund and rebooking process; employee pay and benefits information; named owners for each topic; follow-up stories in affected markets.",
+                measurement: "Negative-toned share of aftermath coverage against this study's 70% baseline; volume of repeat customer questions (client data).",
+                depends: "Obligations and funding are legal and financial decisions outside communications." } },
+      { pri: "high", action: "Brief wire services and local TV first, not national press",
+        detail: "One factual statement to the wires early, then a kit for local stations in every affected market.",
+        evidence: `The earliest collapse headline in the data (${Dash.esc(w.first.domain)}) appeared on ${w.local} local TV sites within 24 hours. In the shutdown days local TV and radio carried ${pct(typeShare("Shutdown", "Local TV / radio"))} of coverage; national outlets ${pct(typeShare("Shutdown", "National news"))}.`,
+        owner: "Communications", when: "Hours 0–48" },
+      { pri: "medium", action: "Prepare for government figures to frame the story",
+        detail: "Brief officials and their staff early; agree who speaks for the company.",
+        evidence: `In the shutdown days the most-named people were ${Dash.esc(people[0].name)} (${Dash.fmtInt(people[0].articles)} articles) and ${Dash.esc(people[1].name)} (${Dash.fmtInt(people[1].articles)}), ahead of anyone from Spirit.`,
+        owner: "Government affairs", when: "From the build-up" },
+      { pri: "medium", action: "Competitors: have a \"dependable alternative\" offer ready",
+        detail: "Rescue fares, rebooking help and local-market messages for stranded travelers.",
+        evidence: `${pct(D.ripple.also_mention_frontier_pct)} of articles mentioning Spirit in May–June also named Frontier, and ${pct(D.ripple.also_mention_southwest_pct)} named Southwest.`,
+        owner: "Competitor marketing", when: "Within the first week" },
+    ]);
+  }
+
+  // ---------- supporting ----------
+  function phaseDetail() {
+    const p = PH(phase);
+    $("phase-note").textContent = `${Dash.fmtDate(p.start)} – ${Dash.fmtDate(p.end)} · ${Dash.fmtInt(p.articles)} articles from ${Dash.fmtInt(p.outlets)} outlets`;
+    const types = p.outlet_types.slice().sort((a, b) => b.share - a.share);
+    Dash.chart("c4", { type: "bar",
+      data: { labels: types.map(t => Dash.typeLabel(t.type)), datasets: [{ label: "Share of articles", data: types.map(t => t.share * 100), backgroundColor: Dash.tok("s3"), maxBarThickness: 16 }] },
+      options: { indexAxis: "y", scales: { x: Dash.axis({ min: 0, ticks: { color: Dash.tok("text-3"), callback: v => v + "%" } }), y: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-2") } }) },
+        plugins: { tooltip: { callbacks: { label: c => ` ${c.parsed.x.toFixed(1)}% of articles (${Dash.fmtInt(types[c.dataIndex].articles)})` } } } } });
+    Dash.table($("t4"), ["Outlet", "Type", "Articles"], p.top_outlets.map(o => [Dash.esc(o.domain), Dash.esc(o.type), o.articles]), [2]);
+    $("voices").innerHTML = p.top_people.slice(0, 10).map(v => `<li>${Dash.link(v.example_url, v.name)}${v.role ? ` <span class="role">· ${Dash.esc(v.role)}</span>` : ""}<span class="count">${Dash.fmtInt(v.articles)}</span></li>`).join("");
+    $("heads").innerHTML = `<ul class="plain">${p.top_headlines.map(h => `<li>${Dash.link(h.url, h.title)}<span class="count">${h.outlets} outlet${h.outlets > 1 ? "s" : ""}</span>
+      <div class="role">first seen in the data ${Dash.fmtDate(h.first_seen)} · ${Dash.esc(h.domain)} · tone ${Dash.fmtTone(h.tone)}</div></li>`).join("")}</ul>`;
+  }
+  function firstMovers() {
+    const seen = new Set(), rows = [];
+    D.first_movers.forEach(f => { if (!seen.has(f.title)) { seen.add(f.title); rows.push(Object.assign({ also: 0 }, f)); } else rows.find(r => r.title === f.title).also++; });
+    const ts = s => `${Dash.fmtDay(s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8))}, ${s.slice(8, 10)}:${s.slice(10, 12)}`;
+    $("first").innerHTML = rows.map(f => `<li><strong>${ts(f.seen)}</strong> · ${Dash.esc(f.domain)} <span class="role">(${Dash.esc(f.type)})</span>
+      <div>${Dash.link(f.url, f.title)}</div>${f.also ? `<div class="role">then ${f.also} more outlets ran the same headline within 24 hours</div>` : ""}</li>`).join("");
+  }
+  function ripple() {
+    const RP = D.ripple, Wk = RP.trends_weekly, names = ["Spirit Airlines", "Frontier Airlines", "Southwest Airlines"];
+    const col = { "Southwest Airlines": "s1", "Frontier Airlines": "s2", "Spirit Airlines": "s3" };
+    Dash.legend($("c8-legend"), names.map(n => ({ label: n, color: Dash.tok(col[n]) })));
+    Dash.chart("c8", { type: "line", data: { labels: Wk.map(w => w.week), datasets: names.map(n => ({ label: n, data: Wk.map(w => w[n]), borderColor: Dash.tok(col[n]), backgroundColor: Dash.tok(col[n]) })) },
+      options: { scales: { x: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, maxTicksLimit: 6, callback: (v, i) => Dash.fmtDay(Wk[i].week) } }), y: Dash.axis({ min: 0, max: 100, ticks: { color: Dash.tok("text-3"), stepSize: 25 } }) },
+        plugins: { tooltip: { callbacks: { title: i => "Week of " + Dash.fmtDate(Wk[i[0].dataIndex].week) } } } } });
+    Dash.table($("t8"), ["Week of", ...names], Wk.map(w => [Dash.fmtDate(w.week), ...names.map(n => w[n])]), [1, 2, 3]);
+    $("ripple").innerHTML = `<strong>${pct(RP.also_mention_frontier_pct)}</strong> of the ${Dash.fmtInt(RP.spirit_mention_articles_may_jun)} articles mentioning Spirit in May–June also named Frontier, and <strong>${pct(RP.also_mention_southwest_pct)}</strong> named Southwest. ${Dash.esc(RP.trends_note)}`;
+  }
+
+  function render() { decision(); weeklyStrip(); daily(); milestones(); windows(); stakeholders(); toneMix(); backtest(); actionPlan(); phaseDetail(); firstMovers(); ripple(); }
+  Dash.contents($("toc"), [{ id: "chronology", label: "Chronology" }, { id: "response", label: "Response plan" }, { id: "stakeholders", label: "Stakeholders" },
+    { id: "aftermath", label: "Aftermath" }, { id: "backtest", label: "Limits of the backtest" }, { id: "actions-sec", label: "Priority actions" }, { id: "supporting", label: "Who carried the story" }]);
+  Dash.segmented($("f-scale"), [{ value: "linear", label: "Linear" }, { value: "log", label: "Log scale" }], scale, v => { scale = v; daily(); });
+  Dash.segmented($("f-phase"), D.phases.map(p => ({ value: p.phase, label: p.phase })), phase, v => { phase = v; phaseDetail(); });
+  ["0", "1", "2", "4", "8"].forEach(n => Dash.tableToggle("t" + n + "-btn", "t" + n));
+  Dash.start(render);
+})();
+</script>
+</body>
+</html>

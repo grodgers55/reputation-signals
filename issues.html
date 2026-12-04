@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Southwest Issues</title>
+<meta name="description" content="Study 04: Southwest Airlines issue intelligence. Every issue in its coverage ranked by priority, with the outlets and named stakeholders in each, and an illustrative engagement strategy for the top issues.">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#13294b">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reputation Signals">
+<meta property="og:title" content="Southwest Issues · Reputation Signals">
+<meta property="og:description" content="Study 04: Southwest Airlines issue intelligence. Every issue in its coverage ranked by priority, with the outlets and named stakeholders in each, and an illustrative engagement strategy for the top issues.">
+<meta property="og:image" content="https://reputation.garronrodgers.com/assets/og.png">
+<link rel="canonical" href="https://reputation.garronrodgers.com/issues.html">
+<meta property="og:url" content="https://reputation.garronrodgers.com/issues.html">
+<meta name="twitter:card" content="summary_large_image">
+<!--/HEAD-->
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  /* issue explorer: matrix + ranked list on the left, issue detail on the right */
+  .explorer { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4) var(--sp-5); margin-top: var(--sp-3); }
+  @media (min-width: 1100px) { .explorer { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .ex-detail { position: sticky; top: var(--sp-3); align-self: start; max-height: calc(100vh - 32px); overflow-y: auto; } }
+  .quads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-1) var(--sp-4); font-size: 0.84rem; color: var(--text-2); margin: var(--sp-2) 0 var(--sp-3); }
+  .quads strong { color: var(--text-1); }
+  .rank { list-style: none; padding: 0; margin: var(--sp-2) 0 0; border-top: 1px solid var(--rule); }
+  .rank button { width: 100%; display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) 7rem 4.2rem; gap: var(--sp-2); align-items: center; text-align: left;
+    font: inherit; font-size: 0.9rem; color: var(--text-1); background: none; border: 0; border-bottom: 1px solid var(--grid); padding: 10px var(--sp-2) 10px 0; cursor: pointer; }
+  .rank button:hover { background: var(--surface-2); }
+  .rank button[aria-pressed="true"] { background: var(--band); box-shadow: inset 3px 0 0 var(--text-1); }
+  .rank .r { font-family: var(--mono); font-size: 0.78rem; color: var(--text-3); padding-left: 6px; }
+  .rank .nm { font-weight: 600; }
+  .rank .mm { display: block; font-size: 0.8rem; color: var(--text-3); font-weight: 400; }
+  .rank .pb { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+  .rank .pb .hbar { flex: 1; }
+  .rank .pb .hbar span { background: var(--text-1); }
+  @media (max-width: 640px) { .rank button { grid-template-columns: 1.6rem minmax(0, 1fr) 4.2rem; } .rank .pb { display: none; } }
+  .ex-detail { border-top: 2px solid var(--rule); padding-top: var(--sp-3); }
+  .ex-detail h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin: var(--sp-3) 0; border-top: 1px solid var(--grid); border-bottom: 1px solid var(--grid); padding: var(--sp-2) 0; }
+  .facts div { font-size: 0.8rem; color: var(--text-3); }
+  .facts b { display: block; font-size: 1.05rem; color: var(--text-1); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ex-detail h4 { font-size: 0.86rem; font-weight: 600; color: var(--text-3); margin: var(--sp-4) 0 var(--sp-1); }
+  .resp { border-left: 3px solid var(--accent); padding-left: var(--sp-3); margin-top: var(--sp-3); }
+  .resp p { margin: var(--sp-1) 0 0; font-size: 0.92rem; }
+  .eng { list-style: none; padding: 0; margin: var(--sp-3) 0 0; }
+  .eng > li { border-top: 2px solid var(--text-1); padding: var(--sp-3) 0 var(--sp-4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2) var(--sp-5); }
+  @media (min-width: 960px) { .eng > li { grid-template-columns: 15rem minmax(0, 1fr); } }
+  .eng h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; }
+  .eng dl { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--sp-2) var(--sp-3); margin: 0; font-size: 0.92rem; }
+  .eng dt { color: var(--text-3); font-weight: 600; }
+  .eng dd { margin: 0; max-width: var(--measure); }
+  @media (max-width: 640px) { .eng dl { grid-template-columns: 1fr; gap: 2px; } .eng dd { margin-bottom: var(--sp-2); } }
+  .terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-5); font-size: 0.9rem; color: var(--text-2); margin: var(--sp-2) 0 var(--sp-3); }
+  @media (max-width: 760px) { .terms, .quads { grid-template-columns: 1fr; } }
+  .terms strong { color: var(--text-1); }
+  table.heat td.cell { text-align: center; font-variant-numeric: tabular-nums; font-size: 0.8rem; padding: 5px 4px; min-width: 34px; }
+  table.heat th.rot { font-size: 0.76rem; white-space: normal; text-align: center; vertical-align: bottom; min-width: 56px; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="wrap">
+  <section class="page-head">
+    <div class="kicker"><span>Study 04 · Issue prioritization and engagement</span><span class="date" id="k-window"></span></div>
+    <h1>Southwest Airlines: issue intelligence and media landscape</h1>
+    <p class="lede">Every issue in twelve months of Southwest coverage, ranked by how widely it is covered, how negative that coverage is and how serious the issue is, with the outlets and named stakeholders in each and an illustrative engagement strategy for the top issues.</p>
+    <div class="page-tools" id="page-tools"></div>
+  </section>
+
+  <section class="decision" aria-label="Executive summary">
+    <dl>
+      <dt>What's happening</dt><dd class="lead" id="d-what"></dd>
+      <dt>Why it matters</dt><dd id="d-why"></dd>
+      <dt>Action required?</dt><dd><span class="verdict act">Immediate action on two issues: incident communications and passenger-facing policy changes</span></dd>
+      <dt>Decision</dt><dd>Whether to adopt a standard communications protocol for passenger-facing policy changes before the next one, and who owns it.</dd>
+      <dt>Owner</dt><dd>Communications with customer experience; operations and legal for incidents.</dd>
+    </dl>
+    <div class="figures" id="d-figures"></div>
+  </section>
+
+  <div class="report">
+    <nav class="contents" id="toc" aria-label="On this page"></nav>
+    <div class="report-body">
+
+      <section class="card" id="explorer" aria-labelledby="ex-h" style="border-top:2px solid var(--rule)">
+        <span class="exhibit-no">Exhibit 4.1</span>
+        <h2 id="ex-h">Issue explorer: safety ranks first; policy changes move into "act now" when read headline by headline</h2>
+        <p class="sub">Select an issue in the matrix or the ranked list to see its evidence, outlets, named stakeholders and recommended response.</p>
+        <div class="explorer">
+          <div class="ex-main">
+            <div class="legend" id="m-legend"></div>
+            <div class="chart" style="height:380px"><canvas id="m-chart" role="img" aria-label="Issue matrix: share of coverage against share negative-toned"></canvas></div>
+            <div class="quads">
+              <span><strong>Act now</strong>: 10%+ of coverage and 30%+ negative-toned.</span>
+              <span><strong>Contain</strong>: smaller, but 30%+ negative-toned.</span>
+              <span><strong>Shape</strong>: 10%+ of coverage, mostly neutral or positive.</span>
+              <span><strong>Monitor</strong>: small and mostly neutral or positive.</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap"><span class="lbl">Ranked by priority score (top issue = 100)</span><span id="dl-prio"></span></div>
+            <ol class="rank" id="rank"></ol>
+            <p class="source">GDELT GKG via BigQuery; issues from keyword rules on headlines; ${0}</p>
+          </div>
+          <aside class="ex-detail" id="detail" aria-live="polite" aria-label="Selected issue"></aside>
+        </div>
+      </section>
+
+      <section class="card" id="engagement" aria-labelledby="en-h">
+        <span class="exhibit-no">Exhibit 4.2</span>
+        <h2 id="en-h">Engagement strategy for the three highest-priority issues</h2>
+        <p class="sub">Illustrative. Spokespeople are recommended by role and subject, not by how often someone is named in coverage.</p>
+        <ol class="eng" id="eng"></ol>
+      </section>
+
+      <section class="card" id="policy" aria-labelledby="c4-h">
+        <div class="card-head">
+          <div><span class="exhibit-no">Exhibit 4.3</span><h2 id="c4-h">Automated tone may understate how policy changes land</h2>
+            <p class="sub">Negative share of onboard and policy coverage: every article, by automated tone, against a small sample read headline by headline.</p></div>
+        </div>
+        <div class="with-note">
+          <div><div class="chart short"><canvas id="c4" role="img" aria-label="Negative share of policy coverage by method and sample"></canvas></div></div>
+          <aside class="margin-note" aria-label="Why this matters"><span class="lbl">Analyst note · why contextual review matters</span><p id="c4-note"></p></aside>
+        </div>
+        <p class="source">Full population: GDELT automated tone, all onboard and policy articles. Sample: headlines from the 500-headline validation set tagged as onboard or policy, classified by an AI model (Claude) for sentiment toward the brand, blind to automated scores. Directional only.</p>
+      </section>
+
+      <section class="actions" id="actions-sec" aria-labelledby="act-h">
+        <div class="part print-keep"><h2 id="act-h">Recommended actions for Southwest</h2></div>
+        <p class="small muted" style="margin-top:var(--sp-2)">Illustrative recommendations from public coverage. Open a row to see how it would be implemented and measured.</p>
+        <div id="actions"></div>
+      </section>
+
+      <div class="part" id="landscape"><h2>The media landscape</h2></div>
+      <div class="terms">
+        <span><strong>Media outlets</strong> publish coverage. Outlet types come from domain lists and broadcast call signs.</span>
+        <span><strong>Amplifiers</strong> mostly carry headlines that appeared first on another outlet in our data (syndicated or republished copy).</span>
+        <span><strong>Named stakeholders</strong> are people and organizations named in coverage. Being named often does not make someone influential.</span>
+        <span><strong>Demonstrated influencers</strong> would need evidence of audience or narrative influence. This data cannot establish that, so no one is labeled an influencer here.</span>
+      </div>
+      <div class="grid-2">
+        <section class="card" aria-labelledby="c5-h">
+          <span class="exhibit-no">Exhibit 4.4</span>
+          <h2 id="c5-h">Local TV and radio publish the largest share of Southwest coverage</h2>
+          <p class="sub">The outlets with the most Southwest articles, and how many of each outlet's articles carried a headline first seen elsewhere in the data.</p>
+          <div id="roles"></div>
+          <p class="source" id="roles-src"></p>
+        </section>
+        <section class="card" aria-labelledby="c6-h">
+          <span class="exhibit-no">Exhibit 4.5</span>
+          <h2 id="c6-h">Named stakeholders in Southwest coverage</h2>
+          <p class="sub">People named most often (number of articles). Roles shown only where verified.</p>
+          <ul class="plain" id="voices"></ul>
+          <p class="source">Names extracted by GDELT, with photo credits, places and law firms removed.</p>
+        </section>
+      </div>
+      <section class="card" aria-labelledby="c7-h">
+        <div class="card-head">
+          <div><span class="exhibit-no">Exhibit 4.6</span><h2 id="c7-h">Which outlets cover which issues</h2><p class="sub">Articles by outlet (the 15 with the most Southwest coverage) and issue.</p></div>
+        </div>
+        <div id="heat"></div>
+        <p class="source">GDELT GKG via BigQuery; issues from keyword rules on headlines.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/issues.js"></script>
+<script src="data/risk.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  const D = window.ISSUES, R = window.RISK, SP = R.southwest_priority, P = SP.issues, $ = id => document.getElementById(id);
+  const pct = x => Dash.fmtPct(x), ISS = n => D.issues.find(i => i.issue === n), RV = D.review_onboard;
+  const months = Array.from(new Set(D.issues.flatMap(i => Object.keys(i.monthly)))).sort();
+  const REACH_LINE = 0.10, NEG_LINE = 0.30;   // quadrant lines (analyst judgment)
+  const POLICY = "Onboard experience & policies";
+  let selected = P[0].issue;
+
+  const quadrant = (reach, neg) => reach >= REACH_LINE && neg >= NEG_LINE ? "Act now" : neg >= NEG_LINE ? "Contain" : reach >= REACH_LINE ? "Shape" : "Monitor";
+  const negFor = p => p.issue === POLICY ? RV.review_negative : p.negative_share;   // policy stance uses the headline review (directional)
+  const stance = p => quadrant(p.reach, negFor(p));
+  const stanceChip = q => Dash.chip(q === "Act now" ? "high" : q === "Contain" ? "medium" : "low", q);
+  // momentum = issue's share of recent coverage ÷ its share of all coverage (null = too few recent articles)
+  const momentumText = m => m == null ? "Too few recent articles to judge" : m >= 1.2 ? `Rising (${m.toFixed(1)}×)` : m < 0.8 ? `Easing (${m.toFixed(1)}×)` : `Steady (${m.toFixed(1)}×)`;
+  const momentumWord = m => m == null ? "–" : m >= 1.2 ? "Rising" : m < 0.8 ? "Easing" : "Steady";
+  // Recommended response, accountable function and what to monitor, per issue (our advice)
+  const PLAY = {
+    "Safety & incidents": ["Same-day local statement after any incident, then a follow-up on the fix.", "Communications + Operations", "Time to first statement; share of incident coverage quoting the company"],
+    "Onboard experience & policies": ["A standard protocol for every passenger-facing policy change (Exhibit 4.2).", "Communications + Customer experience", "Negative share of policy coverage at each launch against previous launches"],
+    "Regulation, legal & politics": ["Prepared positions on fines and lawsuits; brief trade and policy press.", "Legal + Government affairs", "Accuracy of coverage of rulings; time to response"],
+    "Labor & employees": ["Keep the employee story visible; agreed lines for contract talks.", "HR + Communications", "Labor share of coverage (rising since August)"],
+    "Operations & disruptions": ["Real-time disruption updates by market; report the recovery.", "Operations + Social", "Negative share of disruption coverage during events"],
+    "Passenger behavior & security": ["Holding lines for onboard incidents; visible support for crews.", "Communications + Inflight", "Volume of onboard-incident coverage"],
+    "Fares, fees & deals": ["Explain fee changes alongside the value story.", "Revenue + Communications", "Negative share of fee coverage after changes"],
+    "Loyalty & partnerships": ["Explain the Rapid Rewards changes before customers and travel writers do.", "Loyalty + Communications", "Loyalty share of coverage and its negative share"],
+    "Network, routes & growth": ["Use new routes as positive local stories, especially where service is ending.", "Network + Communications", "Local coverage of route launches"],
+    "Strategy & leadership": ["Keep the leadership narrative consistent across changes.", "Executive communications", "Consistency of messages in coverage"],
+    "Financial performance & stock": ["Investor relations as usual; no consumer action needed.", "Investor relations", "None beyond routine monitoring"],
+    "Brand, marketing & viral moments": ["Low risk; amplify positive moments.", "Brand + Social", "None beyond routine monitoring"],
+  };
+
+  function decision() {
+    const top = D.issues.slice().sort((a, b) => b.articles - a.articles), saf = P.find(p => p.issue === "Safety & incidents");
+    const rising = P.filter(p => p.momentum != null && p.momentum >= 1.2).map(p => p.issue.split(/[ ,&]/)[0].toLowerCase());
+    $("k-window").textContent = `${Dash.fmtDate(R.meta.window[0])} – ${Dash.fmtDate(R.meta.data_end)}`;
+    $("d-what").textContent = `Southwest's own changes dominate its coverage: onboard experience and policies are the largest issue (${pct(ISS(POLICY).share_of_coverage)} of coverage). Safety ranks first on priority: ${pct(saf.reach)} of coverage, ${pct(saf.negative_share)} of it negative-toned.`;
+    $("d-why").textContent = `Read headline by headline, policy changes look more negative than automated tone suggests (${pct(RV.review_negative)} vs ${pct(RV.gdelt_negative)} on the same ${RV.n} headlines; directional). Since August, ${rising.slice(0, -1).join(", ")} and ${rising.slice(-1)} stories have taken a growing share of coverage.`;
+    $("d-figures").innerHTML = `
+      <div><span class="figure-num">${saf.priority}</span><span class="figure-note">Safety's priority score, the highest of ${P.length} issues. <a href="#explorer">Issue explorer</a></span></div>
+      <div><span class="figure-num">${pct(RV.review_negative)} vs ${pct(RV.gdelt_negative)}</span><span class="figure-note">policy headlines negative: AI-assisted review vs automated tone (n = ${RV.n}). <a href="#policy">Exhibit 4.3</a></span></div>`;
+  }
+
+  // ---------- Exhibit 4.1: explorer ----------
+  let mChart;
+  function matrix() {
+    const sevColor = sv => sv >= 3 ? Dash.tok("st-alert") : sv === 2 ? Dash.tok("text-1") : Dash.tok("muted-series");
+    const pts = P.map((p, k) => ({ x: p.reach * 100, y: p.negative_share * 100, r: 4 + p.severity * 2.2, sev: p.severity, rank: k + 1, issue: p.issue }));
+    const onb = P.find(p => p.issue === POLICY);
+    const review = { x: onb.reach * 100, y: RV.review_negative * 100, r: 4 + onb.severity * 2.2, rank: P.indexOf(onb) + 1, issue: POLICY, review: true };
+    const xMax = Math.ceil(Math.max(...pts.map(p => p.x)) / 5) * 5 + 2;
+    Dash.legend($("m-legend"), [{ label: "Severity 3 (safety)", color: Dash.tok("st-alert") }, { label: "Severity 2", color: Dash.tok("text-1") }, { label: "Severity 0–1", color: Dash.tok("muted-series") }], "dot");
+    $("m-legend").insertAdjacentHTML("beforeend", `<span><i class="dot" style="background:transparent;border:2px dashed ${Dash.tok("st-alert")}"></i>Policies, by AI-assisted review (n = ${RV.n})</span>`);
+    // rank numbers beside every point; the selected issue's name too
+    const labeler = { id: "pointLabels", afterDatasetsDraw(ch) {
+      const ctx = ch.ctx; ctx.save(); ctx.textBaseline = "middle";
+      ch.data.datasets.forEach((ds, di) => ch.getDatasetMeta(di).data.forEach((el, i) => {
+        const d = ds.data[i]; if (d.review) return;
+        const sel = d.issue === selected, right = el.x < ch.chartArea.right - 150;
+        ctx.font = `${sel ? 600 : 400} 12px ${Dash.tok("font")}`; ctx.fillStyle = Dash.tok(sel ? "text-1" : "text-2"); ctx.textAlign = right ? "left" : "right";
+        ctx.fillText(sel && !Dash.narrow() ? `${d.rank} ${d.issue}` : String(d.rank), el.x + (right ? 1 : -1) * (d.r + 5), el.y);
+        if (sel) { ctx.beginPath(); ctx.arc(el.x, el.y, d.r + 4, 0, 2 * Math.PI); ctx.strokeStyle = Dash.tok("text-1"); ctx.lineWidth = 1.5; ctx.stroke(); }
+      })); ctx.restore(); } };
+    const qLine = (axis, v) => ({ type: "line", [axis + "Min"]: v, [axis + "Max"]: v, borderColor: Dash.tok("axis"), borderWidth: 1, borderDash: [4, 4] });
+    const qLabel = (x, y, text, pos) => ({ type: "label", xValue: x, yValue: y, content: text, position: pos, color: Dash.tok("text-3"), font: { size: 11, weight: "600" } });
+    mChart = Dash.chart("m-chart", { type: "bubble",
+      data: { datasets: [
+        { label: "Issues", data: pts, backgroundColor: pts.map(p => sevColor(p.sev)), borderColor: Dash.tok("page"), borderWidth: 2 },
+        { label: "Policies by review", data: [review], backgroundColor: "transparent", borderColor: Dash.tok("st-alert"), borderWidth: 2, borderDash: [3, 2] } ] },
+      options: { layout: { padding: { right: 12, top: 8 } },
+        onClick: (e, els, ch) => { if (els.length) choose(ch.data.datasets[els[0].datasetIndex].data[els[0].index].issue); },
+        onHover: (e, els) => { e.native.target.style.cursor = els.length ? "pointer" : "default"; },
+        scales: { x: Dash.axis({ min: 0, max: xMax, title: { display: true, text: "Share of Southwest coverage", color: Dash.tok("text-3") }, ticks: { color: Dash.tok("text-3"), stepSize: 5, callback: v => (v % 5 === 0 ? v + "%" : "") } }),
+                  y: Dash.axis({ min: 0, max: 100, title: { display: true, text: "Share negative-toned", color: Dash.tok("text-3") }, ticks: { color: Dash.tok("text-3"), stepSize: 25, callback: v => v + "%" } }) },
+        plugins: { tooltip: { callbacks: { label: c => c.raw.review ? ` Policies by AI-assisted review: ${c.raw.y.toFixed(0)}% negative (n = ${RV.n})` : ` ${c.raw.rank}. ${c.raw.issue}: ${c.raw.x.toFixed(1)}% of coverage, ${c.raw.y.toFixed(0)}% negative-toned` } },
+          annotation: { annotations: { vx: qLine("x", REACH_LINE * 100), hy: qLine("y", NEG_LINE * 100),
+            q1: qLabel(xMax, 100, "Act now", { x: "end", y: "start" }), q2: qLabel(0.3, 100, "Contain", { x: "start", y: "start" }),
+            q3: qLabel(xMax, 0, "Shape", { x: "end", y: "end" }), q4: qLabel(0.3, 0, "Monitor", { x: "start", y: "end" }),
+            arrow: { type: "line", xMin: onb.reach * 100, xMax: onb.reach * 100, yMin: onb.negative_share * 100 + 4, yMax: RV.review_negative * 100 - 4, borderColor: Dash.tok("st-alert"), borderWidth: 1.5, arrowHeads: { end: { display: true, length: 7, width: 5 } } } } } } },
+      plugins: [labeler] });
+  }
+  function rankList() {
+    $("rank").innerHTML = P.map((p, k) => `<li><button type="button" data-issue="${Dash.esc(p.issue)}" aria-pressed="${p.issue === selected}">
+      <span class="r">${k + 1}</span><span><span class="nm">${Dash.esc(p.issue)}</span><span class="mm">${pct(p.reach)} of coverage · ${pct(p.negative_share)} negative-toned · ${momentumWord(p.momentum)}</span></span>
+      <span class="pb"><span>${p.priority}</span><span class="hbar"><span style="width:${p.priority}%"></span></span></span><span>${stanceChip(stance(p))}</span></button></li>`).join("");
+    $("rank").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { choose(b.dataset.issue); if (window.innerWidth < 1100) $("detail").scrollIntoView({ behavior: "smooth", block: "start" }); }));
+    Dash.download($("dl-prio"), "southwest-issue-priorities.csv", ["rank", "issue", "priority", "share_of_coverage", "negative_toned_share", "severity", "momentum", "recent_articles", "stance"],
+      P.map((p, k) => [k + 1, p.issue, p.priority, p.reach, p.negative_share, p.severity, p.momentum, p.recent_articles, stance(p)]));
+    document.querySelector("#explorer .source").textContent = `GDELT GKG via BigQuery, ${Dash.fmtInt(SP.articles)} articles about Southwest. Priority = reach × (negativity + severity ÷ 3) ÷ 2, scaled to 100; issues with 20+ articles. Quadrant lines (10% reach, 30% negative-toned) are an analyst's judgment. Momentum compares an issue's share of coverage since ${Dash.fmtDay(SP.recent_window.slice(0, 10))} with its share over the whole window.`;
+  }
+  function choose(issue) {
+    selected = issue;
+    $("rank").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.issue === issue)));
+    if (mChart) mChart.update("none");
+    detail();
+  }
+  function detail() {
+    const p = P.find(x => x.issue === selected), i = ISS(selected), k = P.indexOf(p) + 1, q = D.rule_quality[selected], play = PLAY[selected];
+    const isPol = selected === POLICY;
+    const outlets = i.top_outlets.slice(0, 6).map(o => `<li>${Dash.esc(o.domain)} <span class="role">· ${Dash.esc(o.type)}${o.carried ? ` · ${o.carried} carried from elsewhere` : ""}</span><span class="count">${o.articles}</span></li>`).join("");
+    const voices = i.voices.slice(0, 5).map(v => `<li>${Dash.link(v.example_url, v.name)}${v.role ? ` <span class="role">· ${Dash.esc(v.role)}</span>` : ""}<span class="count">${v.articles}</span></li>`).join("");
+    const heads = i.example_headlines.slice(0, 4).map(h => `<li>${Dash.link(h.url, h.title)}<span class="count">${h.outlets} outlet${h.outlets > 1 ? "s" : ""}</span><div class="role">${Dash.fmtDate(h.first_seen)} · tone ${Dash.fmtTone(h.tone)}</div></li>`).join("");
+    $("detail").innerHTML = `
+      <span class="exhibit-no">Issue ${k} of ${P.length}</span>
+      <h3>${Dash.esc(selected)}</h3>
+      <div style="margin-top:var(--sp-1)">${stanceChip(stance(p))}${isPol ? ` <span class="small muted">by AI-assisted review</span>` : ""}</div>
+      <div class="facts">
+        <div><b>${p.priority}</b>priority score</div>
+        <div><b>${pct(p.reach)}</b>${Dash.fmtInt(i.articles)} articles, ${Dash.fmtInt(i.outlets)} outlets</div>
+        <div><b>${pct(p.negative_share)}</b>negative-toned${isPol ? ` (review: ${pct(RV.review_negative)}, n = ${RV.n})` : ""}</div>
+        <div><b>${p.severity} of 3</b>severity weight</div>
+        <div><b>${momentumWord(p.momentum)}</b>${p.momentum == null ? `${p.recent_articles} recent articles; too few to judge` : `${p.momentum.toFixed(1)}× its share, since ${Dash.fmtDay(SP.recent_window.slice(0, 10))}`}</div>
+        <div><b>${Dash.fmtMonth(i.peak_month)}</b>busiest month</div>
+      </div>
+      <div class="resp"><span class="lbl">Recommended response</span><p>${Dash.esc(play[0])}</p>
+        <p class="small"><strong>Accountable:</strong> ${Dash.esc(play[1])} · <strong>Monitor:</strong> ${Dash.esc(play[2])}</p></div>
+      <h4>Articles per month</h4>
+      <div class="chart short" style="height:140px"><canvas id="d-chart" role="img" aria-label="Monthly articles for ${Dash.esc(selected)}"></canvas></div>
+      <h4>Media outlets (articles)</h4><ul class="plain">${outlets}</ul>
+      <h4>Named stakeholders (articles)</h4>${voices ? `<ul class="plain">${voices}</ul>` : `<p class="small muted">No person is named often enough in this issue's coverage.</p>`}
+      <h4>Most widely carried headlines</h4><ul class="plain">${heads}</ul>
+      <p class="source">${q && q.claude >= 10 ? `Tagging check against the AI-assisted review: ${pct(q.rule_precision)} of headlines the rules tagged with this issue were confirmed, and the rules found ${pct(q.rule_recall)} of the headlines the review tagged.` : "Too few examples in the 500-headline review to check tagging for this issue."}</p>`;
+    Dash.chart("d-chart", { type: "bar", data: { labels: months.map((m, j) => Dash.fmtMonth(m) + (j === months.length - 1 ? "*" : "")), datasets: [{ data: months.map(m => i.monthly[m] || 0), backgroundColor: Dash.tok("s1"), maxBarThickness: 16 }] },
+      options: { scales: { x: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, autoSkip: true, font: { size: 10 } } }), y: Dash.axis({ beginAtZero: true, ticks: { color: Dash.tok("text-3"), maxTicksLimit: 3 } }) },
+        plugins: { tooltip: { callbacks: { label: c => ` ${c.parsed.y} articles` } } } } });
+  }
+
+  // ---------- Exhibit 4.2: engagement ----------
+  function engagement() {
+    const top3 = P.slice(0, 3).map(p => p.issue);
+    const E = {
+      "Safety & incidents": { stake: "Passengers on affected flights, crews, local communities near the airport, the FAA and NTSB, local media", msg: "What happened, what Southwest is doing, what passengers should do; follow up with what changed.", ch: "Same-day statement to local TV and radio in the affected market; social channels; direct contact with affected passengers", spk: "The operations leader responsible, on the facts; communications for updates", del: "Incident holding statements by type, market media lists, follow-up template", meas: "Time to first statement; share of incident coverage quoting Southwest; negative-toned share against this study's baseline" },
+      "Onboard experience & policies": { stake: "Affected customer groups, frequent flyers, frontline employees, consumer and travel media", msg: "What changes, who it affects, why, and what passengers gain or can do.", ch: "Customer email, app and website first; frontline briefings; then travel media and the local TV and radio stations that carry most Southwest coverage", spk: "A customer-experience executive accountable for the change", del: "Passenger-impact assessment, customer FAQ, approved messages, executive talking points, media response plan, internal escalation contacts", meas: "Negative share of policy coverage against previous launches; pickup of intended messages; recurring customer questions (client data); time to respond to emerging issues. Baseline first, then agree targets." },
+      "Regulation, legal & politics": { stake: "Regulators, legislators and staff, legal and policy press, investors", msg: "Southwest's position, the facts of the case and the customer commitments it is making.", ch: "Direct briefings, written statements, trade and policy press", spk: "Legal or government-affairs lead, with approved statements", del: "Prepared positions on open matters, statement templates, briefing notes", meas: "Accuracy of coverage of rulings; whether Southwest's position is reported" },
+    };
+    $("eng").innerHTML = top3.map((n, k) => { const p = P.find(x => x.issue === n), e = E[n] || {};
+      return `<li><div><span class="exhibit-no">Priority ${k + 1} · score ${p.priority}</span><h3>${Dash.esc(n)}</h3>${stanceChip(stance(p))}
+        <p class="small muted" style="margin-top:var(--sp-2)">${pct(p.reach)} of coverage; ${pct(p.negative_share)} negative-toned${n === POLICY ? ` (${pct(RV.review_negative)} by AI-assisted review, n = ${RV.n})` : ""}.</p></div>
+        <dl><dt>Stakeholders</dt><dd>${Dash.esc(e.stake)}</dd><dt>Messaging direction</dt><dd>${Dash.esc(e.msg)}</dd><dt>Channels</dt><dd>${Dash.esc(e.ch)}</dd>
+        <dt>Spokesperson</dt><dd>${Dash.esc(e.spk)}</dd><dt>Deliverables</dt><dd>${Dash.esc(e.del)}</dd><dt>Measurement</dt><dd>${Dash.esc(e.meas)}</dd></dl></li>`; }).join("");
+  }
+
+  // ---------- Exhibit 4.3: policy tone ----------
+  function policy() {
+    const all = ISS(POLICY);
+    Dash.chart("c4", { type: "bar",
+      data: { labels: [`All ${Dash.fmtInt(all.articles)} articles · automated tone`, `${RV.n} sampled headlines · automated tone`, `Same ${RV.n} headlines · AI-assisted review`],
+        datasets: [{ data: [all.negative_share * 100, RV.gdelt_negative * 100, RV.review_negative * 100], backgroundColor: [Dash.tok("muted-series"), Dash.tok("muted-series"), Dash.tok("text-1")], maxBarThickness: 18 }] },
+      options: { indexAxis: "y", scales: { x: Dash.axis({ min: 0, max: 50, ticks: { color: Dash.tok("text-3"), callback: v => v + "%" } }), y: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-2") } }) },
+        plugins: { tooltip: { callbacks: { label: c => ` ${c.parsed.x.toFixed(0)}% negative` } } } } });
+    $("c4-note").innerHTML = `Across all ${Dash.fmtInt(all.articles)} onboard and policy articles, ${pct(all.negative_share)} are negative-toned. In a sample of ${RV.n} of those headlines, automated tone rated ${pct(RV.gdelt_negative)} negative; reading the same headlines for their implication for Southwest gave <strong>${pct(RV.review_negative)} negative</strong> and ${pct(RV.review_positive)} positive. Neutral-sounding headlines about a "new cleaning policy" or a "popular perk" ending describe changes customers dislike. The sample is small, so the gap is directional, but it is the reason to read the headlines before ranking an issue as low risk.`;
+  }
+
+  // ---------- actions ----------
+  function actionPlan() {
+    const get = n => P.find(p => p.issue === n), saf = get("Safety & incidents"), onb = get(POLICY), reg = get("Regulation, legal & politics"), lab = get("Labor & employees"), loy = get("Loyalty & partnerships");
+    const local = D.outlet_types_overall["Local TV / radio"];
+    Dash.actions($("actions"), [
+      { pri: "high", action: "Adopt a standard communications protocol for passenger-facing policy changes",
+        detail: "In place before the next major change. <a href=\"#engagement\">Exhibit 4.2</a>",
+        evidence: `Onboard and policy changes are ${pct(onb.reach)} of coverage. Read headline by headline, ${pct(RV.review_negative)} of a sample was negative against ${pct(RV.gdelt_negative)} by automated tone (n = ${RV.n}; directional).`,
+        owner: "Communications + Customer experience", when: "Before the next policy change",
+        plan: { signal: "Policy changes are the largest share of coverage, and a headline-level reading suggests they land worse than automated tone shows.",
+                interpretation: "Each change is a reputational event in its own right; handled one at a time, the response is inconsistent.",
+                decision: "Adopt a standard protocol and name its owner.",
+                activation: "Passenger-impact assessment; customer FAQ; approved messages; executive talking points; media response plan; internal escalation responsibilities.",
+                measurement: "Negative share of policy coverage at each launch against previous launches; inclusion of intended messages in coverage; recurring customer questions (client data); response time to emerging issues. Baseline first, then agree targets.",
+                depends: "Upcoming changes, customer-service data and approval chains are internal." } },
+      { pri: "high", action: "Run a same-day, local-first incident response",
+        detail: "A holding statement, the facts and a follow-up on the fix, placed with local TV and radio in the affected market.",
+        evidence: `Safety is the top-priority issue: ${pct(saf.reach)} of coverage, ${pct(saf.negative_share)} negative-toned. Local TV and radio publish ${pct(local)} of all Southwest coverage.`,
+        owner: "Communications + Operations", when: "Standing protocol",
+        plan: { signal: "Safety coverage is the most negative large issue, and its share of coverage has held steady since August.",
+                interpretation: "Incidents will recur; the first hours of local coverage shape each one.",
+                decision: "Confirm who issues the first statement and how quickly.",
+                activation: "Holding statements by incident type, market media lists, a follow-up template, operations-approved facts.",
+                measurement: "Time to first statement; share of incident coverage quoting Southwest; negative-toned share of safety coverage against this baseline." } },
+      { pri: "medium", action: "Get ahead of the Rapid Rewards changes",
+        detail: "A plain-English guide to who gains and who loses, before travel writers publish theirs.",
+        evidence: `Loyalty's share of Southwest coverage since August is ${loy.momentum.toFixed(1)}× its twelve-month share; ${pct(loy.negative_share)} of it is negative-toned so far.`,
+        owner: "Loyalty + Communications", when: "Next 30 days" },
+      { pri: "medium", action: "Prepare positions on regulation and labor stories",
+        detail: "Agreed lines on fines, lawsuits and contract talks, so the response is fast and consistent.",
+        evidence: `Regulation and legal: ${pct(reg.negative_share)} negative-toned. Labor: ${pct(lab.negative_share)} negative-toned, and its share of coverage is ${momentumText(lab.momentum).toLowerCase()}.`,
+        owner: "Legal + HR + Government affairs", when: "Next quarter" },
+    ]);
+  }
+
+  // ---------- media landscape ----------
+  function roles() {
+    const rows = D.outlet_roles_overall.slice(0, 12);
+    Dash.table($("roles"), ["Outlet", "Type", "Articles", "Carried from elsewhere", "Role in the data"],
+      rows.map(o => [Dash.esc(o.domain), Dash.esc(o.type), o.articles, o.carried, o.carried / o.articles >= 0.5 ? "Amplifier" : "Mostly first seen here"]), [2, 3]);
+    const top = Object.entries(D.outlet_types_overall).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    $("roles-src").textContent = `Outlet types across all Southwest coverage: ${top.map(([t, s]) => `${t} ${pct(s)}`).join(", ")}. "Carried from elsewhere" = the identical headline appeared earlier on another outlet in the data; ${pct(1 - D.first_seen_share)} of all Southwest articles were such copies. Earliest in our data is not proof of who originated a story.`;
+  }
+  function voices() {
+    $("voices").innerHTML = D.voices_overall.slice(0, 12).map(v => `<li>${Dash.link(v.example_url, v.name)}${v.role ? ` <span class="role">· ${Dash.esc(v.role)}</span>` : ""}<span class="count">${Dash.fmtInt(v.articles)}</span></li>`).join("");
+  }
+  function heat() {
+    const M = D.outlet_issue_matrix, outlets = Object.keys(M), issues = D.issues.map(i => i.issue);
+    const max = Math.max(...outlets.flatMap(o => issues.map(x => M[o][x] || 0)));
+    const cell = v => { if (!v) return `<td class="cell" style="color:${Dash.tok("text-3")}">·</td>`;
+      const a = 0.12 + 0.88 * Math.sqrt(v / max);
+      return `<td class="cell" style="background:color-mix(in srgb, ${Dash.tok("s1")} ${Math.round(a * 100)}%, transparent);color:${a > 0.55 ? "#fff" : Dash.tok("text-1")}">${v}</td>`; };
+    const short = s => s.replace("Financial performance & stock", "Financial").replace("Onboard experience & policies", "Onboard & policy").replace("Network, routes & growth", "Network")
+      .replace("Regulation, legal & politics", "Regulation").replace("Brand, marketing & viral moments", "Brand").replace("Passenger behavior & security", "Passenger behavior")
+      .replace("Operations & disruptions", "Operations").replace("Loyalty & partnerships", "Loyalty").replace("Strategy & leadership", "Strategy").replace("Labor & employees", "Labor").replace("Safety & incidents", "Safety").replace("Fares, fees & deals", "Fares & fees");
+    $("heat").innerHTML = `<div class="table-wrap"><table class="heat"><thead><tr><th>Outlet</th>${issues.map(x => `<th class="rot" title="${Dash.esc(x)}">${Dash.esc(short(x))}</th>`).join("")}</tr></thead>
+      <tbody>${outlets.map(o => `<tr><td style="white-space:nowrap">${Dash.esc(o)}</td>${issues.map(x => cell(M[o][x] || 0)).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+
+  function render() { decision(); matrix(); rankList(); detail(); engagement(); policy(); actionPlan(); roles(); voices(); heat(); }
+  Dash.contents($("toc"), [{ id: "explorer", label: "Issue explorer" }, { id: "engagement", label: "Engagement strategy" }, { id: "policy", label: "Policy tone check" },
+    { id: "actions-sec", label: "Recommended actions" }, { id: "landscape", label: "Media landscape" }]);
+  Dash.start(render);
+})();
+</script>
+</body>
+</html>

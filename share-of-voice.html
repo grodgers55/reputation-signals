@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cava vs. Dutch Bros</title>
+<meta name="description" content="Study 03: competitive positioning of Cava and Dutch Bros across news coverage and relative search interest, with an evidence-based, measurable marketing activation for Cava.">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#13294b">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reputation Signals">
+<meta property="og:title" content="Cava vs. Dutch Bros · Reputation Signals">
+<meta property="og:description" content="Study 03: competitive positioning of Cava and Dutch Bros across news coverage and relative search interest, with an evidence-based, measurable marketing activation for Cava.">
+<meta property="og:image" content="https://reputation.garronrodgers.com/assets/og.png">
+<link rel="canonical" href="https://reputation.garronrodgers.com/share-of-voice.html">
+<meta property="og:url" content="https://reputation.garronrodgers.com/share-of-voice.html">
+<meta name="twitter:card" content="summary_large_image">
+<!--/HEAD-->
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .score { width: 100%; border-collapse: collapse; }
+  .score th { font-size: 0.84rem; font-weight: 600; color: var(--text-3); border-bottom: 1px solid var(--rule); text-align: left; padding: var(--sp-2) 10px var(--sp-2) 0; }
+  .score td { border-bottom: 1px solid var(--grid); padding: 12px 10px 12px 0; vertical-align: middle; font-size: 0.92rem; }
+  .score td.m { width: 26%; }
+  .score td.m .def { display: block; font-size: 0.8rem; color: var(--text-3); }
+  .score td.plot { width: 34%; min-width: 220px; }
+  .score td.e { width: 10%; white-space: nowrap; }
+  .score td.i { color: var(--text-2); font-size: 0.88rem; }
+  .score tr.ctx td { color: var(--text-2); }
+  .score tr.sub th { padding-top: var(--sp-4); border-bottom: 1px solid var(--grid); }
+  .dp { position: relative; height: 34px; }
+  .dp .ax { position: absolute; left: 0; right: 0; top: 17px; border-top: 1px solid var(--grid); }
+  .dp .zero { position: absolute; top: 9px; bottom: 9px; border-left: 1px solid var(--axis); }
+  .dp .link { position: absolute; top: 16px; height: 3px; background: var(--axis); }
+  .dp .dot { position: absolute; top: 11px; width: 13px; height: 13px; border-radius: 50%; margin-left: -6.5px; border: 2px solid var(--page); }
+  .dp .val { position: absolute; top: -3px; font-size: 0.78rem; font-weight: 600; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dp .val.below { top: 23px; }
+  @media (max-width: 900px) {
+    .score, .score tbody, .score tr, .score td { display: block; width: auto !important; }
+    .score thead { display: none; }
+    .score tr { padding: var(--sp-3) 0; border-bottom: 1px solid var(--grid); }
+    .score td { border: 0; padding: 2px 0; }
+    .score tr.sub th { display: block; }
+  }
+  .qual { columns: 2 320px; column-gap: var(--sp-6); font-size: 0.9rem; color: var(--text-2); padding-left: 18px; margin: var(--sp-2) 0 0; }
+  .qual li { margin-bottom: var(--sp-2); break-inside: avoid; }
+  .opps { list-style: none; padding: 0; margin: var(--sp-3) 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .opps li { border-top: 1px solid var(--grid); padding: var(--sp-3) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-1) var(--sp-5); }
+  @media (min-width: 900px) { .opps li { grid-template-columns: 2.4rem minmax(0, 1fr) minmax(0, 1fr); } }
+  .opps .n { font-family: var(--mono); color: var(--text-3); font-size: 0.9rem; }
+  .opps h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; margin-bottom: var(--sp-1); }
+  .opps p { margin: 0 0 var(--sp-1); font-size: 0.92rem; color: var(--text-2); }
+  .plan-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--sp-6); margin-top: var(--sp-3); }
+  @media (min-width: 960px) { .plan-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .plan-grid dl { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--sp-2) var(--sp-3); margin: 0; font-size: 0.92rem; }
+  .plan-grid dt { font-weight: 600; color: var(--text-3); }
+  .plan-grid dd { margin: 0; }
+  @media (max-width: 640px) { .plan-grid dl { grid-template-columns: 1fr; gap: 2px; } .plan-grid dd { margin-bottom: var(--sp-2); } }
+  .measures { margin: 0; padding-left: 18px; }
+  .measures li { margin-bottom: var(--sp-1); }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="wrap">
+  <section class="page-head">
+    <div class="kicker"><span>Study 03 · Competitive brand positioning</span><span class="date" id="k-window"></span></div>
+    <h1>Cava vs. Dutch Bros: competitive positioning and consumer communications</h1>
+    <p class="lede">Two fast-growing chains, compared on news coverage and relative search interest, to find where Cava has an evidence-supported communications or marketing opportunity. They operate in different segments (Mediterranean fast-casual and drive-through coffee), so they are useful comparators for growth brands rather than direct substitutes for consumers.</p>
+    <div class="page-tools" id="page-tools"></div>
+  </section>
+
+  <section class="decision" aria-label="Executive summary">
+    <dl>
+      <dt>What's happening</dt><dd class="lead" id="d-what"></dd>
+      <dt>Why it matters</dt><dd id="d-why"></dd>
+      <dt>Action required?</dt><dd><span class="verdict monitor">No reputational risk flagged; an evidence-supported marketing opportunity</span></dd>
+      <dt>Decision</dt><dd>Whether to pilot a local opening media program for Cava in a small set of new markets, measured against comparable openings.</dd>
+      <dt>Owner</dt><dd>Cava communications and field marketing, with brand.</dd>
+    </dl>
+    <div class="figures" id="d-figures"></div>
+  </section>
+
+  <div class="report">
+    <nav class="contents" id="toc" aria-label="On this page"></nav>
+    <div class="report-body">
+
+      <section class="card print-keep" id="scorecard-sec" aria-labelledby="sc-h" style="border-top:2px solid var(--rule)">
+        <span class="exhibit-no">Exhibit 3.1</span>
+        <h2 id="sc-h">Positioning scorecard: Dutch Bros leads on reach and local presence; Cava leads on search momentum</h2>
+        <p class="sub">Each measure compared head to head. Dots show each brand's value on the measure's own scale.</p>
+        <div style="display:flex;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap"><div class="legend" id="sc-legend"></div><span id="dl-score"></span></div>
+        <div class="table-wrap"><table class="score" id="scorecard"></table></div>
+        <h3 class="section-title">How to read these measures</h3>
+        <ul class="qual">
+          <li><strong>Relative search interest</strong> is a Google Trends index for each brand's topic, requested together. It is not search volume, purchase intent or positive sentiment.</li>
+          <li><strong>News share</strong> is each brand's share of the pair's articles in monitored online news. It is not a measure of customer awareness.</li>
+          <li><strong>Investor-oriented coverage</strong> (stock, earnings, analyst stories) is not a measure of consumer opinion.</li>
+          <li><strong>Opening coverage share</strong> depends on how many restaurants each brand opened. A higher share is not proof of stronger PR; normalizing by actual openings is the recommended next analytical step.</li>
+        </ul>
+        <p class="source" id="sc-src"></p>
+      </section>
+
+      <section class="card" id="opportunities" aria-labelledby="op-h">
+        <span class="exhibit-no">Exhibit 3.2</span>
+        <h2 id="op-h">Opportunity assessment: where Cava can gain consumer-facing coverage</h2>
+        <p class="sub">Each opportunity, the evidence behind it, and how confident the data allows us to be.</p>
+        <ol class="opps" id="opps"></ol>
+      </section>
+
+      <section class="card" id="activation" aria-labelledby="ac-h">
+        <span class="exhibit-no">Exhibit 3.3</span>
+        <h2 id="ac-h">Illustrative activation: a local opening media pilot</h2>
+        <p class="sub">A measurable pilot built on Opportunity 1. Budgets, targets and markets are not set here: they need client data and would be agreed after a baseline.</p>
+        <div class="plan-grid">
+          <dl>
+            <dt>Business objective</dt><dd>Increase the share of Cava's earned coverage that reaches consumers in markets where it is opening, rather than investors.</dd>
+            <dt>Target audience</dt><dd>Residents and workers within the trade area of each new restaurant; local food and lifestyle media.</dd>
+            <dt>Market selection</dt><dd>Pilot in a small set of upcoming openings in new or recently entered markets; hold back comparable openings, by market type and timing, as a comparison group.</dd>
+            <dt>Proposed activation</dt><dd>A pre-opening press preview for local media; a general manager as the local spokesperson; a community partner for opening week; a local angle on the menu.</dd>
+            <dt>Channels</dt><dd>Local TV and radio stations, regional newspapers, local food and lifestyle outlets, the restaurant's local pages and maps listing.</dd>
+          </dl>
+          <dl>
+            <dt>Deliverables</dt><dd>Opening media kit, preview invitation list, spokesperson briefing, community partnership outline, local pages updated before opening.</dd>
+            <dt>Responsible teams</dt><dd>Communications (media); field marketing (local events and partners); brand (messages); digital (local pages and listings).</dd>
+            <dt>Measurement plan</dt><dd>
+              <ul class="measures">
+                <li>Qualified local articles per opening, pilot vs comparison openings</li>
+                <li>Non-financial share of Cava's earned coverage, against this study's baseline</li>
+                <li>Share of pilot coverage carrying the intended brand messages</li>
+                <li>Relative search interest in pilot markets, where market-level data is available</li>
+              </ul>
+              Set targets only after a baseline from the first openings and agreement with the client.</dd>
+            <dt>Needs client input</dt><dd>Opening schedule, market priorities, budget and any sales data used to judge the pilot.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="actions" id="actions-sec" aria-labelledby="act-h">
+        <div class="part print-keep"><h2 id="act-h">Recommended actions for Cava</h2></div>
+        <p class="small muted" style="margin-top:var(--sp-2)">Illustrative recommendations from public coverage and search data. Open a row to see how it would be implemented and measured.</p>
+        <div id="actions"></div>
+      </section>
+
+      <div class="part" id="supporting"><h2>Supporting analysis</h2></div>
+      <section class="card" aria-labelledby="c1-h">
+        <div class="card-head">
+          <div><span class="exhibit-no">Exhibit 3.4</span><h2 id="c1-h">Dutch Bros led the news in 10 of 12 months</h2>
+            <p class="sub" id="c1-sub"></p></div>
+          <div style="display:flex; gap:var(--sp-3); align-items:center; flex-wrap:wrap">
+            <div class="seg" id="f-measure" role="group" aria-label="Measure"></div>
+            <button class="link-btn" id="t1-btn" aria-expanded="false" aria-controls="t1">Show data table</button>
+          </div>
+        </div>
+        <div class="legend" id="c1-legend"></div>
+        <div class="chart"><canvas id="c1" role="img" aria-label="Monthly share of news or search for Cava and Dutch Bros"></canvas></div>
+        <div id="t1" class="data-table" hidden></div>
+        <ol class="events" id="events"></ol>
+        <p class="source">News: GDELT GKG via BigQuery, articles about each brand; same-outlet duplicates removed. Search: Google Trends topic entities, US, requested together on one relative scale. November is a partial month (*).</p>
+      </section>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="c2-h">
+          <div class="card-head">
+            <div><span class="exhibit-no">Exhibit 3.5</span><h2 id="c2-h">Cava's relative search interest edged up</h2><p class="sub">Google Trends, US, weekly. 100 = the busiest week for either brand.</p></div>
+            <button class="link-btn" id="t2-btn" aria-expanded="false" aria-controls="t2">Show data table</button>
+          </div>
+          <div class="legend" id="c2-legend"></div>
+          <div class="chart"><canvas id="c2" role="img" aria-label="Weekly relative search interest for Cava and Dutch Bros"></canvas></div>
+          <div id="t2" class="data-table" hidden></div>
+          <p class="source" id="c2-src"></p>
+        </section>
+        <section class="card" aria-labelledby="c3-h">
+          <div class="card-head">
+            <div><span class="exhibit-no">Exhibit 3.6</span><h2 id="c3-h">Both brands' news is mostly investor and growth coverage</h2><p class="sub">Share of each brand's news coverage by issue (an article can carry several).</p></div>
+            <button class="link-btn" id="t3-btn" aria-expanded="false" aria-controls="t3">Show data table</button>
+          </div>
+          <div class="legend" id="c3-legend"></div>
+          <div class="chart tall"><canvas id="c3" role="img" aria-label="Issue mix of news coverage, Cava vs Dutch Bros"></canvas></div>
+          <div id="t3" class="data-table" hidden></div>
+          <p class="source">Issues from keyword rules on headlines; checked against the AI-assisted review.</p>
+        </section>
+      </div>
+      <section class="card" aria-labelledby="c4-h">
+        <div class="card-head">
+          <div><span class="exhibit-no">Exhibit 3.7</span><h2 id="c4-h">Headline sentiment is similar: mostly positive, about one in ten negative</h2>
+            <p class="sub">AI-assisted classification of sampled headlines, sentiment toward the brand.</p></div>
+          <button class="link-btn" id="t4-btn" aria-expanded="false" aria-controls="t4">Show data table</button>
+        </div>
+        <div class="legend" id="c4-legend"></div>
+        <div class="chart short"><canvas id="c4" role="img" aria-label="Share of negative, neutral and positive headlines for each brand"></canvas></div>
+        <div id="t4" class="data-table" hidden></div>
+        <p class="source" id="c4-src"></p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/sov.js"></script>
+<script src="data/risk.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  const D = window.SOV, RK = window.RISK, $ = id => document.getElementById(id);
+  const ORDER = ["cava", "dutch_bros"], COLOR = { cava: "s1", dutch_bros: "s2" };
+  const NAME = b => D.brands[b].name, pct = x => Dash.fmtPct(x);
+  const months = D.brands.cava.monthly.map(r => r.period);
+  let measure = "news_sov";
+
+  // Search momentum: average weekly index Aug-Oct 2026 vs Dec 2025-Feb 2026 (both full quarters)
+  const P1 = ["2025-12-01", "2026-03-01"], P2 = ["2026-08-01", "2026-11-01"];
+  const avg = (arr, from, to) => { const x = arr.filter(r => r.week >= from && r.week < to).map(r => r.index); return x.reduce((a, b) => a + b, 0) / x.length; };
+  const growth = b => { const w = D.brands[b].trends_weekly; return avg(w, ...P2) / avg(w, ...P1) - 1; };
+  const share = (b, issue) => (D.issue_mix[b].find(i => i.issue === issue) || { share: 0 }).share;
+  // consumer-oriented = menu & product + brand, marketing & viral moments (defined in the scorecard)
+  const consumer = b => share(b, "Menu & product") + share(b, "Brand, marketing & viral moments");
+  const T = { cava: D.brands.cava.totals, dutch_bros: D.brands.dutch_bros.totals };
+  const sgn = x => (x > 0 ? "+" : "") + Math.round(x * 100) + "%";
+
+  function decision() {
+    const g = { cava: growth("cava"), dutch_bros: growth("dutch_bros") };
+    $("k-window").textContent = `${Dash.fmtDate(D.meta.window[0])} – ${Dash.fmtDate(D.meta.window[1])}`;
+    $("d-what").textContent = `Dutch Bros receives more news coverage (${pct(T.dutch_bros.news_sov)} of the pair's articles) and more relative search interest (${pct(T.dutch_bros.search_sov)}). Cava's relative search interest rose ${sgn(g.cava)} while Dutch Bros' moved ${sgn(g.dutch_bros)}.`;
+    $("d-why").textContent = `Investor coverage is the largest share of both brands' news (${pct(share("cava", "Financial performance & stock"))} of Cava's, ${pct(share("dutch_bros", "Financial performance & stock"))} of Dutch Bros'). Dutch Bros' store openings are covered as local news (${pct(share("dutch_bros", "Network, routes & growth"))} of its coverage, against ${pct(share("cava", "Network, routes & growth"))} for Cava), which gives it a consumer-facing presence that Cava's coverage lacks.`;
+    $("d-figures").innerHTML = `
+      <div><span class="figure-num">${pct(share("dutch_bros", "Network, routes & growth"))} vs ${pct(share("cava", "Network, routes & growth"))}</span><span class="figure-note">of each brand's coverage about openings and growth: Dutch Bros vs Cava. <a href="#scorecard-sec">Scorecard</a></span></div>
+      <div><span class="figure-num">${sgn(g.cava)}</span><span class="figure-note">Cava relative search interest, Aug–Oct 2026 vs Dec 2025–Feb 2026. <a href="#opportunities">Opportunities</a></span></div>`;
+  }
+
+  // ---------- Exhibit 3.1: scorecard with paired dots ----------
+  function dots(a, b, lo, hi, fmt) {    // a = Cava, b = Dutch Bros
+    const x = v => ((v - lo) / (hi - lo)) * 100, xa = x(a), xb = x(b), close = Math.abs(xa - xb) < 14;
+    const zero = lo < 0 ? `<span class="zero" style="left:${x(0)}%"></span>` : "";
+    return `<div class="dp" role="img" aria-label="Cava ${fmt(a)}, Dutch Bros ${fmt(b)}"><span class="ax"></span>${zero}
+      <span class="link" style="left:${Math.min(xa, xb)}%;width:${Math.abs(xa - xb)}%"></span>
+      <span class="dot" style="left:${xa}%;background:${Dash.tok("s1")}"></span><span class="dot" style="left:${xb}%;background:${Dash.tok("s2")}"></span>
+      <span class="val" style="left:${xa}%">${fmt(a)}</span><span class="val${close ? " below" : ""}" style="left:${xb}%">${fmt(b)}</span></div>
+      <span class="dp-print">Cava ${fmt(a)} · Dutch Bros ${fmt(b)}</span>`;
+  }
+  function scorecard() {
+    const g = { cava: growth("cava"), dutch_bros: growth("dutch_bros") }, RV = D.review;
+    const P = v => pct(v), edge = e => e === "even" ? `<span class="muted">Even</span>` : `<span style="font-weight:600;white-space:nowrap"><i class="key" style="background:${Dash.tok(COLOR[e])}"></i>${e === "cava" ? "Cava" : "Dutch Bros"}</span>`;
+    const lead = (a, b, higherIsBetter = true, tol = 0.02) => Math.abs(a - b) < tol ? "even" : ((a > b) === higherIsBetter ? "cava" : "dutch_bros");
+    const rows = [
+      ["News coverage", "share of the pair's articles", T.cava.news_sov, T.dutch_bros.news_sov, 0, 1, P, lead(T.cava.news_sov, T.dutch_bros.news_sov), "Dutch Bros is covered more overall."],
+      ["Relative search interest", "share of the pair's combined Trends index", T.cava.search_sov, T.dutch_bros.search_sov, 0, 1, P, lead(T.cava.search_sov, T.dutch_bros.search_sov), "More relative search interest in Dutch Bros."],
+      ["Search momentum", "Aug–Oct 2026 vs Dec 2025–Feb 2026", g.cava, g.dutch_bros, -0.3, 0.3, sgn, lead(g.cava, g.dutch_bros), "Cava's relative search interest is the one rising; directional."],
+      ["Store-opening and growth coverage", "share of each brand's news", share("cava", "Network, routes & growth"), share("dutch_bros", "Network, routes & growth"), 0, 0.4, P, lead(share("cava", "Network, routes & growth"), share("dutch_bros", "Network, routes & growth")), "Local outlets cover Dutch Bros openings as news; the largest gap."],
+      ["Investor-oriented coverage", "financial and stock stories, share of news", share("cava", "Financial performance & stock"), share("dutch_bros", "Financial performance & stock"), 0, 1, P, lead(share("cava", "Financial performance & stock"), share("dutch_bros", "Financial performance & stock"), false), "Cava's coverage is more investor-heavy; lower is more consumer-facing."],
+      ["Consumer-oriented coverage", "menu, product and marketing stories, share of news", consumer("cava"), consumer("dutch_bros"), 0, 0.2, P, lead(consumer("cava"), consumer("dutch_bros")), "Small for both: product stories rarely reach the news."],
+    ];
+    const ctx = [
+      ["Negative headlines", `AI-assisted review (n = ${RV.cava.n} and ${RV.dutch_bros.n})`, RV.cava.review.negative, RV.dutch_bros.review.negative, 0, 0.4, P, "even", "No difference; tone is not where the brands differ."],
+      ["Peak weekly risk index", `0–100; Watch starts at ${RK.meta.thresholds.watch}`, RK.brands.cava.peak.rri / 100, RK.brands.dutch_bros.peak.rri / 100, 0, 1, v => String(Math.round(v * 100)), "even", "Neither brand reached Watch; this is an opportunity, not a risk."],
+    ];
+    const tr = (r, cls) => `<tr class="${cls || ""}"><td class="m">${Dash.esc(r[0])}<span class="def">${Dash.esc(r[1])}</span></td><td class="plot">${dots(r[2], r[3], r[4], r[5], r[6])}</td><td class="e">${edge(r[7])}</td><td class="i">${Dash.esc(r[8])}</td></tr>`;
+    Dash.download($("dl-score"), "cava-dutch-bros-scorecard.csv", ["measure", "definition", "cava", "dutch_bros", "edge"],
+      [...rows, ...ctx].map(r => r[0] === "Peak weekly risk index" ? [r[0], r[1], Math.round(r[2] * 100), Math.round(r[3] * 100), r[7]] : [r[0], r[1], r[2], r[3], r[7]]));
+    $("scorecard").innerHTML = `<thead><tr><th>Measure</th><th>Cava · Dutch Bros</th><th>Edge</th><th>What it means for Cava</th></tr></thead><tbody>
+      ${rows.map(r => tr(r)).join("")}<tr class="sub"><th colspan="4">Context</th></tr>${ctx.map(r => tr(r, "ctx")).join("")}</tbody>`;
+    Dash.legend($("sc-legend"), ORDER.map(b => ({ label: NAME(b), color: Dash.tok(COLOR[b]) })), "dot");
+    $("sc-src").textContent = `News: GDELT GKG via BigQuery (${Dash.fmtInt(T.cava.articles)} Cava and ${Dash.fmtInt(T.dutch_bros.articles)} Dutch Bros articles). Search: Google Trends topic entities, US, both brands in one request. Issue shares from keyword rules on headlines; "consumer-oriented" = Menu & product plus Brand, marketing & viral moments. "Even" = within 2 percentage points.`;
+  }
+
+  // ---------- Exhibit 3.2: opportunities ----------
+  function opportunities() {
+    const g = growth("cava"), op = share("cava", "Network, routes & growth"), opd = share("dutch_bros", "Network, routes & growth");
+    const O = [
+      { t: "Treat each opening as local consumer news", ev: `Openings and growth are ${pct(opd)} of Dutch Bros' coverage and ${pct(op)} of Cava's. Local stations and papers already cover openings for one of the two brands.`,
+        op: "A repeatable local media program for openings would put Cava in consumer-facing outlets in each new market.", conf: "Moderate. The gap is clear in the data, but it is not normalized by the number of openings each brand made." },
+      { t: "Take menu launches to consumer and local press", ev: `Menu and product stories are ${pct(share("cava", "Menu & product"))} of Cava's coverage; financial stories are ${pct(share("cava", "Financial performance & stock"))}.`,
+        op: "Pitch major menu launches to food, lifestyle and local outlets, not only as investor talking points.", conf: "Moderate. Shows what the coverage is about, not why; launch timing and pitching history are client information." },
+      { t: "Meet rising search interest with owned channels", ev: `Cava's relative search interest rose ${sgn(g)} (Aug–Oct 2026 vs Dec 2025–Feb 2026); Dutch Bros' moved ${sgn(growth("dutch_bros"))}.`,
+        op: "Make sure local pages, maps listings and social profiles answer the people who are searching.", conf: "Low to moderate. A relative index over two quarterly averages; it is not purchase intent." },
+    ];
+    $("opps").innerHTML = O.map((o, i) => `<li><span class="n">${i + 1}</span><div><h3>${Dash.esc(o.t)}</h3><p><span class="lbl">Evidence</span>${o.ev}</p></div>
+      <div><p><span class="lbl">Opportunity</span>${Dash.esc(o.op)}</p><p><span class="lbl">Confidence</span>${Dash.esc(o.conf)}</p></div></li>`).join("");
+  }
+
+  // ---------- actions ----------
+  function actionPlan() {
+    const g = growth("cava"), gd = growth("dutch_bros");
+    Dash.actions($("actions"), [
+      { pri: "high", action: "Pilot a local opening media program",
+        detail: "Press previews, a general manager as local spokesperson and a community partner for each pilot opening. <a href=\"#activation\">Exhibit 3.3</a>",
+        evidence: `Openings and growth are ${pct(share("dutch_bros", "Network, routes & growth"))} of Dutch Bros' coverage and ${pct(share("cava", "Network, routes & growth"))} of Cava's.`,
+        owner: "Communications + Field marketing", when: "From the next openings",
+        plan: { signal: "Dutch Bros openings are covered as local news; Cava's mostly are not.",
+                interpretation: "Cava's growth reaches investors through financial news but not the communities where it opens.",
+                decision: "Approve a pilot in a few upcoming openings, with comparable openings held back for comparison.",
+                activation: "Opening media kit, preview events, a local spokesperson, a community partner and updated local pages for each pilot opening.",
+                measurement: "Qualified local articles per opening, pilot vs comparison; non-financial share of earned coverage against this study's baseline; message pickup.",
+                depends: "Opening schedule, market priorities and budget." } },
+      { pri: "high", action: "Pitch menu launches to consumer and local press",
+        detail: "Tastings and local angles for major launches, not only an investor talking point.",
+        evidence: `Menu and product stories are ${pct(share("cava", "Menu & product"))} of Cava's coverage; financial stories are ${pct(share("cava", "Financial performance & stock"))}.`,
+        owner: "Communications + Brand", when: "Next major launch",
+        plan: { signal: "Product news is a small share of Cava's coverage.",
+                interpretation: "Consumer-relevant news is not reaching consumer outlets.",
+                decision: "Whether the next major launch gets a consumer media plan.",
+                activation: "Food and lifestyle media list, tasting events in key markets, a local angle for each market.",
+                measurement: "Menu and product share of coverage in the launch month against the twelve-month baseline; consumer-outlet share of launch coverage." } },
+      { pri: "medium", action: "Meet rising search interest with owned channels",
+        detail: "Local pages, maps listings and social answering what people search for.",
+        evidence: `Cava's relative search interest ${sgn(g)} (Aug–Oct vs Dec–Feb); Dutch Bros ${sgn(gd)}.`,
+        owner: "Digital marketing", when: "Next 60 days" },
+      { pri: "low", action: "Keep a light monthly reputation watch",
+        detail: "No risk flag this year, but investor stories can turn quickly (Dutch Bros' stock fell 26% in August).",
+        evidence: `Peak weekly risk index: Cava ${Math.round(RK.brands.cava.peak.rri)}, Dutch Bros ${Math.round(RK.brands.dutch_bros.peak.rri)} (Watch starts at ${RK.meta.thresholds.watch}).`,
+        owner: "Insights", when: "Monthly" },
+    ]);
+  }
+
+  // ---------- supporting ----------
+  function badgesOnly(ann) { Object.values(ann).forEach(a => { a.borderColor = "transparent"; }); return ann; }
+  function sovChart() {
+    const isNews = measure === "news_sov";
+    $("c1-sub").textContent = isNews ? "Each brand's share of the two brands' combined news articles, by month." : "Each brand's share of the two brands' combined relative search index, by month.";
+    $("c1-h").textContent = isNews ? `Dutch Bros led the news in ${D.brands.dutch_bros.monthly.filter(m => m.news_sov > 0.5).length} of ${months.length} months` : `Dutch Bros led relative search interest in ${D.brands.dutch_bros.monthly.filter(m => m.search_sov > 0.5).length} of ${months.length} months`;
+    Dash.legend($("c1-legend"), ORDER.map(b => ({ label: NAME(b), color: Dash.tok(COLOR[b]) })), "sq");
+    Dash.chart("c1", { type: "bar",
+      data: { labels: months.map((m, i) => Dash.fmtMonth(m) + (i === months.length - 1 && D.meta.nov_2026_partial ? "*" : "")), datasets: ORDER.map(b => ({ label: NAME(b), data: D.brands[b].monthly.map(r => (r[measure] == null ? null : r[measure] * 100)),
+        backgroundColor: Dash.tok(COLOR[b]), borderColor: Dash.tok("page"), borderWidth: { top: b === "cava" ? 2 : 0 }, borderRadius: 0, borderSkipped: false, maxBarThickness: 28 })) },
+      options: { layout: { padding: { top: 20 } },
+        scales: { x: Dash.axis({ stacked: true, grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, autoSkip: true } }), y: Dash.axis({ stacked: true, min: 0, max: 100, ticks: { color: Dash.tok("text-3"), stepSize: 25, callback: v => v + "%" } }) },
+        plugins: { tooltip: { callbacks: { label: c => { const r = D.brands[ORDER[c.datasetIndex]].monthly[c.dataIndex]; return ` ${c.dataset.label}: ${c.parsed.y.toFixed(0)}%` + (isNews ? ` (${Dash.fmtInt(r.articles)} articles)` : ` (index ${r.search_index})`); } } },
+          annotation: { annotations: isNews ? badgesOnly(Dash.eventMarkers(D.events, months, Dash.monthMatch)) : {} } } } });
+    $("events").innerHTML = isNews ? D.events.map(e => `<li><span class="num">${e.n}</span><div><div><strong>${Dash.esc(e.label)}</strong> <span class="when">· ${Dash.esc(NAME(e.brand))} · ${Dash.fmtDate(e.date)}</span></div>
+      <div class="src">${Dash.link(e.url, e.headline)} · ${Dash.esc(e.outlet)}</div></div></li>`).join("") : "";
+    Dash.table($("t1"), ["Month", "Cava articles", "Dutch Bros articles", "Cava news share", "Cava search index", "Dutch Bros search index", "Cava search share"],
+      months.map((m, i) => { const c = D.brands.cava.monthly[i], d = D.brands.dutch_bros.monthly[i]; return [Dash.fmtMonth(m), c.articles, d.articles, pct(c.news_sov), c.search_index ?? "–", d.search_index ?? "–", pct(c.search_sov)]; }), [1, 2, 3, 4, 5, 6]);
+  }
+  function search() {
+    const W = D.brands.cava.trends_weekly.map(r => r.week);
+    Dash.legend($("c2-legend"), ORDER.map(b => ({ label: NAME(b), color: Dash.tok(COLOR[b]) })));
+    const band = (a, b, t) => ({ type: "box", xMin: W.findIndex(w => w >= a), xMax: W.findIndex(w => w >= b) - 1, backgroundColor: Dash.tok("band"), borderWidth: 0,
+      label: { display: !Dash.narrow(), content: t, position: { x: "center", y: "start" }, color: Dash.tok("text-3"), font: { size: 11 } } });
+    Dash.chart("c2", { type: "line", data: { labels: W, datasets: ORDER.map(b => ({ label: NAME(b), data: D.brands[b].trends_weekly.map(r => r.index), borderColor: Dash.tok(COLOR[b]), backgroundColor: Dash.tok(COLOR[b]) })) },
+      options: { scales: { x: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, maxTicksLimit: 6, callback: (v, i) => Dash.fmtDay(W[i]) } }), y: Dash.axis({ min: 0, max: 100, ticks: { color: Dash.tok("text-3"), stepSize: 25 } }) },
+        plugins: { tooltip: { callbacks: { title: i => "Week of " + Dash.fmtDate(W[i[0].dataIndex]) } }, annotation: { annotations: { p1: band(...P1, "Base period"), p2: band(...P2, "Comparison period") } } } } });
+    Dash.table($("t2"), ["Week of", ...ORDER.map(NAME)], W.map((w, i) => [Dash.fmtDate(w), ...ORDER.map(b => D.brands[b].trends_weekly[i].index)]), [1, 2]);
+    $("c2-src").textContent = `Shaded: the two periods compared for search momentum (Dec 2025–Feb 2026 and Aug–Oct 2026). Google Trends topic entities, both brands in one request; values are relative to the busiest week, not search counts.`;
+  }
+  function issues() {
+    const names = Array.from(new Set(ORDER.flatMap(b => D.issue_mix[b].filter(i => i.share >= 0.02).map(i => i.issue))));
+    names.sort((a, b) => (share("cava", b) + share("dutch_bros", b)) - (share("cava", a) + share("dutch_bros", a)));
+    Dash.legend($("c3-legend"), ORDER.map(b => ({ label: NAME(b), color: Dash.tok(COLOR[b]) })), "sq");
+    Dash.chart("c3", { type: "bar", data: { labels: names, datasets: ORDER.map(b => ({ label: NAME(b), data: names.map(n => share(b, n) * 100), backgroundColor: Dash.tok(COLOR[b]), maxBarThickness: 12 })) },
+      options: { indexAxis: "y", interaction: { mode: "index", intersect: false, axis: "y" },
+        scales: { x: Dash.axis({ min: 0, ticks: { color: Dash.tok("text-3"), callback: v => v + "%" } }), y: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-2"), font: { size: 11 } } }) },
+        plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.x.toFixed(0)}% of coverage` } } } } });
+    Dash.table($("t3"), ["Issue", "Cava", "Dutch Bros"], names.map(n => [Dash.esc(n), pct(share("cava", n)), pct(share("dutch_bros", n))]), [1, 2]);
+  }
+  function tone() {
+    const R = D.review, C = { neg: Dash.tok("neg"), mid: Dash.tok("mid"), pos: Dash.tok("pos") };
+    Dash.legend($("c4-legend"), [{ label: "Negative", color: C.neg }, { label: "Neutral", color: C.mid }, { label: "Positive", color: C.pos }], "sq");
+    const ds = (label, key, color) => ({ label, data: ORDER.map(b => R[b].review[key] * 100), backgroundColor: color, borderColor: Dash.tok("surface"), borderWidth: { right: 2 }, borderRadius: 0, maxBarThickness: 22 });
+    Dash.chart("c4", { type: "bar", data: { labels: ORDER.map(NAME), datasets: [ds("Negative", "negative", C.neg), ds("Neutral", "neutral", C.mid), ds("Positive", "positive", C.pos)] },
+      options: { indexAxis: "y", interaction: { mode: "index", intersect: false, axis: "y" },
+        scales: { x: Dash.axis({ stacked: true, min: 0, max: 100, ticks: { color: Dash.tok("text-3"), stepSize: 25, callback: v => v + "%" } }), y: Dash.axis({ stacked: true, grid: { display: false }, ticks: { color: Dash.tok("text-2") } }) },
+        plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.x.toFixed(0)}%` } } } } });
+    Dash.table($("t4"), ["Brand", "Headlines classified", "Negative", "Neutral", "Positive", "Automated tone, all coverage"],
+      ORDER.map(b => [NAME(b), R[b].n, pct(R[b].review.negative), pct(R[b].review.neutral), pct(R[b].review.positive), Dash.fmtTone(D.brands[b].totals.avg_tone)]), [1, 2, 3, 4, 5]);
+    $("c4-src").textContent = `Sampled headlines judged to be about each brand (n = ${R.cava.n} Cava, ${R.dutch_bros.n} Dutch Bros), classified by an AI model (Claude) for sentiment toward the brand, blind to automated scores. Negative headlines were mainly stock falls and analyst downgrades. Average automated article tone is mildly positive for both (Cava ${Dash.fmtTone(T.cava.avg_tone)}, Dutch Bros ${Dash.fmtTone(T.dutch_bros.avg_tone)}).`;
+  }
+
+  function render() { decision(); scorecard(); opportunities(); actionPlan(); sovChart(); search(); issues(); tone(); }
+  Dash.contents($("toc"), [{ id: "scorecard-sec", label: "Scorecard" }, { id: "opportunities", label: "Opportunities" }, { id: "activation", label: "Activation pilot" },
+    { id: "actions-sec", label: "Recommended actions" }, { id: "supporting", label: "Supporting analysis" }]);
+  Dash.segmented($("f-measure"), [{ value: "news_sov", label: "News" }, { value: "search_sov", label: "Search" }], measure, v => { measure = v; sovChart(); });
+  ["1", "2", "3", "4"].forEach(n => Dash.tableToggle("t" + n + "-btn", "t" + n));
+  Dash.start(render);
+})();
+</script>
+</body>
+</html>

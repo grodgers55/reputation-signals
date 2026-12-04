@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airline Reputation Risk</title>
+<meta name="description" content="Study 01: a weekly reputation risk report for Frontier, Southwest and Spirit Airlines, with the evidence behind each week's assessment and recommended actions.">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#13294b">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reputation Signals">
+<meta property="og:title" content="Airline Reputation Risk · Reputation Signals">
+<meta property="og:description" content="Study 01: a weekly reputation risk report for Frontier, Southwest and Spirit Airlines, with the evidence behind each week's assessment and recommended actions.">
+<meta property="og:image" content="https://reputation.garronrodgers.com/assets/og.png">
+<link rel="canonical" href="https://reputation.garronrodgers.com/tracker.html">
+<meta property="og:url" content="https://reputation.garronrodgers.com/tracker.html">
+<meta name="twitter:card" content="summary_large_image">
+<!--/HEAD-->
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  /* assessment table */
+  .assess td { vertical-align: top; }
+  .assess td.airline { font-weight: 600; white-space: nowrap; }
+  .assess tr.sel td { background: var(--band); }
+  .assess .chg { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 900px) { .assess .hide-md { display: none; } }
+  @media (max-width: 640px) {
+    .assess thead { display: none; }
+    .assess, .assess tbody, .assess tr, .assess td { display: block; width: auto; }
+    .assess tr { padding: var(--sp-3) 0; border-bottom: 1px solid var(--grid); }
+    .assess td { border: 0; padding: 2px 0; }
+    .assess td:nth-child(4)::before { content: "Main driver: "; color: var(--text-3); }
+  }
+
+  /* week breakdown */
+  .picker { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; margin: var(--sp-2) 0 var(--sp-3); }
+  .picker label { font-size: 0.84rem; font-weight: 600; color: var(--text-3); }
+  select { font: inherit; font-size: 0.9rem; color: var(--text-1); background: var(--page); border: 1px solid var(--text-1); border-radius: var(--radius); padding: 6px 10px; min-height: 36px; }
+  .breakdown { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4) var(--sp-6); }
+  @media (min-width: 960px) { .breakdown { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+  .score-line { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-2); }
+  .score-line .figure-num { font-size: 2.4rem; }
+  .track { position: relative; height: 28px; background: var(--surface-2); margin: var(--sp-4) 0 var(--sp-1); display: flex; }
+  .track .seg { height: 100%; }
+  .track .tick { position: absolute; top: -18px; bottom: -4px; border-left: 1px solid var(--text-1); }
+  .track .tick span { position: absolute; top: -2px; left: 4px; font-size: 0.74rem; color: var(--text-3); white-space: nowrap; }
+  .track .tick.watch { border-left-style: dashed; }
+  .scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.72rem; color: var(--text-3); }
+  .parts { list-style: none; padding: 0; margin: var(--sp-3) 0 0; }
+  .parts li { display: grid; grid-template-columns: 12px minmax(0, 1fr) 3.2rem; gap: var(--sp-2) var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--grid); font-size: 0.92rem; align-items: baseline; }
+  .parts i { width: 12px; height: 12px; display: inline-block; transform: translateY(1px); }
+  .parts .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .parts .w { display: block; color: var(--text-3); font-size: 0.84rem; }
+  .why { border-left: 3px solid var(--accent); padding-left: var(--sp-3); margin: var(--sp-3) 0; max-width: var(--measure); }
+  .mixbar { display: flex; height: 10px; gap: 2px; margin: var(--sp-2) 0 var(--sp-1); }
+  .mixbar span { display: block; height: 100%; }
+  .heads { list-style: none; padding: 0; margin: var(--sp-2) 0 0; }
+  .heads li { padding: var(--sp-2) 0; border-bottom: 1px solid var(--grid); font-size: 0.92rem; }
+  .heads .k { font-size: 0.8rem; font-weight: 600; color: var(--text-3); margin-right: var(--sp-1); }
+  .heads .m { display: block; font-size: 0.82rem; color: var(--text-3); }
+  .rec-box { margin-top: var(--sp-3); }
+  .rec-box p { margin: var(--sp-1) 0 0; max-width: var(--measure); }
+  #alert-log .link-btn { white-space: nowrap; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="wrap">
+  <section class="page-head">
+    <div class="kicker"><span>Study 01 · Early warning and monitoring</span><span id="k-week"></span></div>
+    <h1>Airline reputation risk: safety incidents and policy changes</h1>
+    <p class="lede">A weekly monitoring report for Frontier, Southwest and Spirit. It shows each airline's status for the latest complete week, what drove the score, the record of Alert weeks over twelve months, and when a movement calls for a response rather than a closer look.</p>
+    <p class="small no-print" style="margin-top:var(--sp-2)"><a href="weekly-brief.html">Sample deliverable: the weekly briefing an analyst would send for this week</a></p>
+    <div class="page-tools" id="page-tools"></div>
+  </section>
+
+  <section class="decision" aria-label="Executive summary">
+    <dl>
+      <dt>What's happening</dt><dd class="lead" id="d-what"></dd>
+      <dt>Why it matters</dt><dd id="d-why"></dd>
+      <dt>Action required?</dt><dd id="d-action"></dd>
+      <dt>Decision</dt><dd id="d-decision"></dd>
+      <dt>Owner</dt><dd id="d-owner"></dd>
+    </dl>
+    <div class="figures" id="d-figures"></div>
+  </section>
+
+  <div class="report">
+    <nav class="contents" id="toc" aria-label="On this page"></nav>
+    <div class="report-body">
+
+      <section class="card print-keep" id="assessment" aria-labelledby="as-h" style="border-top:2px solid var(--rule)">
+        <span class="exhibit-no" id="as-no">Exhibit 1.1</span>
+        <h2 id="as-h">This week's assessment</h2>
+        <p class="sub" id="as-sub"></p>
+        <div id="assess"></div>
+        <p class="source" id="as-src"></p>
+      </section>
+
+      <section class="card" id="breakdown" aria-labelledby="bd-h">
+        <span class="exhibit-no">Exhibit 1.2</span>
+        <h2 id="bd-h">Why the score moved: the components and the headlines behind one week</h2>
+        <p class="sub">Choose an airline and a week, or select a bar in the risk history below. The bar shows how many points each component contributed to the score, set against the Watch and Alert thresholds.</p>
+        <div class="picker" role="group" aria-label="Choose the week to explain">
+          <label for="bd-brand">Airline</label><select id="bd-brand"></select>
+          <label for="bd-week">Week ending</label><select id="bd-week"></select>
+        </div>
+        <div class="breakdown" aria-live="polite">
+          <div id="bd-score"></div>
+          <div id="bd-evidence"></div>
+        </div>
+        <p class="source">GDELT GKG via BigQuery; scoring as in the method notes below. Coverage split: keyword issue rules on headlines. Incident-related = safety, labor, disruptions, passenger behavior, regulation or bankruptcy; business news = product, policy, network, fares, loyalty, financial or marketing stories. A guide for the analyst, not a verdict.</p>
+      </section>
+
+      <div class="with-note" id="history">
+        <section class="card" aria-labelledby="hi-h">
+          <div class="card-head">
+            <div><span class="exhibit-no">Exhibit 1.3</span><h2 id="hi-h"></h2>
+              <p class="sub">Weekly Reputation Risk Index, 0–100, on the same scale for each airline. Select a bar to see that week's breakdown.</p></div>
+            <div><button class="link-btn" id="t0-btn" aria-expanded="false" aria-controls="t0">Show data table</button><br><span id="dl-hist"></span></div>
+          </div>
+          <div class="legend" id="hi-legend"></div>
+          <div id="hi-multi" class="multiples"></div>
+          <div id="t0" class="data-table" hidden></div>
+          <p class="source" id="hi-src"></p>
+        </section>
+        <aside class="margin-note" aria-label="How to read the risk index">
+          <span class="lbl">Analyst note · reading the index</span>
+          <p><strong>Attention (50%)</strong>: this week's coverage against the airline's previous 8 weeks, on a log scale. <strong>Negativity (25%)</strong>: share of negative-toned articles. <strong>Severity (25%)</strong>: how serious the issues in the headlines are.</p>
+          <p id="th-note"></p>
+          <p>The index tells an analyst <em>where to look</em>, not how bad an event is. Attention carries half the weight, so a widely covered product launch can lift the score as much as an incident. The breakdown above separates the two before anyone escalates.</p>
+        </aside>
+      </div>
+
+      <section class="card" id="alerts" aria-labelledby="al-h">
+        <span class="exhibit-no">Exhibit 1.4</span>
+        <h2 id="al-h">Alert log: every Alert week and the story behind it</h2>
+        <p class="sub">Each Alert week, its main driver and the most widely carried headline. "View week" opens it in the breakdown above.</p>
+        <div id="alert-log"></div>
+        <p class="source">GDELT GKG via BigQuery. Outlets = distinct outlets that ran the identical headline that week.</p>
+      </section>
+
+      <section class="actions" id="actions-sec" aria-labelledby="act-h">
+        <div class="part print-keep"><h2 id="act-h">Recommended actions</h2></div>
+        <p class="small muted" style="margin-top:var(--sp-2)">Illustrative recommendations based on public coverage only; owners and timing would be agreed with the client. Open a row to see how it would be implemented and measured.</p>
+        <div id="actions"></div>
+      </section>
+
+      <div class="part" id="supporting"><h2>Supporting analysis: coverage, tone and search</h2></div>
+      <section class="card" aria-labelledby="c1-h">
+        <div class="card-head">
+          <div><span class="exhibit-no">Exhibit 1.5</span><h2 id="c1-h">A few events shaped each airline's year</h2>
+            <p class="sub" id="c1-sub"></p></div>
+          <button class="link-btn" id="t1-btn" aria-expanded="false" aria-controls="t1">Show data table</button>
+        </div>
+        <div class="controls" role="group" aria-label="Exhibit 1.5 options">
+          <span class="label">Airline</span><div class="seg" id="f-airline"></div>
+          <span class="label">Measure</span><div class="seg" id="f-measure"></div>
+        </div>
+        <div class="legend" id="c1-legend"></div>
+        <div class="chart tall"><canvas id="c1" role="img" aria-label="Weekly news coverage by airline with numbered event markers"></canvas></div>
+        <div id="t1" class="data-table" hidden></div>
+        <h3 class="section-title">What moved the line</h3>
+        <ol class="events" id="events"></ol>
+        <p class="source" id="c1-src"></p>
+      </section>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="c2-h">
+          <div class="card-head">
+            <div><span class="exhibit-no">Exhibit 1.6</span><h2 id="c2-h">Frontier's coverage was negative-toned from March to June</h2>
+              <p class="sub">Average automated article tone of each month's coverage. Below zero = more negative than positive language.</p></div>
+            <button class="link-btn" id="t2-btn" aria-expanded="false" aria-controls="t2">Show data table</button>
+          </div>
+          <div class="legend" id="c2-legend"></div>
+          <div class="chart"><canvas id="c2" role="img" aria-label="Monthly average tone by airline"></canvas></div>
+          <div id="t2" class="data-table" hidden></div>
+          <p class="source">GDELT tone counts positive and negative words; it measures the language of coverage, not public sentiment. Months with fewer than 5 articles are blank. November is a partial month.</p>
+        </section>
+        <section class="card" aria-labelledby="c3-h">
+          <div class="card-head">
+            <div><span class="exhibit-no">Exhibit 1.7</span><h2 id="c3-h">Search interest rises with the biggest news events</h2><p class="sub">Google Trends relative search interest, US, weekly. 100 = the busiest week for any of the three.</p></div>
+            <button class="link-btn" id="t3-btn" aria-expanded="false" aria-controls="t3">Show data table</button>
+          </div>
+          <div class="legend" id="c3-legend"></div>
+          <div class="chart"><canvas id="c3" role="img" aria-label="Weekly Google search interest by airline"></canvas></div>
+          <div id="t3" class="data-table" hidden></div>
+          <p class="source">Google Trends topic entities, requested together so the three share one relative scale. Not search counts.</p>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="c4-h">
+          <div class="card-head">
+            <div><span class="exhibit-no">Exhibit 1.8</span><h2 id="c4-h">Automated tone rates far fewer headlines negative than a headline-level review</h2>
+              <p class="sub">Share of sampled headlines rated negative: automated article tone vs AI-assisted headline sentiment.</p></div>
+            <button class="link-btn" id="t4-btn" aria-expanded="false" aria-controls="t4">Show data table</button>
+          </div>
+          <div class="legend" id="c4-legend"></div>
+          <div class="chart short"><canvas id="c4" role="img" aria-label="Share of negative headlines, automated tone versus AI-assisted review"></canvas></div>
+          <div id="t4" class="data-table" hidden></div>
+          <p class="source" id="c4-src"></p>
+        </section>
+        <section class="card" aria-labelledby="c5-h">
+          <span class="exhibit-no">Exhibit 1.9</span>
+          <h2 id="c5-h">What each airline's coverage was about</h2>
+          <p class="sub">Top issues by share of each airline's coverage (an article can carry several).</p>
+          <div id="issues"></div>
+          <p class="source">Issues assigned by keyword rules on headlines; checked against the AI-assisted review (see method notes).</p>
+        </section>
+      </div>
+
+      <section class="method" id="notes" aria-labelledby="mn-h">
+        <div class="part"><h2 id="mn-h">Method notes for this study</h2></div>
+        <ul class="small" style="max-width:90ch; color: var(--text-2); margin-top: var(--sp-3)">
+          <li><strong>Statuses.</strong> <span id="mn-status"></span></li>
+          <li><strong>Recommendation types.</strong> Alert with incident-related coverage at 30% or more of the week: immediate action. Any other Watch or Alert week: analyst investigation before escalation. Normal week with five or more incident-related articles: continued monitoring. Otherwise: no action required based on observed evidence. These rules are this study's convention, set out so a client can change them.</li>
+          <li><strong>Reporting period.</strong> <span id="mn-period"></span></li>
+          <li><strong>Limits.</strong> Public online news only; no social, customer or internal data. Thresholds were set over the whole window on the other brands, so they contain later information (full discussion in the <a href="methodology.html">methodology</a>).</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/tracker.js"></script>
+<script src="data/risk.js"></script>
+<script src="data/weeks.js"></script>
+<script src="data/issues.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  const D = window.TRACKER, R = window.RISK, W = window.WEEKS, I = window.ISSUES, TH = R.meta.thresholds, $ = id => document.getElementById(id);
+  const ORDER = ["frontier", "southwest", "spirit"];
+  const COLOR = { southwest: "s1", frontier: "s2", spirit: "s3" };          // brand colors (never used for status)
+  const NAME = b => D.brands[b].name, SHORT = b => NAME(b).replace(" Airlines", "");
+  const LATEST = R.meta.latest_complete_week, SHUT = R.meta.shutdown;
+  const pct = x => Dash.fmtPct(x);
+  const LEVEL_WORD = { alert: "Alert", watch: "Watch", normal: "Normal" };
+  const WORD = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+  let sel = { brand: "frontier", week: LATEST };
+  let airline = "all", measure = "per_100k";
+
+  const rec = (b, w) => R.brands[b].weekly.find(r => r.week === w);
+  const prev = (b, w) => { const a = R.brands[b].weekly, i = a.findIndex(r => r.week === w); return i > 0 ? a[i - 1] : null; };
+  const ev = (b, w) => (W[b] || {})[w] || null;
+  // points each component contributed (they add up to the score)
+  const parts = r => ({ attention: 50 * r.attention, negativity: 25 * r.negativity, severity: 25 * r.severity });
+
+  // The study's recommendation rule (stated in the method notes)
+  function verdict(b, r) {
+    if (!r || r.level === "ceased") return { k: "none", t: "No assessment: brand no longer operating" };
+    if (r.level === "insufficient" || r.level === "not_scored") return { k: "insufficient", t: "Insufficient information to assess" };
+    const e = ev(b, r.week), total = e ? e.mix.incident + e.mix.business + e.mix.untagged : 0, inc = e ? e.mix.incident : 0;
+    if (r.level === "alert" && total && inc / total >= 0.3) return { k: "act", t: "Immediate action: confirm the facts and prepare the response" };
+    if (r.level === "alert" || r.level === "watch") return { k: "investigate", t: "Analyst investigation before any escalation" };
+    if (inc >= 5) return { k: "monitor", t: "Continue monitoring" };
+    return { k: "none", t: "No action required based on observed evidence" };
+  }
+  function statusChip(r) {
+    if (!r) return "–";
+    if (r.level === "ceased") return Dash.chip("ceased", `Ceased operations ${Dash.fmtDay(SHUT)}`);
+    if (!LEVEL_WORD[r.level]) return Dash.chip(r.level);
+    return Dash.chip(r.level, `${LEVEL_WORD[r.level]} · ${Math.round(r.rri)}`);
+  }
+  // the largest contributor to the score, plus how much of the week was incident-related
+  function driver(r, b) {
+    const p = parts(r), k = Object.keys(p).sort((a, c) => p[c] - p[a])[0];
+    const main = k === "attention" ? `Attention: coverage ${r.ratio}× its usual level` : k === "negativity" ? `Negativity: ${pct(r.negativity)} negative-toned` : `Severity of the issues in the headlines`;
+    const e = b && ev(b, r.week), tot = e ? e.mix.incident + e.mix.business + e.mix.untagged : 0;
+    return tot ? `${main}; ${pct(e.mix.incident / tot)} incident-related` : main;
+  }
+
+  // ---------- executive layer ----------
+  function decision() {
+    const fr = rec("frontier", LATEST), sw = rec("southwest", LATEST), e = ev("frontier", LATEST), top = e.headlines[0];
+    const v = verdict("frontier", fr), safety = D.issue_mix.frontier[0];
+    $("k-week").innerHTML = `<span class="date">Week ending ${Dash.fmtDate(LATEST)}</span>`;
+    $("d-what").textContent = `Frontier is at ${LEVEL_WORD[fr.level]} (${Math.round(fr.rri)}) for the week ending ${Dash.fmtDate(LATEST)}, mostly because of the attention its first-class launch received: one launch headline ran on ${top.outlets} outlets. Southwest is ${LEVEL_WORD[sw.level]} (${Math.round(sw.rri)}). Spirit ceased operations on ${Dash.fmtDate(SHUT)}.`;
+    $("d-why").textContent = `${pct(safety.share)} of Frontier's coverage over the year was about safety incidents, and all ${R.brands.frontier.weeks_alert} of its Alert weeks followed incidents. This week ${e.mix.incident} of ${e.mix.incident + e.mix.business + e.mix.untagged} articles were incident-related, so the score reflects launch attention more than a new incident.`;
+    $("d-action").innerHTML = `<span class="verdict ${v.k}">${Dash.esc(v.t)}</span>`;
+    $("d-decision").textContent = "Whether this week calls for incident preparation or only closer monitoring of the launch coverage. On current evidence it does not call for a communications response.";
+    $("d-owner").textContent = "Insights lead reviews the week; Frontier communications on standby.";
+    $("d-figures").innerHTML = `
+      <div><span class="figure-num">${Math.round(fr.rri)}</span><span class="figure-note">Frontier's score, week ending ${Dash.fmtDay(LATEST)}: Watch (Alert starts at ${TH.alert}). <a href="#breakdown">See the breakdown</a></span></div>
+      <div><span class="figure-num">${R.brands.frontier.weeks_alert}</span><span class="figure-note">Frontier Alert weeks in twelve months, all after incidents. <a href="#alerts">Alert log</a></span></div>`;
+  }
+
+  // ---------- Exhibit 1.1: this week's assessment ----------
+  function assessment() {
+    $("as-sub").textContent = `Status for the latest complete week (ending ${Dash.fmtDate(LATEST)}), the change from the week before, and what the evidence supports. Select a row to see its breakdown.`;
+    Dash.table($("assess"), ["Airline", "Status", "Previous week", "Main driver", "Recommendation", "Most-carried headline"],
+      ORDER.map(b => {
+        const r = rec(b, LATEST), p = prev(b, LATEST), v = verdict(b, r), e = ev(b, LATEST);
+        const was = !p ? "–" : LEVEL_WORD[p.level] ? `${LEVEL_WORD[p.level]} · ${Math.round(p.rri)}` : ({ ceased: "Ceased", insufficient: "Too few articles", not_scored: "Not scored" }[p.level]);
+        const drv = r.level === "ceased" ? "Post-shutdown coverage; not assessed" : LEVEL_WORD[r.level] ? driver(r, b) : "Too few articles to assess";
+        const head = e && e.headlines[0] && r.level !== "ceased" ? `${Dash.link(e.headlines[0].url, e.headlines[0].title)} <span class="muted small">· ${e.headlines[0].outlets} outlets</span>` : "–";
+        return [`<span data-b="${b}">${Dash.esc(NAME(b))}</span>`, statusChip(r), `<span class="chg">${was}</span>`, Dash.esc(drv), `<span class="verdict ${v.k}">${Dash.esc(v.t)}</span>`, head];
+      }));
+    const t = $("assess").querySelector("table"); t.classList.add("assess");
+    t.querySelectorAll("tbody tr").forEach((tr, i) => {
+      tr.children[0].classList.add("airline"); tr.children[2].classList.add("hide-md"); tr.children[5].classList.add("hide-md");
+      if (ORDER[i] !== "spirit") { tr.style.cursor = "pointer"; tr.tabIndex = 0; tr.setAttribute("aria-label", `Show the breakdown for ${NAME(ORDER[i])}`);
+        const go = () => select(ORDER[i], LATEST, true); tr.addEventListener("click", e => { if (!e.target.closest("a")) go(); }); tr.addEventListener("keydown", e => { if (e.key === "Enter") go(); }); }
+    });
+    t.querySelectorAll("thead th").forEach((th, i) => { if (i === 2 || i === 5) th.classList.add("hide-md"); });
+    $("as-src").textContent = `Watch ≥ ${TH.watch}, Alert ≥ ${TH.alert}. Data to ${Dash.fmtDate(R.meta.data_end)}; the partial week after ${Dash.fmtDay(LATEST)} is not scored. This is a monthly-refreshed study, not live monitoring.`;
+  }
+
+  // ---------- Exhibit 1.2: breakdown of one week ----------
+  function pickers() {
+    $("bd-brand").innerHTML = ["frontier", "southwest", "spirit"].map(b => `<option value="${b}">${NAME(b)}</option>`).join("");
+    $("bd-brand").addEventListener("change", e => { const b = e.target.value; const ok = R.brands[b].weekly.filter(r => LEVEL_WORD[r.level] || r.level === "insufficient"); select(b, (rec(b, sel.week) && ev(b, sel.week)) ? sel.week : ok[ok.length - 1].week); });
+    $("bd-week").addEventListener("change", e => select(sel.brand, e.target.value));
+  }
+  function select(b, w, scroll) {
+    sel = { brand: b, week: w };
+    $("bd-brand").value = b;
+    const weeks = R.brands[b].weekly.filter(r => r.level !== "not_scored" && r.level !== "ceased");
+    $("bd-week").innerHTML = weeks.slice().reverse().map(r => `<option value="${r.week}">${Dash.fmtDate(r.week)} · ${LEVEL_WORD[r.level] || "insufficient coverage"}</option>`).join("");
+    $("bd-week").value = w;
+    breakdown();
+    document.querySelectorAll("#assess tbody tr").forEach((tr, i) => tr.classList.toggle("sel", ORDER[i] === b && w === LATEST));
+    if (scroll) $("breakdown").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function breakdown() {
+    const { brand: b, week: w } = sel, r = rec(b, w), e = ev(b, w), v = verdict(b, r), p = prev(b, w);
+    const C = { attention: Dash.tok("text-1"), negativity: Dash.tok("muted-series"), severity: Dash.tok("axis") };
+    if (r.level === "insufficient") {
+      $("bd-score").innerHTML = `<div class="score-line">${Dash.chip("insufficient")}</div><p>${NAME(b)} had ${r.articles} article${r.articles === 1 ? "" : "s"} in the week ending ${Dash.fmtDate(w)}, fewer than the ${R.meta.min_articles} needed to assess tone and severity. The week is not scored as Normal.</p>
+        <div class="rec-box"><span class="lbl">Recommendation</span><span class="verdict ${v.k}">${Dash.esc(v.t)}</span></div>`;
+    } else {
+      const pp = parts(r);
+      const seg = k => `<span class="seg" style="width:${pp[k]}%;background:${C[k]}" title="${k}: ${pp[k].toFixed(1)} points"></span>`;
+      const chg = p && LEVEL_WORD[p.level] ? `${r.rri >= p.rri ? "up" : "down"} ${Math.abs(r.rri - p.rri).toFixed(0)} points from ${Math.round(p.rri)} the week before` : "no comparable score the week before";
+      const sevWord = r.severity >= 0.6 ? "mostly serious issues (safety, labor, disruptions, regulation)" : r.severity >= 0.3 ? "a mix of serious and routine issues" : "mainly routine business topics";
+      $("bd-score").innerHTML = `
+        <div class="score-line"><span class="figure-num">${Math.round(r.rri)}</span>${statusChip(r)}<span class="small muted">${NAME(b)}, week ending ${Dash.fmtDate(w)}; ${chg}</span></div>
+        <div class="track" role="img" aria-label="Score ${Math.round(r.rri)}: attention ${pp.attention.toFixed(0)}, negativity ${pp.negativity.toFixed(0)}, severity ${pp.severity.toFixed(0)} points">
+          ${seg("attention")}${seg("negativity")}${seg("severity")}
+          <span class="tick watch" style="left:${TH.watch}%"><span>Watch ${TH.watch}</span></span><span class="tick" style="left:${TH.alert}%"><span>Alert ${TH.alert}</span></span>
+        </div>
+        <div class="scale"><span>0</span><span>50</span><span>100</span></div>
+        <ul class="parts">
+          <li><i style="background:${C.attention}"></i><span>Attention <span class="w">${r.articles} articles, ${r.ratio}× the airline's usual weekly level (max 50 points)</span></span><span class="v">${pp.attention.toFixed(1)}</span></li>
+          <li><i style="background:${C.negativity}"></i><span>Negativity <span class="w">${pct(r.negativity)} of articles negative-toned (max 25)</span></span><span class="v">${pp.negativity.toFixed(1)}</span></li>
+          <li><i style="background:${C.severity}"></i><span>Severity <span class="w">headlines about ${sevWord} (max 25)</span></span><span class="v">${pp.severity.toFixed(1)}</span></li>
+        </ul>
+        <div class="rec-box"><span class="lbl">Recommendation</span><span class="verdict ${v.k}">${Dash.esc(v.t)}</span>${whyText(b, r, e)}</div>`;
+    }
+    if (!e) { $("bd-evidence").innerHTML = `<p class="small muted">No headlines recorded for this week.</p>`; return; }
+    const total = e.mix.incident + e.mix.business + e.mix.untagged, MX = { incident: Dash.tok("st-alert"), business: Dash.tok("text-2"), untagged: Dash.tok("st-normal") };
+    $("bd-evidence").innerHTML = `
+      <span class="lbl">What the coverage was about (${total} articles)</span>
+      <div class="mixbar" role="img" aria-label="${e.mix.incident} incident-related, ${e.mix.business} business news, ${e.mix.untagged} untagged">${["incident", "business", "untagged"].map(k => e.mix[k] ? `<span style="flex:${e.mix[k]};background:${MX[k]}"></span>` : "").join("")}</div>
+      <div class="legend small"><span><i class="sq" style="background:${MX.incident}"></i>Incident-related ${e.mix.incident}</span><span><i class="sq" style="background:${MX.business}"></i>Business news ${e.mix.business}</span><span><i class="sq" style="background:${MX.untagged}"></i>Untagged ${e.mix.untagged}</span></div>
+      <span class="lbl" style="margin-top:var(--sp-3)">Most widely carried headlines</span>
+      <ul class="heads">${e.headlines.map(h => `<li><span class="k">${h.kind === "incident" ? "Incident" : h.kind === "business" ? "Business" : "Other"}</span>${Dash.link(h.url, h.title)}
+        <span class="m">${h.outlets} outlet${h.outlets === 1 ? "" : "s"} · ${Dash.esc(h.domain)} · tone ${Dash.fmtTone(h.tone)}${h.issues.length ? " · " + Dash.esc(h.issues.join(", ")) : ""}</span></li>`).join("")}</ul>`;
+  }
+  function whyText(b, r, e) {
+    if (!e) return "";
+    const total = e.mix.incident + e.mix.business + e.mix.untagged, incShare = e.mix.incident / total;
+    let t;
+    if (r.level === "alert" || r.level === "watch") {
+      t = incShare >= 0.3 ? `Incident-related stories were ${pct(incShare)} of the week's coverage, so the elevated score reflects a genuine operational or safety concern.`
+        : `Only ${pct(incShare)} of the week's coverage was incident-related; most of the attention came from business news. Review the headlines before treating this as a reputational event.`;
+    } else {
+      t = e.mix.incident >= 5 ? `The week included ${e.mix.incident} incident-related articles without unusual attention overall.` : `Nothing in the week's coverage suggests a reputational concern.`;
+    }
+    return `<p>${t}</p>`;
+  }
+
+  // ---------- Exhibit 1.3: risk history ----------
+  function history() {
+    const labels = R.brands.southwest.weekly.map(r => r.week), LV = Dash.statusColors(), HATCH = Dash.hatch(LV.insufficient);
+    $("hi-h").textContent = `Frontier crossed the Alert line ${WORD[R.brands.frontier.weeks_alert]} times. Southwest never did.`;
+    Dash.legend($("hi-legend"), [{ label: "Normal", color: LV.normal }, { label: `Watch (${TH.watch}+)`, color: LV.watch }, { label: `Alert (${TH.alert}+)`, color: LV.alert }, { label: "Ceased operations", color: LV.ceased }], "sq");
+    $("hi-legend").insertAdjacentHTML("beforeend", `<span><i class="sq hatch"></i>Too little coverage to assess</span>`);
+    $("hi-multi").innerHTML = ORDER.map(b => `<div class="panel"><div class="panel-head"><span>${NAME(b)}</span>
+      <span class="small muted">${R.brands[b].weeks_alert} Alert · ${R.brands[b].weeks_watch - R.brands[b].weeks_alert} Watch · ${R.brands[b].weeks_insufficient} too thin${R.brands[b].weeks_ceased ? ` · ceased ${Dash.fmtDay(SHUT)}` : ""}</span></div>
+      <div class="chart" style="height:130px"><canvas id="h-${b}" role="img" aria-label="Weekly risk index for ${NAME(b)}"></canvas></div></div>`).join("");
+    const thLine = (v, dash) => ({ type: "line", yMin: v, yMax: v, borderColor: Dash.tok("axis"), borderWidth: 1, borderDash: dash });
+    ORDER.forEach((b, k) => {
+      const rows = R.brands[b].weekly;
+      const val = r => r.level === "insufficient" ? 10 : r.level === "ceased" ? 4 : r.rri;
+      Dash.chart("h-" + b, {
+        type: "bar",
+        data: { labels, datasets: [{ data: rows.map(val),
+          backgroundColor: rows.map(r => r.level === "insufficient" ? HATCH : LV[r.level]),
+          borderColor: rows.map(r => r.level === "insufficient" ? LV.insufficient : "transparent"), borderWidth: rows.map(r => r.level === "insufficient" ? 1 : 0),
+          barPercentage: 0.9, categoryPercentage: 0.9, borderRadius: 1 }] },
+        options: {
+          onClick: (evt, els) => { if (!els.length) return; const r = rows[els[0].index]; if (LEVEL_WORD[r.level] || r.level === "insufficient") select(b, r.week, true); },
+          onHover: (evt, els) => { evt.native.target.style.cursor = els.length ? "pointer" : "default"; },
+          scales: {
+            x: Dash.axis({ grid: { display: false }, ticks: { display: k === ORDER.length - 1, color: Dash.tok("text-3"), maxRotation: 0, autoSkip: true, maxTicksLimit: 12, callback: (v, i) => Dash.fmtDay(labels[i]) } }),
+            y: Dash.axis({ min: 0, max: 100, ticks: { color: Dash.tok("text-3"), stepSize: 50 } }),
+          },
+          plugins: {
+            tooltip: { callbacks: {
+              title: items => "Week ending " + Dash.fmtDate(labels[items[0].dataIndex]),
+              label: c => { const r = rows[c.dataIndex];
+                if (r.level === "not_scored") return " Not yet scored (no baseline)";
+                if (r.level === "ceased") return " Ceased operations";
+                if (r.level === "insufficient") return ` Too little coverage to assess (${r.articles} articles)`;
+                return [` ${Math.round(r.rri)} · ${LEVEL_WORD[r.level]}`, ` ${r.articles} articles, ${r.ratio}× usual volume`, " Select to see the breakdown"]; },
+            } },
+            annotation: { annotations: { watch: thLine(TH.watch, [3, 3]), alert: thLine(TH.alert, []) } },
+          },
+        },
+      });
+    });
+    Dash.table($("t0"), ["Week ending", ...ORDER.map(NAME)],
+      labels.map((l, i) => [Dash.fmtDate(l), ...ORDER.map(b => { const r = R.brands[b].weekly[i]; return LEVEL_WORD[r.level] ? `${r.rri.toFixed(0)} (${r.level})` : ({ insufficient: "too thin", not_scored: "not scored", ceased: "ceased" }[r.level]); })]),
+      ORDER.map((_, i) => i + 1));
+    Dash.download($("dl-hist"), "airline-weekly-risk-index.csv", ["week_ending", "airline", "status", "score", "attention_points", "negativity_points", "severity_points", "articles", "volume_vs_usual"],
+      ORDER.flatMap(b => R.brands[b].weekly.map(r => [r.week, NAME(b), r.level, r.rri, r.attention == null ? "" : (50 * r.attention).toFixed(1), r.negativity == null ? "" : (25 * r.negativity).toFixed(1), r.severity == null ? "" : (25 * r.severity).toFixed(1), r.articles, r.ratio])));
+    $("th-note").innerHTML = `<strong>Thresholds are not tuned on Spirit.</strong> Watch (${TH.watch}) and Alert (${TH.alert}) are the 90th and 97.5th percentiles of ${TH.brand_weeks} assessable weekly scores for Frontier, Southwest, Cava and Dutch Bros.`;
+    $("hi-src").textContent = `GDELT GKG via BigQuery. Weeks end on Sunday; the latest complete week ends ${Dash.fmtDate(LATEST)}. Hatched bars: fewer than ${R.meta.min_articles} articles, not assessed. Spirit is shown as ceased from the first full week after ${Dash.fmtDate(SHUT)}.`;
+  }
+
+  // ---------- Exhibit 1.4: alert log ----------
+  function alertLog() {
+    const al = R.alerts.filter(a => ORDER.includes(a.brand)).sort((a, b) => a.week.localeCompare(b.week));
+    Dash.table($("alert-log"), ["Week ending", "Airline", "Score", "Main driver", "Most-carried headline", ""],
+      al.map(a => { const r = rec(a.brand, a.week);
+        return [Dash.fmtDate(a.week), Dash.esc(SHORT(a.brand)), Dash.chip("alert", String(Math.round(a.rri))), Dash.esc(driver(r, a.brand)),
+          a.story ? `${Dash.link(a.story.url, a.story.title)} <span class="muted small">· ${a.story.outlets} outlets</span>` : "–",
+          `<button type="button" class="link-btn" data-b="${a.brand}" data-w="${a.week}">View week</button>`]; }));
+    $("alert-log").querySelectorAll("button[data-w]").forEach(btn => btn.addEventListener("click", () => select(btn.dataset.b, btn.dataset.w, true)));
+  }
+
+  // ---------- recommended actions ----------
+  function actionPlan() {
+    const fr = R.brands.frontier, sw = R.southwest_priority.issues, onboard = sw.find(i => i.issue === "Onboard experience & policies");
+    const julTone = D.brands.frontier.monthly.find(m => m.period === "2026-07").tone, launch = ev("frontier", LATEST).headlines[0];
+    Dash.actions($("actions"), [
+      { pri: "high", action: "Frontier: keep an incident-response protocol ready",
+        detail: "Holding statements by incident type, a named spokesperson and deputy, and media lists for each base market. <a href=\"#alerts\">Evidence: Alert log</a>",
+        evidence: `${pct(D.issue_mix.frontier[0].share)} of coverage was about safety incidents; all ${fr.weeks_alert} Alert weeks followed incidents (close calls, a runway death, onboard disputes).`,
+        owner: "Communications + Safety", when: "Now, then maintained",
+        plan: { signal: `${fr.weeks_alert} Alert weeks in twelve months, each after an incident; safety is ${pct(D.issue_mix.frontier[0].share)} of all coverage.`,
+                interpretation: "Frontier has little non-incident coverage to balance the next incident, so the first hours of coverage set the story.",
+                decision: "Approve a standing protocol: who speaks, who signs off and how fast.",
+                activation: "Holding-statement templates for the main incident types; a spokesperson and deputy; local media lists for each base market; an approval path agreed with Legal and Operations.",
+                measurement: "Time from first report to first company statement, and the share of incident coverage that includes the company's statement. Baseline both on the next incidents before setting targets.",
+                depends: "Incident procedures, approval chains and market priorities are internal and would come from the client." } },
+      { pri: "high", action: "Frontier: turn the first-class launch into a sequence of product stories",
+        detail: "Cabin, Wi-Fi and route stories over several months rather than one announcement. <a href=\"#breakdown\">Evidence: this week's breakdown</a>",
+        evidence: `July's Starlink Wi-Fi news lifted monthly tone to ${Dash.fmtTone(julTone)} after four negative-toned months. A launch headline ran on ${launch.outlets} outlets in the week ending ${Dash.fmtDay(LATEST)}.`,
+        owner: "Brand + Communications", when: "Next 90 days",
+        plan: { signal: "Product news draws wide pickup when it happens, but it is rare in Frontier's coverage.",
+                interpretation: "A steady run of customer-facing stories would give coverage something other than incidents.",
+                decision: "Commit to a product-story calendar for the first-class rollout.",
+                activation: "A sequence of announcements (cabin, connectivity, routes), each with a customer angle, a spokesperson and local media placement in base markets.",
+                measurement: "Monthly share of Frontier coverage that is business rather than incident news, against the twelve-month baseline in this study; pickup per announcement.",
+                depends: "Product timelines and launch markets are client information." } },
+      { pri: "medium", action: "Southwest: launch policy changes with a standard communications protocol",
+        detail: "Covered in detail in the <a href=\"issues.html#engagement\">Southwest study</a>.",
+        evidence: `Onboard and policy changes are ${pct(onboard.reach)} of Southwest coverage. Read headline by headline, ${pct(I.review_onboard.review_negative)} of a small sample (n = ${I.review_onboard.n}) was negative, against ${pct(I.review_onboard.gdelt_negative)} by automated tone.`,
+        owner: "Communications + Customer", when: "Before the next policy change" },
+      { pri: "medium", action: "All airlines: treat Watch weeks as analyst investigation, not a response trigger",
+        detail: "Read the week's headlines and coverage split before escalating; reserve a response for Alert weeks driven by incidents.",
+        evidence: `Frontier's latest Watch week (${Math.round(rec("frontier", LATEST).rri)}) was driven mainly by launch attention, not a new incident. Automated tone rated ${pct(D.review.spirit.gdelt.negative)} of sampled Spirit headlines negative; the AI-assisted review rated ${pct(D.review.spirit.review.negative)}.`,
+        owner: "Insights", when: "From the next weekly report" },
+    ]);
+  }
+
+  // ---------- supporting exhibits ----------
+  function visible() { return airline === "all" ? ["southwest", "frontier", "spirit"] : [airline]; }
+  function weekly() {
+    const labels = D.brands.southwest.weekly.map(r => r.period), vis = visible();
+    const M = { per_100k: ["per 100k", "Articles per 100,000 English news articles, by week."], articles: ["articles", "Articles by week (one per outlet per headline)."], stories: ["unique stories", "Unique stories by week (distinct headlines)."] };
+    $("c1-sub").textContent = M[measure][1] + " Numbered markers are explained below.";
+    Dash.legend($("c1-legend"), vis.map(b => ({ label: NAME(b), color: Dash.tok(COLOR[b]) })));
+    const events = D.events.filter(e => vis.includes(e.brand));
+    Dash.chart("c1", {
+      type: "line",
+      data: { labels, datasets: vis.map(b => ({ label: NAME(b), data: D.brands[b].weekly.map(r => r[measure]), borderColor: Dash.tok(COLOR[b]), backgroundColor: Dash.tok(COLOR[b]) })) },
+      options: {
+        layout: { padding: { top: 18 } },
+        scales: { x: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, autoSkip: true, maxTicksLimit: 12, callback: (v, i) => Dash.fmtDay(labels[i]) } }),
+                  y: Dash.axis({ beginAtZero: true, ticks: { color: Dash.tok("text-3"), padding: 6, maxTicksLimit: 6 } }) },
+        plugins: { tooltip: { callbacks: { title: items => "Week ending " + Dash.fmtDate(labels[items[0].dataIndex]),
+                     label: c => ` ${c.dataset.label}: ${measure === "per_100k" ? c.parsed.y.toFixed(1) : Dash.fmtInt(c.parsed.y)} ${M[measure][0]}` } },
+                   annotation: { annotations: Dash.eventMarkers(events, labels, Dash.weekMatch) } },
+      },
+    });
+    $("events").innerHTML = events.map(e => `<li><span class="num">${e.n}</span><div>
+      <div><strong>${Dash.esc(e.label)}</strong> <span class="when">· ${Dash.esc(SHORT(e.brand))} · ${Dash.fmtDate(e.date)}</span></div>
+      <div class="src">${Dash.link(e.url, e.headline)} · ${Dash.esc(e.outlet)}</div></div></li>`).join("");
+    Dash.table($("t1"), ["Week ending", ...vis.map(NAME)], labels.map((l, i) => [Dash.fmtDate(l), ...vis.map(b => { const v = D.brands[b].weekly[i][measure]; return measure === "per_100k" ? v.toFixed(1) : Dash.fmtInt(v); })]), vis.map((_, i) => i + 1));
+    $("c1-src").textContent = `GDELT GKG via BigQuery, English-language articles about each airline (brand in the headline or named 3+ times). Same-outlet duplicates removed; a story carried by several outlets counts once per outlet ("articles") or once overall ("unique stories"). Weeks end on Sunday; the last complete week ends ${Dash.fmtDate(LATEST)}.`;
+  }
+  function tone() {
+    const labels = D.brands.southwest.monthly.map(r => r.period), vis = visible();
+    Dash.legend($("c2-legend"), vis.map(b => ({ label: NAME(b), color: Dash.tok(COLOR[b]) })), "sq");
+    Dash.chart("c2", { type: "bar",
+      data: { labels: labels.map((l, i) => Dash.fmtMonth(l) + (i === labels.length - 1 && D.meta.nov_2026_partial ? "*" : "")), datasets: vis.map(b => ({ label: NAME(b), data: D.brands[b].monthly.map(r => r.tone), backgroundColor: Dash.tok(COLOR[b]), maxBarThickness: 14, borderSkipped: "start", borderRadius: 1 })) },
+      options: { scales: { x: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, autoSkip: true } }),
+                           y: Dash.axis({ ticks: { color: Dash.tok("text-3"), callback: v => Dash.fmtTone(v) }, grid: { color: c => (c.tick.value === 0 ? Dash.tok("axis") : Dash.tok("grid")), drawTicks: false } }) },
+                 plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.y == null ? "too few articles" : Dash.fmtTone(c.parsed.y)}` } } } } });
+    Dash.table($("t2"), ["Month", ...vis.map(NAME)], labels.map((l, i) => [Dash.fmtMonth(l), ...vis.map(b => Dash.fmtTone(D.brands[b].monthly[i].tone))]), vis.map((_, i) => i + 1));
+  }
+  function search() {
+    const labels = D.brands.southwest.trends_weekly.map(r => r.week), vis = visible();
+    Dash.legend($("c3-legend"), vis.map(b => ({ label: NAME(b), color: Dash.tok(COLOR[b]) })));
+    Dash.chart("c3", { type: "line",
+      data: { labels, datasets: vis.map(b => ({ label: NAME(b), data: D.brands[b].trends_weekly.map(r => r.index), borderColor: Dash.tok(COLOR[b]), backgroundColor: Dash.tok(COLOR[b]) })) },
+      options: { scales: { x: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-3"), maxRotation: 0, autoSkip: true, maxTicksLimit: 6, callback: (v, i) => Dash.fmtDay(labels[i]) } }),
+                           y: Dash.axis({ min: 0, max: 100, ticks: { color: Dash.tok("text-3"), stepSize: 25 } }) },
+                 plugins: { tooltip: { callbacks: { title: i => "Week of " + Dash.fmtDate(labels[i[0].dataIndex]) } } } } });
+    Dash.table($("t3"), ["Week of", ...vis.map(NAME)], labels.map((l, i) => [Dash.fmtDate(l), ...vis.map(b => D.brands[b].trends_weekly[i].index)]), vis.map((_, i) => i + 1));
+  }
+  function review() {
+    const vis = visible(), RV = D.review;
+    Dash.legend($("c4-legend"), [{ label: "Automated tone (below −2)", color: Dash.tok("muted-series") }, { label: "AI-assisted headline review", color: Dash.tok("text-1") }], "sq");
+    Dash.chart("c4", { type: "bar",
+      data: { labels: vis.map(SHORT), datasets: [
+        { label: "Automated tone", data: vis.map(b => RV[b].gdelt.negative * 100), backgroundColor: Dash.tok("muted-series"), maxBarThickness: 16 },
+        { label: "AI-assisted review", data: vis.map(b => RV[b].review.negative * 100), backgroundColor: Dash.tok("text-1"), maxBarThickness: 16 }] },
+      options: { indexAxis: "y", interaction: { mode: "index", intersect: false, axis: "y" },
+                 scales: { x: Dash.axis({ min: 0, max: 100, ticks: { color: Dash.tok("text-3"), callback: v => v + "%", stepSize: 25 } }), y: Dash.axis({ grid: { display: false }, ticks: { color: Dash.tok("text-2") } }) },
+                 plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.x.toFixed(0)}% negative` } } } } });
+    Dash.table($("t4"), ["Airline", "Headlines", "Automated tone negative", "Review negative"], vis.map(b => [NAME(b), RV[b].n, pct(RV[b].gdelt.negative), pct(RV[b].review.negative)]), [1, 2, 3]);
+    $("c4-src").innerHTML = `About 100 sampled headlines per airline (n shown in the table), classified by an AI model (Claude) for sentiment toward the brand, blind to the automated scores. The two methods agree on negative, neutral or positive ${pct(D.review_meta.agreement)} of the time; neither is ground truth. Example: "Frontier Airlines CEO resigns" scored as positive-toned language.`;
+  }
+  function issues() {
+    $("issues").innerHTML = ["frontier", "southwest", "spirit"].map(b => `<h3 style="margin:12px 0 4px">${NAME(b)}</h3>
+      <ul class="plain">${D.issue_mix[b].slice(0, 4).map(i => `<li><div><span>${Dash.esc(i.issue)}</span><span class="count">${pct(i.share)}</span></div>
+        <div class="hbar" style="margin-top:5px"><span style="width:${(i.share * 100).toFixed(1)}%;background:${Dash.tok(COLOR[b])}"></span></div></li>`).join("")}</ul>`).join("");
+  }
+  function notes() {
+    $("mn-status").textContent = `a week is Normal, Watch or Alert only when it can be assessed. Fewer than ${R.meta.min_articles} articles: insufficient coverage. The first weeks without enough history: not yet scored. Spirit after ${Dash.fmtDate(SHUT)}: ceased operations. None of these counts as Normal.`;
+    $("mn-period").textContent = `analysis window ${Dash.fmtDate(R.meta.window[0])} – ${Dash.fmtDate(R.meta.data_end)}; latest complete week ending ${Dash.fmtDate(LATEST)}; November is a partial month (* in Exhibit 1.6). Refreshed monthly.`;
+  }
+
+  function render() {
+    decision(); assessment(); history(); alertLog(); actionPlan(); weekly(); tone(); search(); review(); issues(); notes();
+    select(sel.brand, sel.week);
+  }
+  Dash.contents($("toc"), [{ id: "assessment", label: "This week" }, { id: "breakdown", label: "Why the score moved" }, { id: "history", label: "Risk history" },
+    { id: "alerts", label: "Alert log" }, { id: "actions-sec", label: "Recommended actions" }, { id: "supporting", label: "Coverage, tone, search" }, { id: "notes", label: "Method notes" }]);
+  pickers();
+  Dash.segmented($("f-airline"), [{ value: "all", label: "All" }, ...["southwest", "frontier", "spirit"].map(b => ({ value: b, label: SHORT(b) }))], airline, v => { airline = v; weekly(); tone(); search(); review(); });
+  Dash.segmented($("f-measure"), [{ value: "per_100k", label: "Per 100k" }, { value: "articles", label: "Articles" }, { value: "stories", label: "Unique stories" }], measure, v => { measure = v; weekly(); });
+  ["0", "1", "2", "3", "4"].forEach(n => Dash.tableToggle("t" + n + "-btn", "t" + n));
+  Dash.start(render);
+})();
+</script>
+</body>
+</html>

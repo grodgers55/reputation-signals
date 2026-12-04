@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology</title>
+<meta name="description" content="Methodology and limitations for the Reputation Signals research series: sources, definitions, AI-assisted validation, the Reputation Risk Index and the tests of how far it can be trusted.">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#13294b">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reputation Signals">
+<meta property="og:title" content="Methodology · Reputation Signals">
+<meta property="og:description" content="Methodology and limitations for the Reputation Signals research series: sources, definitions, AI-assisted validation, the Reputation Risk Index and the tests of how far it can be trusted.">
+<meta property="og:image" content="https://reputation.garronrodgers.com/assets/og.png">
+<link rel="canonical" href="https://reputation.garronrodgers.com/methodology.html">
+<meta property="og:url" content="https://reputation.garronrodgers.com/methodology.html">
+<meta name="twitter:card" content="summary_large_image">
+<!--/HEAD-->
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .m-body { max-width: 860px; }
+  .m-body section { border-top: 2px solid var(--rule); padding-top: var(--sp-3); margin-top: var(--sp-6); }
+  .m-body h2 { margin-bottom: var(--sp-3); }
+  .m-body h3 { margin: var(--sp-4) 0 var(--sp-2); }
+  .m-body p, .m-body li { color: var(--text-2); max-width: var(--measure); }
+  .m-body strong { color: var(--text-1); }
+  .m-body ul { padding-left: 20px; }
+  .m-body li { margin-bottom: var(--sp-2); }
+  .m-body table { margin: var(--sp-2) 0 var(--sp-3); }
+  .m-body td.ok { white-space: nowrap; }
+  .formula { font-family: var(--mono); font-size: 0.88rem; background: var(--callout); border-left: 3px solid var(--callout-border); padding: 12px 14px; margin: var(--sp-2) 0 var(--sp-3); overflow-x: auto; }
+  .finding { border-left: 3px solid var(--accent); padding-left: var(--sp-3); color: var(--text-1) !important; }
+  .yes { color: var(--text-1); font-weight: 600; } .no { color: var(--st-alert); font-weight: 600; }
+  .ex { list-style: none; padding: 0 !important; }
+  .ex li { border-bottom: 1px solid var(--grid); padding: var(--sp-2) 0; font-size: 0.92rem; }
+  .ex .m { display: block; font-size: 0.82rem; color: var(--text-3); }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="wrap">
+  <section class="page-head">
+    <div class="kicker"><span>Reputation Signals · Method</span><span class="date" id="k-window"></span></div>
+    <h1>Methodology and limitations</h1>
+    <p class="lede">How the four studies were built, what each measure means, how the automated methods were checked, and how far the Reputation Risk Index can be trusted. Written for an analyst who wants to inspect the evidence behind any number on the site.</p>
+  </section>
+
+  <div class="report">
+    <nav class="contents" id="toc" aria-label="On this page"></nav>
+    <div class="report-body m-body">
+
+      <section id="scope" style="margin-top:0">
+        <h2>Scope: what this series does and does not analyze</h2>
+        <p>The series analyzes <strong>publicly available monitored online news</strong> and <strong>relative search interest</strong> for five US consumer brands (studies 01–04) and three theme-park operators (study 05, which has its own method and limitations section on its page). All recommendations are illustrative: the work was not commissioned by, and has no access to, any of the organizations featured.</p>
+        <table>
+          <thead><tr><th>Included</th><th>Not included</th></tr></thead>
+          <tbody><tr>
+            <td>Online news articles processed by GDELT (English-language originals): headline, outlet, date, automated tone, named people and organizations</td>
+            <td>Social media listening; customer surveys; internal company data; audience segmentation; verified reach, impressions or readership; full-text analysis of every article</td>
+          </tr><tr>
+            <td>Google Trends relative search interest (US, weekly, topic entities)</td>
+            <td>Search volumes or market share; purchase intent; paywalled outlets that GDELT does not process</td>
+          </tr></tbody>
+        </table>
+        <p id="periods"></p>
+      </section>
+
+      <section id="data">
+        <h2>Data and definitions</h2>
+        <h3>Sources</h3>
+        <ul>
+          <li><strong>News:</strong> the GDELT Global Knowledge Graph, queried on Google BigQuery (one dry-run-checked, byte-capped query; free tier). One record per online article GDELT processed.</li>
+          <li><strong>Search:</strong> Google Trends topic entities (for example "Cava Group, restaurant chain"), which separate the brand from other meanings of the word. The raw word "Cava" reads about 1.7× higher because it includes wine and other searches.</li>
+        </ul>
+        <h3>Matching articles to brands</h3>
+        <ul>
+          <li><strong>Mention:</strong> GDELT's organization extraction names the brand, or the brand is in the headline.</li>
+          <li><strong>About the brand</strong> (used for every analysis): the brand is in the headline or named three or more times. This removes roundups and passing mentions; only 22–46% of airline mentions qualify.</li>
+          <li><strong>Namesakes removed:</strong> <span id="cava-noise"></span></li>
+        </ul>
+        <h3>Records, articles, stories and outlets</h3>
+        <ul>
+          <li id="dedup"></li>
+          <li id="synd"></li>
+          <li><strong>Outlets:</strong> distinct publishing domains. Outlet types come from domain lists and broadcast call signs; about 10% are unclassified.</li>
+          <li><strong>Earliest appearance:</strong> the outlet with the earliest GDELT timestamp for a headline is "first seen in our data"; later identical headlines are "carried". This is not proof of who originated or shaped a story.</li>
+        </ul>
+        <h3>Measures</h3>
+        <ul>
+          <li><strong>Per 100k:</strong> brand articles per 100,000 English articles GDELT processed in the period, so busy and quiet news weeks are comparable.</li>
+          <li><strong>Automated article tone:</strong> GDELT's dictionary score of positive and negative words in the article. "Negative-toned" = tone below −2. It measures the language of coverage, not public or customer sentiment, and not sentiment toward the brand.</li>
+          <li><strong>Issues:</strong> 14 categories assigned by transparent keyword rules on headlines (an article can carry several). Stock-market headlines are tagged financial only.</li>
+          <li><strong>Search share:</strong> for the restaurant pair, each brand's monthly average Trends index divided by the sum of both brands' indexes, from one joint request. It compares relative interest within that request; it is not a share of all searches.</li>
+          <li><strong>Search momentum:</strong> the average weekly index for Aug–Oct 2026 divided by the average for Dec 2025–Feb 2026, minus one. Directional.</li>
+          <li><strong>Named stakeholders:</strong> people GDELT names in the coverage, after removing photo credits, places and law firms. Roles appear only where verified. Frequency of mention does not establish influence.</li>
+        </ul>
+      </section>
+
+      <section id="validation">
+        <h2>Validation: the AI-assisted headline review</h2>
+        <p class="finding" id="val-lead"></p>
+        <h3>Design</h3>
+        <ul>
+          <li><strong>Sample:</strong> 500 headlines, 100 per brand, drawn at random from articles the rules marked "about the brand" and spread across months in proportion to coverage. The sample is saved, so the review can be repeated.</li>
+          <li><strong>Procedure:</strong> an AI model (Claude, run inside Claude Code) classified each headline for relevance (about the brand or not), sentiment toward the brand (−2 to +2) and issues, using the same issue list as the rules. It saw only the brand and the headline: no automated tone and no rule tags.</li>
+          <li><strong>Status:</strong> a second opinion from one model on headlines only. It is not human-coded ground truth, and where the two methods disagree neither is assumed to be right.</li>
+        </ul>
+        <h3>Relevance precision</h3>
+        <p id="prec"></p>
+        <h3>Automated tone vs headline sentiment</h3>
+        <p id="agree"></p>
+        <div id="confusion"></div>
+        <p class="small muted">Automated tone buckets: negative below −2, positive above +2. Review buckets: negative below 0, positive above 0. Headlines the review judged not about the brand are excluded.</p>
+        <h3>Disagreements an analyst can check</h3>
+        <div class="grid-2">
+          <div><span class="lbl">The review reads the headline as worse than the tone score</span><ul class="ex" id="ex-rev"></ul></div>
+          <div><span class="lbl">The tone score reads the article as worse than the review</span><ul class="ex" id="ex-tone"></ul></div>
+        </div>
+        <p>The methods measure different things. Tone reacts to vocabulary in the article, so a store opening or a fine being waived can read as negative, and a runway death as positive. The review judges what the headline implies for the brand, but some of its calls are debatable: "United aids Spirit Airlines passengers and staff" is rated negative for Spirit (a judgment about context, not the words), and the waived fine is rated neutral although it is arguably good news for Southwest. That is why the review is used to question and calibrate the automated measures, not to replace them.</p>
+        <h3>Issue rules</h3>
+        <p>Precision = share of headlines a rule tagged that the review also tagged; recall = share of headlines the review tagged that the rule found. The first measurement (v1) is the honest out-of-sample check. Rules were then fixed for the errors it exposed, so the current figures are measured on the same headlines (in-sample).</p>
+        <div id="issues-q"></div>
+      </section>
+
+      <section id="risk">
+        <h2>The Reputation Risk Index</h2>
+        <p>An <strong>exploratory, media-based triage tool</strong>: it tells an analyst where to look each week. It is not an industry benchmark, a probability of crisis, a complete measure of reputation, or a predictive model with demonstrated accuracy. Severity weights and thresholds would need calibrating with a real client.</p>
+        <div class="formula">RRI = 100 × (0.5 × attention + 0.25 × negativity + 0.25 × severity)</div>
+        <ul>
+          <li><strong>Attention:</strong> this week's articles per 100k against the median of the brand's previous 8 weeks (current week excluded), on a log scale: normal = 0, 16× normal or more = 1. The baseline is floored at about one article a week.</li>
+          <li><strong>Negativity:</strong> share of the week's articles that are negative-toned.</li>
+          <li><strong>Severity:</strong> each headline takes the weight of its most serious issue (safety and bankruptcy 3; regulation, labor, disruptions and passenger behavior 2; fares, policies, loyalty, leadership and menu 1; financial, network and marketing 0), averaged and divided by 3.</li>
+          <li id="status"></li>
+          <li id="thresholds"></li>
+        </ul>
+        <h3>Issue priority score (Southwest)</h3>
+        <div class="formula">Priority = reach × (negativity + severity ÷ 3) ÷ 2, scaled so the top issue = 100</div>
+        <p>Only issues with 20 or more articles are ranked. Momentum is the issue's share of coverage since August divided by its share over the whole window; fewer than 10 recent articles reads "too few to judge". The quadrant lines on the matrix (10% reach, 30% negative-toned) are an analyst's judgment.</p>
+      </section>
+
+      <section id="robustness">
+        <h2>How far can the risk index be trusted?</h2>
+        <p>Numerical checks confirm that the pages match the data; they say nothing about whether the method is sound. These tests address the method. Nothing was tuned to keep the Spirit result.</p>
+        <h3>1. Information that would not have been available at the time</h3>
+        <ul>
+          <li><strong>Each week's score</strong> uses only data available at the end of that week; the attention baseline uses only earlier weeks.</li>
+          <li><strong>The published thresholds do not:</strong> they are percentiles over the whole window, including weeks after April.</li>
+          <li><strong>The severity weights</strong> were set after Spirit's collapse was known (bankruptcy = 3 among them), and the issue keyword rules were refined on samples from the whole year.</li>
+        </ul>
+        <p class="finding" id="ts-text"></p>
+        <h3>2. Different weights</h3>
+        <p>Six weightings, with thresholds recalculated for each. "Attention-driven flags" counts Watch and Alert weeks for the operating brands where less than 30% of the week's articles were incident-related: weeks a launch or business story, not an incident, pushed the score up.</p>
+        <div id="weights"></div>
+        <p class="finding" id="weights-text"></p>
+        <h3>3. The low-coverage rule</h3>
+        <div id="minn"></div>
+        <p class="finding" id="minn-text"></p>
+        <h3>What this means</h3>
+        <ul>
+          <li>The April 19 Alert for Spirit does not depend on the choice of weights, the low-coverage rule or on thresholds that used later data.</li>
+          <li>Whether Spirit <em>stayed</em> on Alert into the shutdown does depend on the weights.</li>
+          <li>The March 1 Alert came from bankruptcy-exit coverage and is a false positive for collapse; it cannot be evaluated in the time-separated test.</li>
+          <li>Attention-driven flags are common enough that every Watch or Alert week should be read by an analyst before anyone escalates.</li>
+          <li>One collapse is a demonstration, not evidence of predictive accuracy. A client deployment would backtest on more events.</li>
+        </ul>
+      </section>
+
+      <section id="limits">
+        <h2>Limitations</h2>
+        <ul>
+          <li><strong>Headlines, not full text.</strong> Issue tags and the review use headlines and named entities only.</li>
+          <li><strong>Coverage is broad but not complete.</strong> GDELT leans toward online news and local TV and radio sites; paywalled national outlets are under-represented. Read volumes as relative.</li>
+          <li><strong>Automated tone understates negative news</strong> told in factual language, so the risk index is conservative on negativity.</li>
+          <li><strong>Restaurant news is mostly investor coverage,</strong> so news share of voice largely reflects investor attention; search interest is the better consumer signal and is still not purchase intent.</li>
+          <li><strong>Small samples where noted</strong> (for example 23 policy headlines). Issue recall is moderate for several issues, so issue shares are conservative.</li>
+          <li><strong>No social media, survey or client data.</strong></li>
+          <li><strong>Monthly refresh, not live monitoring.</strong> November 2026 is a partial month.</li>
+        </ul>
+      </section>
+
+      <section id="reproduce">
+        <h2>Reproducibility and quality checks</h2>
+        <ul>
+          <li><strong>Pipeline:</strong> numbered Python scripts, from the BigQuery pull to the site data files; a monthly refresh pulls only the new days and reruns every step.</li>
+          <li id="qa"></li>
+          <li><strong>Source links:</strong> every annotated event and Alert week links to an article in the dataset; dead links are replaced with a live copy of the same headline where one exists.</li>
+          <li><strong>Colors:</strong> brand and status colors are checked for color-blind separation and contrast in light and dark mode.</li>
+          <li><strong>Cost:</strong> $0 in data and API costs (excludes time and existing software subscriptions).</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="data/meta.js"></script>
+<script src="data/risk.js"></script>
+<script src="data/validation.js"></script>
+<script src="data/qa.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  const M = window.META, R = window.RISK, V = window.VALIDATION, Q = window.QA, TH = R.meta.thresholds, $ = id => document.getElementById(id);
+  const pct = x => Dash.fmtPct(x), RV = V.review, TS = V.time_separated, day = Dash.fmtDay, date = Dash.fmtDate;
+  const NAMES = { frontier: "Frontier", spirit: "Spirit", southwest: "Southwest", cava: "Cava", dutch_bros: "Dutch Bros" };
+
+  function render() {
+    $("k-window").textContent = `${date(M.window[0])} – ${date(M.window[1])}`;
+    $("periods").innerHTML = `<strong>Periods.</strong> Analysis window ${date(M.window[0])} – ${date(M.window[1])}. Weeks run Monday to Sunday; the latest complete week ends ${date(R.meta.latest_complete_week)} and the partial week after it is left out of weekly measures. November 2026 is a partial month. The site is refreshed monthly (last refreshed ${date(M.built)}); it is not a live monitoring service.`;
+    $("cava-noise").textContent = "for Cava, 95 records about other uses of the name: Miami-Dade Mayor Daniella Levine Cava, the Central Asian Volleyball Association, an Indian clothing brand, the sparkling wine, the medical term vena cava, and people or businesses sharing the name.";
+    $("synd").innerHTML = `<strong>Not removed:</strong> the same story carried by different outlets. ${Dash.fmtInt(M.multi_outlet_headlines)} headlines appear on more than one outlet and account for ${pct(M.multi_outlet_share)} of titled records, so <em>articles</em> measure distribution across outlets. <strong>Unique stories</strong> (distinct headlines) are reported beside articles in the weekly series.`;
+    $("dedup").innerHTML = `<strong>Removed:</strong> the same headline on the same outlet on the same day, which collapses one outlet republishing a story across its own pages (for example iHeartMedia's station pages). Records fell from ${Dash.fmtInt(M.records_raw)} to ${Dash.fmtInt(M.records_clean)} (−${pct(1 - M.records_clean / M.records_raw)}).`;
+
+    // validation
+    const S = RV.sentiment;
+    $("val-lead").textContent = `Automated tone and an AI-assisted reading of the same headlines agree on negative, neutral or positive only ${pct(S.agreement)} of the time (correlation ${S.correlation.toFixed(2)}). That gap is the main reason every finding here is checked headline by headline before it becomes a recommendation.`;
+    $("prec").innerHTML = `<strong>${pct(RV.about_precision_overall)}</strong> of the ${RV.n_sample} sampled headlines were judged to be about the brand (${Object.entries(RV.about_precision_by_brand).map(([b, v]) => `${NAMES[b]} ${pct(v)}`).join(", ")}). This is <strong>precision only</strong>: the denominator is headlines the rule accepted, so it cannot measure how many relevant articles the rule missed (recall), or overall accuracy.`;
+    $("agree").textContent = `On the ${S.n} sampled headlines judged to be about the brand, the two methods agree ${pct(S.agreement)} of the time. Agreement is highest for Frontier (${pct(S.by_brand.frontier.agreement)}) and lowest for Dutch Bros (${pct(S.by_brand.dutch_bros.agreement)}). Tone under-reads bad news written in factual language: the review rated ${pct(S.by_brand.spirit.claude_negative_share)} of Spirit headlines negative, against ${pct(S.by_brand.spirit.gdelt_negative_share)} by tone.`;
+    const C = S.confusion, k = ["negative", "neutral", "positive"];
+    Dash.table($("confusion"), ["Automated tone ↓ · AI-assisted review →", "Negative", "Neutral", "Positive"], k.map(r => [`<strong>${r[0].toUpperCase() + r.slice(1)}</strong>`, ...k.map(c => C[c] ? C[c][r] : "")]), [1, 2, 3]);
+    // confusion is stored review-first: confusion[review][tone]
+    $("confusion").querySelector("caption")?.remove();
+    const ex = x => `<li>${Dash.link(x.url, x.title)}<span class="m">${NAMES[x.brand]} · tone ${Dash.fmtTone(x.gdelt_tone)} · review ${x.sentiment > 0 ? "+" : ""}${x.sentiment}</span></li>`;
+    // a few examples chosen to show both kinds of disagreement, including debatable review calls
+    const choose = (arr, titles) => { const hit = titles.map(t => arr.find(x => x.title.startsWith(t))).filter(Boolean); return hit.length ? hit : arr.slice(0, 4); };
+    $("ex-rev").innerHTML = choose(RV.examples_review_more_negative, ["Frontier Airlines CEO resigns", "Denver airport: Person struck", "Southwest Airlines withholds FY26", "United aids Spirit"]).map(ex).join("");
+    $("ex-tone").innerHTML = choose(RV.examples_tone_more_negative, ["Medical Emergency On Frontier", "Popular fast-casual chain CAVA opening", "DOT waives part of massive fine", "Dutch Bros. Coffee to buy"]).map(ex).join("");
+    const pick = ["Financial performance & stock", "Safety & incidents", "Loyalty & partnerships", "Menu & product", "Strategy & leadership", "Network, routes & growth"];
+    const q = (arr, n) => arr.find(i => i.issue === n) || {};
+    Dash.table($("issues-q"), ["Issue", "Review-tagged headlines", "Precision v1", "Recall v1", "Precision now", "Recall now"],
+      pick.map(n => { const a = q(RV.issues_v1, n), b = q(RV.issues_current, n); return [Dash.esc(n), b.claude ?? "–", pct(a.rule_precision), pct(a.rule_recall), pct(b.rule_precision), pct(b.rule_recall)]; }), [1, 2, 3, 4, 5]);
+
+    // risk index
+    const insuf = Object.values(R.brands).reduce((n, b) => n + b.weeks_insufficient, 0);
+    $("status").innerHTML = `<strong>Status:</strong> a week is classified Normal, Watch or Alert only if it can be assessed. Fewer than ${R.meta.min_articles} articles: insufficient coverage (${insuf} brand-weeks). The first weeks without four weeks of history: not yet scored. Spirit's weeks starting after ${date(R.meta.shutdown)}: ceased operations. None of these is shown as Normal or used to set thresholds.`;
+    $("thresholds").innerHTML = `<strong>Thresholds:</strong> Watch = ${TH.watch} and Alert = ${TH.alert}, the 90th and 97.5th percentiles of ${TH.brand_weeks} assessable weekly scores for Frontier, Southwest, Cava and Dutch Bros over the full window. Spirit was left out so it could be tested.`;
+
+    // robustness
+    const a19 = TS.spirit_apr19;
+    $("ts-text").textContent = `Time-separated test: each week judged only against peer weeks up to that week (from ${date(TS.first_evaluable_week)}, once ${TS.min_history} peer weeks exist). Spirit's week ending Apr 19 scores ${a19.score} against an Alert threshold of ${a19.alert} at that date: Alert, ${TS.spirit_lead_days} days before the shutdown. Frontier has ${TS.brands.frontier.alert_weeks.length} Alert weeks instead of ${R.brands.frontier.weeks_alert} (${TS.brands.frontier.alert_weeks.map(day).join(", ")}); Southwest, Cava and Dutch Bros have none.`;
+    const W = V.weights, rows = Object.entries(W);
+    Dash.table($("weights"), ["Weights (attention / negativity / severity)", "Watch", "Alert", "Spirit Apr 19", "Alert held to shutdown", "Frontier Alert weeks", "Attention-driven flags", "Frontier, latest week"],
+      rows.map(([name, r]) => [Dash.esc(name), r.watch, r.alert,
+        r.spirit_april_alerts.includes("2026-04-19") ? `<span class="yes">Alert</span>` : `<span class="no">No</span>`,
+        r.spirit_final_alert_start ? `<span class="yes">Yes</span>` : `<span class="no">No (Apr 26: ${r.spirit_pre_scores["2026-04-26"]})</span>`,
+        r.brands.frontier.alert_weeks.length, `${r.flagged_attention_driven} of ${r.flagged_weeks_non_spirit}`, r.frontier_latest.level]), [1, 2, 5]);
+    const held = rows.filter(([, r]) => r.spirit_final_alert_start).length, a19all = rows.every(([, r]) => r.spirit_april_alerts.includes("2026-04-19"));
+    const pub = W["Published (50/25/25)"];
+    $("weights-text").textContent = `${a19all ? "Under every weighting" : "Not under every weighting"}, Spirit reaches Alert in the week ending Apr 19. In ${held} of ${rows.length} the Alert holds to the shutdown; in the others the following week falls back to Watch. Under the published weights, ${pub.flagged_attention_driven} of ${pub.flagged_weeks_non_spirit} Watch or Alert weeks for the operating brands were attention-driven.`;
+    const N = V.min_n;
+    Dash.table($("minn"), ["Minimum articles to assess a week", "Insufficient weeks", "Watch", "Alert", "Spirit Alert from", "Frontier Alert weeks"],
+      Object.entries(N).map(([n, r]) => [n + (Number(n) === R.meta.min_articles ? " (published)" : ""), r.insufficient_weeks, r.watch, r.alert, r.spirit_final_alert_start ? day(r.spirit_final_alert_start) : "none", r.brands.frontier.alert_weeks.length]), [1, 2, 3, 5]);
+    $("minn-text").textContent = `Raising or lowering the minimum changes how many weeks are assessed and moves the thresholds, but Spirit's Alert from Apr 19 is unchanged. Frontier's Alert count moves between ${Math.min(...Object.values(N).map(r => r.brands.frontier.alert_weeks.length))} and ${Math.max(...Object.values(N).map(r => r.brands.frontier.alert_weeks.length))}.`;
+    $("qa").innerHTML = `<strong>Automated checks (rerun at every refresh):</strong> ${Q.copy_checks} checks that each interpretive statement on the pages is still true of the data, ${Q.invariants} checks of the model's own rules (for example that a thin week is never classified), and source-link checks on ${Q.events_linked} annotated events and ${Q.alert_weeks_linked} Alert weeks. They confirm consistency, not validity; the tests above address validity.`;
+  }
+  Dash.contents($("toc"), [{ id: "scope", label: "Scope" }, { id: "data", label: "Data and definitions" }, { id: "validation", label: "AI-assisted validation" },
+    { id: "risk", label: "Risk index" }, { id: "robustness", label: "Robustness tests" }, { id: "limits", label: "Limitations" }, { id: "reproduce", label: "Quality checks" }]);
+  Dash.start(render);
+})();
+</script>
+</body>
+</html>

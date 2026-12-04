@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Study</title>
+<meta name="description" content="How this research was developed: scope, role, analytical decisions, validation and delivery of a reputation intelligence series built from public data.">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#13294b">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reputation Signals">
+<meta property="og:title" content="Case Study · Reputation Signals">
+<meta property="og:description" content="How this research was developed: scope, role, analytical decisions, validation and delivery of a reputation intelligence series built from public data.">
+<meta property="og:image" content="https://reputation.garronrodgers.com/assets/og.png">
+<link rel="canonical" href="https://reputation.garronrodgers.com/case-study.html">
+<meta property="og:url" content="https://reputation.garronrodgers.com/case-study.html">
+<meta name="twitter:card" content="summary_large_image">
+<!--/HEAD-->
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .cs { max-width: var(--measure); }
+  .cs p, .cs li { line-height: 1.65; }
+  .cs ul, .cs ol { padding-left: 22px; }
+  .cs li { margin-bottom: var(--sp-2); }
+  .facts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--sp-6); border-top: 2px solid var(--rule); margin-top: var(--sp-4); }
+  @media (min-width: 900px) { .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .facts-grid dl { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--sp-2) var(--sp-3); margin: var(--sp-3) 0 0; font-size: 0.94rem; }
+  .facts-grid dt { color: var(--text-3); font-weight: 600; }
+  .facts-grid dd { margin: 0; }
+  @media (max-width: 640px) { .facts-grid dl { grid-template-columns: 1fr; gap: 2px; } .facts-grid dd { margin-bottom: var(--sp-2); } }
+  .shot { margin: var(--sp-4) 0 var(--sp-5); }
+  .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); background: #f6f4ef; }
+  .shot figcaption { font-size: 0.86rem; color: var(--text-3); margin-top: var(--sp-2); }
+  .shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4) var(--sp-5); }
+  @media (min-width: 900px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .shots .shot { margin: 0; }
+  .shots .shot img { aspect-ratio: 16 / 11; object-fit: cover; object-position: top; }
+  .role { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3) var(--sp-6); }
+  @media (min-width: 900px) { .role { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .role h3 { font-size: 1rem; margin-bottom: var(--sp-2); }
+  .role ul { padding-left: 20px; color: var(--text-2); }
+  .role li { margin-bottom: var(--sp-2); }
+  .decisions { list-style: none; padding: 0; margin: var(--sp-3) 0 0; }
+  .decisions > li { border-top: 1px solid var(--grid); padding: var(--sp-4) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2) var(--sp-5); }
+  @media (min-width: 960px) { .decisions > li { grid-template-columns: 15rem minmax(0, 1fr); } }
+  .decisions h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; }
+  .decisions dl { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--sp-2) var(--sp-3); margin: 0; font-size: 0.94rem; }
+  .decisions dt { color: var(--text-3); font-weight: 600; }
+  .decisions dd { margin: 0; max-width: var(--measure); }
+  @media (max-width: 640px) { .decisions dl { grid-template-columns: 1fr; gap: 2px; } .decisions dd { margin-bottom: var(--sp-2); } }
+  .gates { list-style: none; padding: 0; margin: var(--sp-3) 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  @media (max-width: 1020px) { .gates { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .gates { grid-template-columns: 1fr; } }
+  .gates li { border-top: 3px solid var(--text-1); padding: var(--sp-2) var(--sp-3) var(--sp-3) 0; margin-right: var(--sp-3); font-size: 0.88rem; color: var(--text-2); }
+  .gates strong { display: block; color: var(--text-1); font-family: var(--serif); font-size: 1.05rem; font-weight: 500; margin-bottom: var(--sp-1); }
+  .gates .n { font-family: var(--mono); font-size: 0.76rem; color: var(--text-3); display: block; }
+  .gates em { display: block; font-style: normal; color: var(--text-1); margin-top: var(--sp-1); }
+  .split td:first-child { font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="wrap">
+  <section class="page-head">
+    <div class="kicker"><span>Portfolio case study</span><span>How this research was developed</span></div>
+    <h1>Building a reputation intelligence solution from public data</h1>
+    <p class="lede">An independent research project developed with publicly accessible data sources, without access to proprietary monitoring platforms or internal client information. Four applied studies, a weekly briefing format and a scoring method, delivered as a static research site that refreshes monthly.</p>
+    <p class="byline">Garron Rodgers, PMP</p>
+  </section>
+
+  <div class="facts-grid" aria-label="Project summary">
+    <dl>
+      <dt>Business challenge</dt><dd>Show how public data can support reputation monitoring, crisis response, competitive positioning and issue prioritization, with recommendations a communications team could act on.</dd>
+      <dt>Scope</dt><dd>Five US consumer brands (three airlines, two restaurant chains), twelve months of news and search data, four studies plus a hub, a methodology and a sample weekly briefing.</dd>
+      <dt>My role</dt><dd>Defined the research and its scope, directed the method, design and quality requirements, reviewed every gate, and delivered it with Claude Code as the build partner. <a href="#role">Details</a></dd>
+      <dt>Deliverables</dt><dd>Four client-style briefings, one-page print briefs, a <a href="weekly-brief.html">sample weekly briefing</a>, a <a href="methodology.html">methodology</a> with robustness tests, and a reproducible monthly pipeline.</dd>
+    </dl>
+    <dl>
+      <dt>Sources</dt><dd id="f-sources"></dd>
+      <dt>Principal result</dt><dd id="f-result"></dd>
+      <dt>Constraints</dt><dd>$0 in data and API costs; free and public sources only; no client access; headlines rather than full text.</dd>
+      <dt>Qualification</dt><dd>Retrospective analysis of public coverage. The risk index is an exploratory triage tool, not a validated predictor.</dd>
+    </dl>
+  </div>
+
+  <figure class="shot">
+    <img src="assets/case/index-overview.png" width="1280" height="987" loading="lazy" alt="The research library homepage: introduction, the featured Spirit study with its risk chart, and the Southwest feature">
+    <figcaption>The research library: four studies, with the Spirit early-warning study featured. <a href="index.html">Open the site</a></figcaption>
+  </figure>
+
+  <div class="part" id="role"><h2>My role, and what AI did</h2></div>
+  <div class="role" style="margin-top: var(--sp-3)">
+    <div>
+      <h3>What I did</h3>
+      <ul>
+        <li>Wrote the project brief: objectives, the five brands, deliverables, budget, gate structure and working rules ("never invent data", every event sourced, ask before any spend).</li>
+        <li>Set up the data environment (the Google BigQuery project) and the hosting and repository setup.</li>
+        <li>Reviewed each gate against its exit checklist before approving the next.</li>
+        <li>Chose Spirit's collapse as the crisis study from the three candidates the data produced.</li>
+        <li>Decided to run the AI headline review once, on 500 headlines, rather than pay for recurring API classification.</li>
+        <li>Set the design direction: an analyst briefing rather than a dashboard, framed around what the client should do, with scored risks and priorities.</li>
+        <li>Wrote the brief for the second version: a methodology audit, stricter tests and a study-by-study redesign.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What Claude Code did</h3>
+      <ul>
+        <li>Wrote the Python pipeline and the site code.</li>
+        <li>Proposed the risk index, its weights and the issue keyword rules, which I reviewed and approved at each gate.</li>
+        <li>Ran the 500-headline review as the AI classifier.</li>
+        <li>Drafted page copy and design iterations, and ran the automated number, link and color checks.</li>
+      </ul>
+      <p class="small muted">AI did most of the implementation. The decisions, the scope and the standard of evidence were mine, and every result was checked by script or against the source articles before publication.</p>
+    </div>
+  </div>
+
+  <div class="part" id="decisions"><h2>Analytical decisions that shaped the findings</h2></div>
+  <ol class="decisions" id="dec"></ol>
+
+  <div class="part" id="delivery"><h2>How the project was delivered</h2></div>
+  <div class="cs"><p>Six gates, each closing with a checklist and an approval before the next began. Each gate caught something the next would otherwise have built on.</p></div>
+  <ol class="gates">
+    <li><span class="n">Gate 0</span><strong>Scope and feasibility</strong>Tested every source's real limits before committing.<em>Free sources only; social data optional.</em></li>
+    <li><span class="n">Gate 1</span><strong>Data collection</strong>Pulled and cleaned a year of data; three candidate crises from the spikes.<em>Switched to BigQuery when the API failed.</em></li>
+    <li><span class="n">Gate 2</span><strong>Analysis</strong>Series, issue catalog, Spirit deep dive, AI-assisted validation.<em>The review caught the "Coffee" error before build.</em></li>
+    <li><span class="n">Gate 3</span><strong>Build</strong>Briefing format, risk index and action layer after design feedback.<em>Lead with the recommendation.</em></li>
+    <li><span class="n">Gate 4</span><strong>QA and deployment</strong>Number, link, layout and privacy checks; public site kept separate from private code.<em>QA caught an overstated claim (38.1 against a 38.5 threshold).</em></li>
+    <li><span class="n">Gate 5</span><strong>Refinement</strong>Methodology audit, robustness tests, a redesign by study.<em>Corrected issue momentum and thin-week handling.</em></li>
+  </ol>
+
+  <div class="part" id="studies"><h2>The four studies</h2></div>
+  <div class="shots" style="margin-top: var(--sp-3)">
+    <figure class="shot"><img src="assets/case/tracker-breakdown.png" width="1032" height="851" loading="lazy" alt="Airline risk study: one week's score broken into components with the headlines behind it">
+      <figcaption><strong>01 Airline risk.</strong> Each week's score is broken into its components and headlines, so a launch is not mistaken for an incident. <a href="tracker.html">Open</a></figcaption></figure>
+    <figure class="shot"><img src="assets/case/crisis-chronology.png" width="1032" height="822" loading="lazy" alt="Spirit study: weekly risk strip above daily coverage with the phases shaded">
+      <figcaption><strong>02 Spirit.</strong> A chronology from early signals to aftermath, tied to a phased response plan. <a href="crisis.html">Open</a></figcaption></figure>
+    <figure class="shot"><img src="assets/case/share-of-voice-scorecard.png" width="1032" height="1100" loading="lazy" alt="Cava vs Dutch Bros positioning scorecard with paired dots per measure">
+      <figcaption><strong>03 Cava vs. Dutch Bros.</strong> A positioning scorecard that leads to a measurable activation pilot. <a href="share-of-voice.html">Open</a></figcaption></figure>
+    <figure class="shot"><img src="assets/case/issues-explorer.png" width="1032" height="1100" loading="lazy" alt="Southwest issue explorer: matrix, ranked list and issue detail panel">
+      <figcaption><strong>04 Southwest.</strong> An issue explorer linking priority, evidence, outlets and the recommended response. <a href="issues.html">Open</a></figcaption></figure>
+  </div>
+
+  <div class="part" id="validation"><h2>Validation and quality</h2></div>
+  <div class="cs" style="margin-top: var(--sp-3)">
+    <ul id="val"></ul>
+    <p><a href="methodology.html">Full methodology and robustness tests</a></p>
+  </div>
+
+  <div class="part" id="engagement"><h2>Adapting the approach for a client engagement</h2></div>
+  <div class="grid-2" style="margin-top: var(--sp-3)">
+    <div class="cs">
+      <ol>
+        <li><strong>Discovery:</strong> the decisions the work must support, competitors, markets and who will act on findings.</li>
+        <li><strong>Data sources and feasibility:</strong> test limits, history and cost before committing.</li>
+        <li><strong>Queries and relevance:</strong> entity rules, namesake exclusions and a measured precision check.</li>
+        <li><strong>Historical baseline:</strong> twelve months, with every spike checked against real articles.</li>
+        <li><strong>Classification validation:</strong> a coded sample, ideally human-reviewed, before trusting automated tone or issues.</li>
+        <li><strong>Client-specific calibration:</strong> severity weights and thresholds agreed with the client and backtested on events they remember.</li>
+        <li><strong>Briefings and recommendations:</strong> decision, owner, deliverables and measurement for each action.</li>
+        <li><strong>Ongoing monitoring:</strong> a weekly score, read by an analyst before anything is escalated.</li>
+        <li><strong>Measuring results:</strong> baselines first, then targets agreed with the client.</li>
+      </ol>
+    </div>
+    <div class="table-wrap">
+      <table class="split">
+        <thead><tr><th>Capability</th><th>In this project</th><th>Needs added resources</th></tr></thead>
+        <tbody>
+          <tr><td>News monitoring</td><td>GDELT online news, headlines and entities</td><td>Licensed full-text and paywalled news</td></tr>
+          <tr><td>Social listening</td><td>Not included</td><td>A listening platform or platform APIs</td></tr>
+          <tr><td>Validation</td><td>AI-assisted review of 500 headlines</td><td>Human-coded samples and inter-coder checks</td></tr>
+          <tr><td>Audience</td><td>Outlet types only</td><td>Audience segmentation and verified reach</td></tr>
+          <tr><td>Client data</td><td>None</td><td>Customer care, survey and operational data</td></tr>
+          <tr><td>Alerting</td><td>Monthly refresh, weekly scores</td><td>A daily pipeline with analyst alerts</td></tr>
+          <tr><td>Outcomes</td><td>Measurement plans, not results</td><td>Tracking implemented recommendations</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="part"><h2>Tools and cost</h2></div>
+  <div class="cs" style="margin-top: var(--sp-3)">
+    <p>Python and pandas; Google BigQuery for GDELT; pytrends for Google Trends; static HTML with Chart.js; GitHub Pages. Claude Code for implementation and the headline review. $0 in data and API costs (excludes time and existing software subscriptions): the first BigQuery pull scanned 192 GB of the 1 TB free monthly allowance, and a monthly refresh scans about 16 GB.</p>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="data/meta.js"></script>
+<script src="data/risk.js"></script>
+<script src="data/validation.js"></script>
+<script src="data/qa.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  const M = window.META, R = window.RISK, V = window.VALIDATION, Q = window.QA, BT = R.backtest, $ = id => document.getElementById(id), pct = x => Dash.fmtPct(x);
+  const W = Object.values(V.weights), PUB = V.weights["Published (50/25/25)"];
+  function render() {
+    $("f-sources").textContent = `Monitored online news from the GDELT Global Knowledge Graph via Google BigQuery (${Dash.fmtInt(M.records_clean)} cleaned records, ${Dash.fmtInt(M.outlets)} outlets) and Google Trends relative search interest, ${Dash.fmtDate(M.window[0])} – ${Dash.fmtDate(M.window[1])}.`;
+    $("f-result").textContent = `Under the retrospective scoring model, Spirit Airlines crossed the Alert threshold in the week ending ${Dash.fmtDate(BT.final_alert_run_start)}, ${BT.lead_days_final_run} days before its ${Dash.fmtDate(BT.shutdown)} shutdown. That Alert holds under stricter tests; whether it persisted to the shutdown depends on the weights.`;
+    const D = [
+      { t: "Data-source constraint", p: "GDELT's free news API rate-limited the project, blocking the connection for more than ten hours during collection.",
+        w: "Without a full year of data there is no baseline, so no spike or risk score means anything.",
+        d: "Switched to the same GDELT data on Google BigQuery, with a dry run to check the scan size and a hard byte cap so the query could not exceed the free tier.",
+        e: "A complete twelve-month dataset at $0; a monthly refresh pulls only new days (about 16 GB).",
+        l: "BigQuery's GDELT tables give headlines and named entities, not full article text." },
+      { t: "Brand entity resolution", p: "\"Frontier\", \"Southwest\" and \"Cava\" are common words; Cava is also a wine, a Miami-Dade mayor and a volleyball association.",
+        w: "False matches inflate volume and put other people's news into a brand's risk score.",
+        d: "Counted an article only when the brand is in the headline or named three or more times, and removed 95 Cava namesake records found by reading samples.",
+        e: `Only 22–46% of airline mentions qualify as about the brand. The AI-assisted review confirmed ${pct(V.review.about_precision_overall)} of sampled headlines as relevant.`,
+        l: "That figure is precision only; how many relevant articles the rule missed (recall) is not measured." },
+      { t: "Syndication distortion", p: "One iHeartMedia story republished across its station pages was counted 528 times and looked like Southwest's biggest news day of the year.",
+        w: "The analysis would have reported a news event that did not happen.",
+        d: "Counted the same headline on the same outlet on the same day once.",
+        e: `Records fell from ${Dash.fmtInt(M.records_raw)} to ${Dash.fmtInt(M.records_clean)} (−${pct(1 - M.records_clean / M.records_raw)}) and the false spike disappeared.`,
+        l: `The same story on different outlets still counts once per outlet (${pct(M.multi_outlet_share)} of records share a headline with another outlet), so the site also reports unique stories.` },
+      { t: "Classification error", p: "The keyword rule for menu stories matched the word \"Coffee\" in \"Dutch Bros Coffee\".",
+        w: "Dutch Bros appeared to have 26% menu coverage, which would have driven the wrong competitive conclusion.",
+        d: "The blind AI-assisted review exposed the error; the rule was fixed and the finding rewritten.",
+        e: "Menu coverage fell to about 1%, and the finding moved to the real gap: local store-opening coverage.",
+        l: "Figures measured after the fix are in-sample; only the first measurement is an out-of-sample check." },
+      { t: "Tone disagreement", p: `Automated tone and the AI-assisted review agree on negative, neutral or positive only ${pct(M.agreement)} of the time.`,
+        w: "Tone under-reads bad news written in factual language, so a tone-only analysis would understate risk.",
+        d: "Treated tone as direction of travel, gave negativity a quarter of the risk score, and read headlines before every recommendation.",
+        e: "Several findings rest on the gap, for example Southwest policy changes reading 39% negative by review against 9% by tone (n = 23).",
+        l: "The review is one model's second opinion, not human-coded ground truth, and some of its calls are debatable." },
+      { t: "Auditing the method after launch", p: "A review of the published version found leakage and measurement problems in the risk model.",
+        w: "A claim of \"no hindsight\" and misleading momentum labels would not survive an analyst's scrutiny.",
+        d: "Tested thresholds built only from data available at the time, six weightings and three low-coverage rules; corrected issue momentum, and stopped classifying thin or post-shutdown weeks as Normal.",
+        e: `The Spirit Alert held under ${W.filter(r => r.spirit_april_alerts.includes("2026-04-19")).length} of ${W.length} weightings and the time-separated test; Southwest's momentum labels changed (safety steady, labor and network rising).`,
+        l: "One event is still a demonstration; a client deployment would backtest on more." },
+    ];
+    $("dec").innerHTML = D.map((x, i) => `<li><div><span class="exhibit-no">Decision ${i + 1}</span><h3>${Dash.esc(x.t)}</h3></div>
+      <dl><dt>Problem</dt><dd>${Dash.esc(x.p)}</dd><dt>Why it mattered</dt><dd>${Dash.esc(x.w)}</dd><dt>Decision</dt><dd>${Dash.esc(x.d)}</dd><dt>Effect</dt><dd>${Dash.esc(x.e)}</dd><dt>Remaining limit</dt><dd>${Dash.esc(x.l)}</dd></dl></li>`).join("");
+    $("val").innerHTML = [
+      `<strong>AI-assisted validation:</strong> ${Dash.fmtInt(M.review_n)} headlines (100 per brand) classified by an AI model blind to the automated scores, used to measure relevance precision (${pct(M.about_precision)}), tone agreement (${pct(M.agreement)}) and issue-rule accuracy.`,
+      `<strong>Robustness tests</strong> on the risk index: thresholds built only from earlier data, ${W.length} weightings, three low-coverage rules, and a count of flags driven by attention rather than incidents (${PUB.flagged_attention_driven} of ${PUB.flagged_weeks_non_spirit} Watch or Alert weeks).`,
+      `<strong>Automated checks:</strong> ${Q.copy_checks} checks that each interpretive statement still matches the data and ${Q.invariants} checks of the model's own rules, rerun at every refresh, plus source-link checks on every annotated event and Alert week.`,
+      "<strong>Manual checks:</strong> annotated events and recommendations traced to source articles, and every study reviewed at desktop, tablet and phone sizes in light and dark mode.",
+    ].map(x => `<li>${x}</li>`).join("");
+  }
+  Dash.start(render);
+})();
+</script>
+</body>
+</html>
